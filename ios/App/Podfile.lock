@@ -1,9 +1,9 @@
 PODS:
   - Capacitor (8.2.0):
     - CapacitorCordova
-  - CapacitorApp (8.1.0):
+  - CapacitorApp (8.1.2):
     - Capacitor
-  - CapacitorBrowser (8.0.3):
+  - CapacitorBrowser (8.0.5):
     - Capacitor
   - CapacitorCordova (8.2.0)
   - CapacitorLiveUpdates (0.5.0):
@@ -12,12 +12,12 @@ PODS:
   - CapgoCapacitorHealth (8.4.2):
     - Capacitor
   - IonicLiveUpdates (0.5.8)
-  - PurchasesHybridCommon (17.52.0):
-    - RevenueCat (= 5.65.0)
-  - RevenueCat (5.65.0)
-  - RevenuecatPurchasesCapacitor (12.3.0):
+  - PurchasesHybridCommon (19.17.0):
+    - RevenueCat (= 5.99.0)
+  - RevenueCat (5.99.0)
+  - RevenuecatPurchasesCapacitor (13.8.0):
     - Capacitor
-    - PurchasesHybridCommon (= 17.52.0)
+    - PurchasesHybridCommon (= 19.17.0)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
@@ -52,16 +52,16 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Capacitor: 49a454e1cdbd520bc106a220adca7913536a4933
-  CapacitorApp: 449ffe26375e96f8aaaee625ac6e01e5c57c8650
-  CapacitorBrowser: c987c73d09d8bd3b5ec13f06338b1e14d5d2be69
+  CapacitorApp: 7b7e43debe505bc61beedb83796aa1368c86078b
+  CapacitorBrowser: f94f92654e92a97981bf346b3681af76527dace0
   CapacitorCordova: a9ac88d84a1f5280f33b349fe50fce1902683ac0
   CapacitorLiveUpdates: 80e75e9730f664a9a73ffd8463c86ce85877063a
   CapgoCapacitorHealth: 84919501a7395510029e9ed5b9f2a67af64dfd58
   IonicLiveUpdates: 6dce1c9227726ba7c859be36b22c978685e5b75f
-  PurchasesHybridCommon: 27cca251e01998c53a6b31bf53baf09f84926609
-  RevenueCat: 9a37739bdf42af84dd87e023db340de7e0f9d874
-  RevenuecatPurchasesCapacitor: b9db3b4726f76f5b36b6fefad2044083b9e3ca48
+  PurchasesHybridCommon: 46a92170257b674766b5ed5366be53c9d1603bbd
+  RevenueCat: 8e91d216b71708bb2c97be0aa86f47bfdb450655
+  RevenuecatPurchasesCapacitor: 0c32a4767ec985f60f271c84d651f233309a9704
 
 PODFILE CHECKSUM: bd6f3093b3ccb6ca929930d6759cbec4990d4dec
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0
