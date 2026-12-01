@@ -27,3 +27,4 @@ dist-ssr
 Certificados_Android/
 Certificados_iOS/
 *.ipa
+*.aab
