@@ -62,7 +62,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 }
 
 export const useHealthKit = () => {
-  const { isIOS, isNative } = useNativePlatform();
+  const { isIOS, isAndroid, isNative } = useNativePlatform();
   const [isConnected, setIsConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [debugStatus, setDebugStatus] = useState<string>('idle');
@@ -72,7 +72,7 @@ export const useHealthKit = () => {
   const [weeklyData, setWeeklyData] = useState<WeeklyDataPoint[]>([]);
   const [recentWorkouts, setRecentWorkouts] = useState<RecentWorkout[]>([]);
 
-  const isSupported = isIOS && isNative;
+  const isSupported = isNative && (isIOS || isAndroid); // HealthKit no iOS, Health Connect no Android
 
   useEffect(() => {
     console.log(`[HealthKit] ${BUILD_ID} | isIOS:${isIOS} isNative:${isNative} isSupported:${isSupported}`);

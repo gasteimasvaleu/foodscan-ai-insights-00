@@ -51,3 +51,12 @@ echo "✅ Cap sync concluído com sucesso!"
 echo "   → Web assets atualizados"
 echo "   → project.pbxproj preservado (plugins nativos, entitlements, build settings)"
 echo "   → Pods sincronizados"
+
+# =============================================================
+# Android: sync simples (sem pbxproj, nada a preservar)
+# =============================================================
+if [ -d "android" ]; then
+  echo "🤖 Executando npx cap sync android..."
+  npx cap sync android
+  echo "✅ Android sincronizado"
+fi

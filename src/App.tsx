@@ -111,8 +111,8 @@ const navItems = [
 
 const AuthAwareNavbar = () => {
   const { user, authReady, subscriptionReady, subscriptionStatus } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
-  const isNativeIOS = isNative && isIOS;
+  const { isNative } = useNativePlatform();
+  const isNativeApp = isNative;
   const location = useLocation();
 
   // Global widget sync on launch (iOS only)
@@ -126,8 +126,8 @@ const AuthAwareNavbar = () => {
   // Don't render navbar until auth is ready
   if (!authReady || !user) return null;
 
-  // On native iOS no modo legado (sem freemium): esconde navbar enquanto não assinante
-  if (!FREEMIUM_ENABLED && isNativeIOS && (!subscriptionReady || !subscriptionStatus.subscribed)) return null;
+  // No app nativo no modo legado (sem freemium): esconde navbar enquanto não assinante
+  if (!FREEMIUM_ENABLED && isNativeApp && (!subscriptionReady || !subscriptionStatus.subscribed)) return null;
 
   return <TubelightNavbar items={navItems} />;
 };

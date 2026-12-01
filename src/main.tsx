@@ -37,8 +37,8 @@ if (isNative && !isLocalDev) {
   console.log('[LiveUpdates] Skipped – running local Xcode build (localhost)');
 }
 
-// ─── Initialize RevenueCat on app start (native iOS only) ───
-if (isNative && Capacitor.getPlatform() === 'ios') {
+// ─── Initialize RevenueCat on app start (iOS e Android nativos) ───
+if (isNative) {
   import('./lib/revenuecat').then(({ initRevenueCat }) => {
     initRevenueCat()
       .then(() => console.log('[main] RevenueCat initialized at app start'))

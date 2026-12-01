@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Heart, Activity, Watch, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
+import { healthProviderName, healthDeviceName } from '@/lib/healthProvider';
 
 interface HealthKitConnectProps {
   onConnect: () => Promise<boolean>;
@@ -40,7 +41,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
         setLocalStatus('Timeout – o plugin nativo não respondeu');
         toast({
           title: 'Timeout na conexão',
-          description: `O Apple Health não respondeu em ${WATCHDOG_MS / 1000}s. Tente novamente ou reinicie o app.`,
+          description: `O ${healthProviderName()} não respondeu em ${WATCHDOG_MS / 1000}s. Tente novamente ou reinicie o app.`,
           variant: 'destructive',
         });
         return;
@@ -50,14 +51,14 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
       if (result) {
         setLocalStatus(null);
         toast({
-          title: '✅ Apple Health conectado!',
+          title: `✅ ${healthProviderName()} conectado!`,
           description: 'Seus dados de saúde serão sincronizados automaticamente.',
         });
       } else {
         setLocalStatus('falha na conexão');
         toast({
           title: 'Não foi possível conectar',
-          description: 'Verifique se o Apple Health está habilitado nas configurações do seu iPhone.',
+          description: `Verifique se o ${healthProviderName()} está habilitado nas configurações do seu ${healthDeviceName()}.`,
           variant: 'destructive',
         });
       }
@@ -89,7 +90,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
           <div className="bg-gradient-to-br from-red-500 to-pink-500 p-2.5 rounded-xl shadow-md">
             <Heart className="w-6 h-6 text-white" fill="white" />
           </div>
-          <h3 className="text-lg font-bold text-foreground">Apple Health</h3>
+          <h3 className="text-lg font-bold text-foreground">{healthProviderName()}</h3>
         </div>
 
         <p className="text-sm text-muted-foreground mb-4">
@@ -107,7 +108,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
           </div>
           <div className="flex items-center gap-2 text-sm text-foreground/80">
             <Heart className="w-4 h-4 text-primary" />
-            <span>Refeições salvas no Apple Health</span>
+            <span>Refeições salvas no {healthProviderName()}</span>
           </div>
         </div>
 
@@ -126,7 +127,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
             ) : (
               <>
                 <Heart className="w-4 h-4 mr-2" fill="white" />
-                Conectar Apple Health
+                Conectar {healthProviderName()}
               </>
             )}
           </Button>

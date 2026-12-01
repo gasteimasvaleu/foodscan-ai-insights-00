@@ -3,6 +3,7 @@ import { useHealthKit, type WeeklyDataPoint, type RecentWorkout } from "@/hooks/
 import { AuthCard } from "@/components/AuthCard";
 import { Navbar } from "@/components/Navbar";
 import { HealthKitConnect } from "@/components/HealthKitConnect";
+import { healthProviderName } from "@/lib/healthProvider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -287,7 +288,7 @@ export default function AppleHealth() {
               <div className="bg-gradient-to-br from-red-500 to-pink-500 p-2.5 rounded-xl shadow-lg">
                 <Heart className="w-6 h-6 text-white" fill="white" />
               </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">Apple Health</h1>
+              <h1 className="text-xl font-bold text-[#FD46A1]">{healthProviderName()}</h1>
             </div>
             <Badge
               variant="secondary"

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">We Diet</string>
+    <string name="title_activity_main">We Diet</string>
+    <string name="package_name">app.dietainteligente</string>
+    <string name="custom_url_scheme">app.dietainteligente</string>
+</resources>

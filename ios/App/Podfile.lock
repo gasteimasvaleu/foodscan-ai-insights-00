@@ -1,7 +1,17 @@
 PODS:
   - Capacitor (8.2.0):
     - CapacitorCordova
+  - CapacitorApp (8.1.0):
+    - Capacitor
+  - CapacitorBrowser (8.0.3):
+    - Capacitor
   - CapacitorCordova (8.2.0)
+  - CapacitorLiveUpdates (0.5.0):
+    - Capacitor
+    - IonicLiveUpdates (~> 0.5.7)
+  - CapgoCapacitorHealth (8.4.2):
+    - Capacitor
+  - IonicLiveUpdates (0.5.8)
   - PurchasesHybridCommon (17.52.0):
     - RevenueCat (= 5.65.0)
   - RevenueCat (5.65.0)
@@ -11,29 +21,47 @@ PODS:
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorApp (from `../../node_modules/@capacitor/app`)"
+  - "CapacitorBrowser (from `../../node_modules/@capacitor/browser`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorLiveUpdates (from `../../node_modules/@capacitor/live-updates`)"
+  - "CapgoCapacitorHealth (from `../../node_modules/@capgo/capacitor-health`)"
   - "RevenuecatPurchasesCapacitor (from `../../node_modules/@revenuecat/purchases-capacitor`)"
 
 SPEC REPOS:
   trunk:
+    - IonicLiveUpdates
     - PurchasesHybridCommon
     - RevenueCat
 
 EXTERNAL SOURCES:
   Capacitor:
     :path: "../../node_modules/@capacitor/ios"
+  CapacitorApp:
+    :path: "../../node_modules/@capacitor/app"
+  CapacitorBrowser:
+    :path: "../../node_modules/@capacitor/browser"
   CapacitorCordova:
     :path: "../../node_modules/@capacitor/ios"
+  CapacitorLiveUpdates:
+    :path: "../../node_modules/@capacitor/live-updates"
+  CapgoCapacitorHealth:
+    :path: "../../node_modules/@capgo/capacitor-health"
   RevenuecatPurchasesCapacitor:
     :path: "../../node_modules/@revenuecat/purchases-capacitor"
 
 SPEC CHECKSUMS:
   Capacitor: 49a454e1cdbd520bc106a220adca7913536a4933
+  CapacitorApp: 449ffe26375e96f8aaaee625ac6e01e5c57c8650
+  CapacitorBrowser: c987c73d09d8bd3b5ec13f06338b1e14d5d2be69
   CapacitorCordova: a9ac88d84a1f5280f33b349fe50fce1902683ac0
+  CapacitorLiveUpdates: 80e75e9730f664a9a73ffd8463c86ce85877063a
+  CapgoCapacitorHealth: 84919501a7395510029e9ed5b9f2a67af64dfd58
+  IonicLiveUpdates: 6dce1c9227726ba7c859be36b22c978685e5b75f
   PurchasesHybridCommon: 27cca251e01998c53a6b31bf53baf09f84926609
   RevenueCat: 9a37739bdf42af84dd87e023db340de7e0f9d874
   RevenuecatPurchasesCapacitor: b9db3b4726f76f5b36b6fefad2044083b9e3ca48
 
-PODFILE CHECKSUM: 0f62cdad304a3c21afe0b9e53ed5b6776eba46d2
+PODFILE CHECKSUM: bd6f3093b3ccb6ca929930d6759cbec4990d4dec
 
 COCOAPODS: 1.16.2

@@ -20,6 +20,7 @@ import {
 } from '@/lib/revenuecat';
 
 import { AppleSignInButton } from './AppleSignInButton';
+import { GoogleSignInButton } from './GoogleSignInButton';
 import { Separator } from '@/components/ui/separator';
 import { toast } from '@/hooks/use-toast';
 
@@ -30,7 +31,7 @@ interface AuthCardProps {
 export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   const { user, signUp, signIn, signOut, loading, forceSubscriptionActive } = useAuth();
   const navigate = useNavigate();
-  const { isNative, isIOS } = useNativePlatform();
+  const { isNative, isIOS, isAndroid } = useNativePlatform();
   const [rcLoading, setRcLoading] = useState(false);
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [banners, setBanners] = useState<{ id: string; image_url: string }[]>([]);
@@ -40,7 +41,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  const isNativeIOS = isNative && isIOS;
+  const isNativeApp = isNative; // iOS ou Android
 
   useEffect(() => {
     const fetchBanners = async () => {
@@ -287,8 +288,8 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
     );
   }
 
-  // ─── Native iOS Flow (simplified: no purchase gate) ───
-  if (isNativeIOS) {
+  // ─── Native App Flow (iOS e Android, sem purchase gate) ───
+  if (isNativeApp) {
     return (
       <div className="min-h-[calc(100vh-env(safe-area-inset-top)-2rem)] flex items-center justify-center overflow-y-auto py-6">
       <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl w-full">
@@ -306,7 +307,8 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <AppleSignInButton />
+          {isIOS && <AppleSignInButton />}
+          {isAndroid && <GoogleSignInButton />}
 
           <div className="flex items-center gap-3">
             <Separator className="flex-1" />
@@ -336,7 +338,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
           </button>
 
           <p className="text-[10px] text-muted-foreground text-center leading-tight">
-            A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do término do período atual. O pagamento será cobrado na sua conta do iTunes. A gestão da assinatura pode ser feita nas Definições da conta após a compra.
+            A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do término do período atual. {isAndroid ? 'O pagamento será cobrado na sua conta do Google Play. Gerencie ou cancele na Play Store > Pagamentos e assinaturas.' : 'O pagamento será cobrado na sua conta do iTunes. A gestão da assinatura pode ser feita nas Definições da conta após a compra.'}
           </p>
 
           <div className="flex justify-center gap-4 text-[11px]">

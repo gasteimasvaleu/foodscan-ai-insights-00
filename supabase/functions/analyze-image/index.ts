@@ -17,7 +17,7 @@ type QuotaResult =
 
 async function enforceFoodscanQuota(req: Request): Promise<QuotaResult> {
   const platform = req.headers.get('x-app-platform') ?? 'web'
-  if (platform !== 'ios-native') {
+  if (platform !== 'ios-native' && platform !== 'android-native') {
     return { ok: true, commit: async () => {} }
   }
 

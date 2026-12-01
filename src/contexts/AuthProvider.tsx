@@ -3,6 +3,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { Capacitor } from '@capacitor/core';
+import { useOAuthDeepLink } from '@/hooks/useOAuthDeepLink';
 
 export interface SubscriptionStatus {
   subscribed: boolean;
@@ -50,7 +51,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const purchaseInProgressRef = useRef(false);
   const forcedAtRef = useRef<number | null>(null);
 
-  const isNativeIOS = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
+  const isNativeApp = Capacitor.isNativePlatform(); // iOS ou Android (RevenueCat nos dois)
+
+  // Conclui login OAuth (Google) quando o navegador volta pro app via deep link
+  useOAuthDeepLink();
 
   // Force subscription active locally (skip DB roundtrip)
   const forceSubscriptionActive = useCallback((expirationDate?: string | null) => {
@@ -134,8 +138,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(newSession.user);
           currentUserIdRef.current = newSession.user.id;
 
-          // RevenueCat sync on native iOS (non-blocking)
-          if (isNativeIOS && event === 'SIGNED_IN') {
+          // RevenueCat sync on native app (non-blocking)
+          if (isNativeApp && event === 'SIGNED_IN') {
             setTimeout(async () => {
               try {
                 const { identifyUser, syncSubscriptionAfterLogin } = await import('@/lib/revenuecat');
@@ -273,8 +277,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSubscriptionStatus({ subscribed: false, subscription_tier: null, subscription_end: null });
     setSubscriptionReady(false);
 
-    // Logout RevenueCat on native iOS
-    if (isNativeIOS) {
+    // Logout RevenueCat on native app
+    if (isNativeApp) {
       try {
         const { logOutRevenueCat } = await import('@/lib/revenuecat');
         await logOutRevenueCat();

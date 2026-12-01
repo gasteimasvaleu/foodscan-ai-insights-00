@@ -19,14 +19,14 @@ interface SubscriptionRequiredProps {
 
 export const SubscriptionRequired: React.FC<SubscriptionRequiredProps> = ({ children }) => {
   const { user, subscription } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
+  const { isNative } = useNativePlatform();
   const [loading, setLoading] = useState(false);
   const [price, setPrice] = useState<string | null>(null);
 
-  const isNativeIOS = isNative && isIOS;
+  const isNativeApp = isNative;
 
   useEffect(() => {
-    if (!isNativeIOS) return;
+    if (!isNativeApp) return;
     (async () => {
       try {
         await initRevenueCat();
@@ -36,7 +36,7 @@ export const SubscriptionRequired: React.FC<SubscriptionRequiredProps> = ({ chil
         console.error('[SubscriptionRequired] RC init error:', err);
       }
     })();
-  }, [isNativeIOS]);
+  }, [isNativeApp]);
 
   if (!user) {
     return <Navigate to="/auth" replace />;

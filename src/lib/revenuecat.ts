@@ -1,6 +1,13 @@
 import { supabase } from '@/integrations/supabase/client';
 
-const RC_API_KEY = 'appl_XcPKgINorAUFAGLjSAjImHHPiJD';
+import { Capacitor } from '@capacitor/core';
+
+// Chaves publicas do RevenueCat, uma por loja.
+// A chave Google vem do painel RevenueCat > Project > Apps > Play Store.
+const RC_API_KEY_APPLE = 'appl_XcPKgINorAUFAGLjSAjImHHPiJD';
+const RC_API_KEY_GOOGLE = 'goog_lQBFbvxUAGyevVnIbFTQetywHLy';
+
+const RC_API_KEY = Capacitor.getPlatform() === 'android' ? RC_API_KEY_GOOGLE : RC_API_KEY_APPLE;
 
 // Module-level state — lives outside React, no stale closures
 let configured = false;

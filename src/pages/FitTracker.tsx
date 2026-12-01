@@ -10,6 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { HealthKitConnect } from "@/components/HealthKitConnect";
 import { HealthKitDashboard } from "@/components/HealthKitDashboard";
 import { useHealthKit } from "@/hooks/useHealthKit";
+import { healthProviderName } from "@/lib/healthProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthCard } from "@/components/AuthCard";
 import { useNavigate } from "react-router-dom";
@@ -148,7 +149,7 @@ export default function FitTracker() {
                     className="w-full rounded-xl border-primary/30 text-[#FD46A1] hover:bg-primary/5"
                   >
                     <Heart className="w-4 h-4 mr-2" fill="currentColor" />
-                    Ver detalhes Apple Health
+                    Ver detalhes {healthProviderName()}
                   </Button>
                 </>
               )}
