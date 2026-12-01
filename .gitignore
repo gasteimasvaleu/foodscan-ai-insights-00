@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Assinatura Android (fora do git)
+Certificados_Android/
+Certificados_iOS/
+*.ipa
