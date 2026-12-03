@@ -101,6 +101,13 @@
     overflow-x: hidden;
   }
 
+  /* Evita o "bounce"/pull-to-refresh. Fica no html (elemento raiz), e nao no
+     body: com overscroll-behavior: none no body, o WebView do Android
+     (Chrome 157+) ignora a rolagem por toque na pagina inteira. */
+  html {
+    overscroll-behavior: none;
+  }
+
   * {
     @apply border-border;
   }
@@ -108,7 +115,6 @@
   body {
     @apply bg-background text-foreground;
     /* PWA specific styles */
-    overscroll-behavior: none;
     touch-action: manipulation;
     padding-bottom: 0px;
   }
