@@ -4,6 +4,7 @@ import { Check, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 
+const NEW_ACCOUNT_MS = 7 * 24 * 60 * 60 * 1000;
 const doneKey = (uid: string) => `firstStepsDone:${uid}`;
 
 export const FirstStepsCard = () => {
@@ -12,11 +13,17 @@ export const FirstStepsCard = () => {
   const [steps, setSteps] = useState<boolean[] | null>(null);
   const [hidden, setHidden] = useState(false);
 
+  const [celebrating, setCelebrating] = useState(false);
+
   useEffect(() => {
     if (!user) return;
     if (localStorage.getItem(doneKey(user.id))) { setHidden(true); return; }
+    const created = user.created_at ? new Date(user.created_at).getTime() : 0;
+    if (!created || Date.now() - created > NEW_ACCOUNT_MS) { setHidden(true); return; }
     let cancelled = false;
-    (async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let hadPending = false;
+    const check = async () => {
       const [goal, meal, profile] = await Promise.all([
         supabase.from('daily_goals').select('id').eq('user_id', user.id).limit(1),
         supabase.from('meal_records').select('id').eq('user_id', user.id).limit(1),
@@ -30,12 +37,25 @@ export const FirstStepsCard = () => {
       ];
       if (s.every(Boolean)) {
         localStorage.setItem(doneKey(user.id), '1');
-        setHidden(true);
+        if (!hadPending) { setHidden(true); return; }
+        setSteps(s);
+        setCelebrating(true);
+        timer = setTimeout(() => setHidden(true), 3000);
         return;
       }
+      hadPending = true;
       setSteps(s);
-    })();
-    return () => { cancelled = true; };
+    };
+    check();
+    const onVisible = () => { if (document.visibilityState === 'visible') check(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', check);
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', check);
+    };
   }, [user]);
 
   if (!user || hidden || !steps) return null;
@@ -51,7 +71,7 @@ export const FirstStepsCard = () => {
   return (
     <div className="bg-[#FFD1E7] rounded-3xl border border-white/20 shadow-xl p-4">
       <div className="flex items-center justify-between mb-2">
-        <h3 className="text-base text-foreground">Primeiros passos</h3>
+        <h3 className="text-base text-foreground">{celebrating ? 'Tudo pronto! 🎉' : 'Primeiros passos'}</h3>
         <span className="text-xs text-foreground/70">{count} de {items.length}</span>
       </div>
       <div className="h-2 w-full rounded-full bg-white/60 overflow-hidden mb-3">
