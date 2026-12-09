@@ -84,7 +84,7 @@ export const DailyFastingSummaryCard = () => {
     return `${h}h${m.toString().padStart(2, '0')}`;
   };
 
-  const radius = 44;
+  const radius = 39;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
@@ -160,11 +160,11 @@ export const DailyFastingSummaryCard = () => {
       {/* Hero: ring + text */}
       <div className={`relative flex items-center gap-3 flex-1 min-h-0 px-2 ${metricTile}`}>
         {/* Ring */}
-        <div className="relative w-[104px] h-[104px] flex items-center justify-center shrink-0">
-          <svg width="104" height="104" className="rotate-[-90deg]">
-            <circle cx="52" cy="52" r={radius} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="7" />
+        <div className="relative w-[92px] h-[92px] flex items-center justify-center shrink-0">
+          <svg width="92" height="92" className="rotate-[-90deg]">
+            <circle cx="46" cy="46" r={radius} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="7" />
             <circle
-              cx="52" cy="52" r={radius} fill="none"
+              cx="46" cy="46" r={radius} fill="none"
               stroke={ringStroke} strokeWidth="7" strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
