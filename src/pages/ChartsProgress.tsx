@@ -475,9 +475,9 @@ export default function ChartsProgress() {
                 <CardTitle className="text-center text-2xl font-semibold">Gráfico de Progresso</CardTitle>
                 <CardDescription className="text-center">Média de calorias por dia nas últimas 4 semanas</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-3">
                 <ResponsiveContainer width="100%" height={300}>
-                  <AreaChart data={weeklyData}>
+                  <AreaChart data={weeklyData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorCalories" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.8} />
@@ -486,7 +486,7 @@ export default function ChartsProgress() {
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis dataKey="week" className="text-xs" />
-                    <YAxis className="text-xs" />
+                    <YAxis width={40} className="text-xs" />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: "hsl(var(--card))",
