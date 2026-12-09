@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CountUp, MetricAurora, metricTile, metricBtn } from '@/components/metrics/MetricShell';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Plus, Trophy } from 'lucide-react';
@@ -149,8 +150,7 @@ export const DailyHydrationSummaryCard = () => {
       onClick={() => navigate('/hidratacao')}
     >
       {/* Decorative bubbles */}
-      <div aria-hidden className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-white/15 blur-2xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
+      <MetricAurora />
 
       {/* Top row: bottle | text stack | weekly chart */}
       <div className="flex items-center gap-6 flex-1 min-h-0 relative">
@@ -207,22 +207,22 @@ export const DailyHydrationSummaryCard = () => {
             </div>
           ) : (
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-white text-5xl font-black leading-none">{percentage}</span>
+              <span className="text-white text-5xl font-black leading-none"><CountUp value={percentage} /></span>
               <span className="text-white/80 text-xl font-semibold">%</span>
             </div>
           )}
 
           <span className="text-white/85 text-sm mt-1 truncate">
-            {consumedMl} / {goalMl} ml
+            <CountUp value={consumedMl} /> / {goalMl} ml
           </span>
         </div>
 
         {/* Right column: weekly mini chart */}
         <div
-          className="flex flex-col items-center justify-center shrink-0 mr-2"
+          className={`flex flex-col items-center justify-center shrink-0 mr-1 px-2 py-1.5 ${metricTile}`}
           aria-label="Constância semanal de hidratação"
         >
-          <p className="text-white/80 text-[10px] font-semibold uppercase tracking-wider mb-1">
+          <p className="text-white/90 text-[11px] font-semibold uppercase tracking-wider mb-1">
             Semana
           </p>
           <div className="flex items-end gap-[4px] h-20">
@@ -274,7 +274,7 @@ export const DailyHydrationSummaryCard = () => {
             key={ml}
             onClick={(e) => quickAdd(e, ml)}
             disabled={adding !== null}
-            className="flex-1 flex items-center justify-center gap-0.5 bg-white/25 hover:bg-white/40 active:scale-95 transition-all rounded-full px-1.5 py-1 text-white text-[11px] font-bold backdrop-blur-sm disabled:opacity-50"
+            className={`flex-1 px-1.5 py-1.5 text-[12px] ${metricBtn}`}
             aria-label={`Adicionar ${ml}ml`}
           >
             <Plus className="w-3 h-3" strokeWidth={3} />

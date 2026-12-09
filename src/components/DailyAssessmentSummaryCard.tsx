@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CountUp, MetricAurora, MetricHeader, metricTile, metricBtn } from '@/components/metrics/MetricShell';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -109,7 +110,7 @@ export const DailyAssessmentSummaryCard = () => {
   const prevWeight = previous?.weight ? Number(previous.weight) : null;
   const delta = weight && prevWeight ? +(weight - prevWeight).toFixed(1) : null;
   const bfPct = bodyFat ? Math.min(Math.max(bodyFat, 0), 100) : 0;
-  const radius = 36;
+  const radius = 32;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (bfPct / 100) * circumference;
 
@@ -156,49 +157,42 @@ export const DailyAssessmentSummaryCard = () => {
   return (
     <>
       <div
-        className="w-full h-full bg-gradient-to-br from-[#FD46A1] via-[#FF6FB3] to-[#FF9DCB] flex flex-col px-4 pt-4 pb-6 cursor-pointer relative"
+        className="w-full h-full bg-gradient-to-br from-[#FD46A1] via-[#FF6FB3] to-[#FF9DCB] flex flex-col px-4 pt-3.5 pb-6 cursor-pointer relative overflow-hidden"
         onClick={() => navigate('/profile/assessment')}
       >
-        {/* Header */}
-        <div className="relative flex items-center justify-center mb-4">
-          <p className="text-white/80 text-[10px] font-semibold uppercase tracking-wider">
-            Avaliação Física
-          </p>
-          <span className="absolute right-0 text-white/70 text-[9px] font-medium bg-white/20 rounded-full px-1.5 py-0.5">
-            {daysAgoLabel(latest.assessment_date)}
-          </span>
-        </div>
+        <MetricAurora />
+        <MetricHeader title="Avaliação Física" badge={daysAgoLabel(latest.assessment_date)} />
 
         {/* Hero: 3 equal columns, all vertically centered */}
-        <div className="grid grid-cols-3 items-center gap-2 flex-1">
+        <div className="relative grid grid-cols-3 items-stretch gap-2 flex-1 min-h-0">
           {/* Col 1: weight */}
-          <div className="flex flex-col items-center justify-center h-full text-center">
+          <div className={`flex flex-col items-center justify-center text-center py-2 ${metricTile}`}>
             <div className="flex items-baseline gap-1">
-              <span className="text-white text-4xl font-black leading-none tracking-tight">
-                {weight ? weight.toFixed(1).replace('.', ',') : '—'}
+              <span className="text-white text-3xl font-black leading-none tracking-tight">
+                {weight ? <CountUp value={weight} decimals={1} /> : '—'}
               </span>
               <span className="text-white/70 text-sm font-semibold">kg</span>
             </div>
             {delta !== null ? (
-              <div className={`flex items-center gap-1 mt-1.5 text-[11px] font-bold rounded-full px-2 py-0.5 bg-white/85 ${
+              <div className={`flex items-center gap-1 mt-1.5 text-[11px] font-bold rounded-full px-2 py-0.5 bg-white shadow-sm ${
                 delta < 0 ? 'text-emerald-600' : delta > 0 ? 'text-rose-600' : 'text-slate-600'
               }`}>
                 {delta < 0 ? <ArrowDown className="w-3 h-3" /> : delta > 0 ? <ArrowUp className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
                 <span>{delta === 0 ? 'estável' : `${Math.abs(delta)} kg`}</span>
               </div>
             ) : (
-              <span className="text-white/70 text-[10px] mt-1.5">sem comparativo</span>
+              <span className="text-white/80 text-[11px] mt-1.5">sem comparativo</span>
             )}
           </div>
 
           {/* Col 2: BG ring */}
-          <div className="flex items-center justify-center h-full">
+          <div className={`flex items-center justify-center ${metricTile}`}>
             {bodyFat !== null ? (
-              <div className="relative w-[84px] h-[84px] flex items-center justify-center">
-                <svg width="84" height="84" className="rotate-[-90deg]">
-                  <circle cx="42" cy="42" r={radius} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="6" />
+              <div className="relative w-[76px] h-[76px] flex items-center justify-center">
+                <svg width="76" height="76" className="rotate-[-90deg]">
+                  <circle cx="38" cy="38" r={radius} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="6" />
                   <circle
-                    cx="42" cy="42" r={radius} fill="none"
+                    cx="38" cy="38" r={radius} fill="none"
                     stroke="white" strokeWidth="6" strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeDashoffset}
@@ -206,8 +200,8 @@ export const DailyAssessmentSummaryCard = () => {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-white text-base font-black leading-none">{bodyFat.toFixed(0)}%</span>
-                  <span className="text-white/60 text-[9px] uppercase tracking-wider">BG</span>
+                  <span className="text-white text-base font-black leading-none"><CountUp value={bodyFat} />%</span>
+                  <span className="text-white/80 text-[11px] uppercase tracking-wider">BG</span>
                 </div>
               </div>
             ) : (
@@ -221,12 +215,12 @@ export const DailyAssessmentSummaryCard = () => {
           </div>
 
           {/* Col 3: BMI chip */}
-          <div className="flex items-center justify-center h-full">
+          <div className={`flex items-center justify-center ${metricTile}`}>
             {bmi && bmiInfo ? (
               <div className={`flex flex-col items-center justify-center rounded-2xl px-2.5 py-2 min-w-[64px] ${bmiInfo.chip}`}>
-                <span className="text-[9px] font-bold uppercase tracking-wider leading-none">{bmiInfo.label}</span>
-                <span className="text-lg font-black leading-none mt-1">{bmi.toFixed(1)}</span>
-                <span className="text-[9px] opacity-80 mt-0.5 leading-none">IMC</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide leading-none">{bmiInfo.label}</span>
+                <span className="text-lg font-black leading-none mt-1"><CountUp value={bmi} decimals={1} comma={false} /></span>
+                <span className="text-[11px] opacity-80 mt-0.5 leading-none">IMC</span>
               </div>
             ) : (
               <span className="text-white/30 text-[10px]">—</span>
@@ -237,7 +231,7 @@ export const DailyAssessmentSummaryCard = () => {
         {/* Quick-action */}
         <button
           onClick={handleOpen}
-          className="relative z-10 mt-2 w-full bg-white/25 hover:bg-white/40 active:scale-95 transition-all rounded-full py-2 text-white text-xs font-bold flex items-center justify-center gap-1"
+          className={`mt-2.5 w-full py-2 text-xs ${metricBtn}`}
         >
           <Plus className="w-3.5 h-3.5" /> Registrar peso
         </button>

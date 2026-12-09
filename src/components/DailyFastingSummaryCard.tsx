@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CountUp, MetricAurora, MetricHeader, metricTile, metricBtn } from '@/components/metrics/MetricShell';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -144,15 +145,11 @@ export const DailyFastingSummaryCard = () => {
 
   return (
     <div
-      className={`w-full h-full bg-gradient-to-br ${gradient} transition-colors duration-500 flex flex-col px-3 pt-2.5 pb-6 cursor-pointer relative`}
+      className={`w-full h-full bg-gradient-to-br ${gradient} transition-colors duration-500 flex flex-col px-3 pt-2.5 pb-6 cursor-pointer relative overflow-hidden`}
       onClick={() => navigate('/jejum')}
     >
-      {/* Header */}
-      <div className="relative flex items-center justify-center mb-1.5">
-        <p className="text-white/90 text-[10px] font-semibold uppercase tracking-wider">
-          Jejum Intermitente
-        </p>
-      </div>
+      <MetricAurora />
+      <MetricHeader title="Jejum Intermitente" />
 
       {isFasting && (
         <span className="absolute right-3 top-14 text-white text-base font-bold bg-white/25 rounded-full px-3 py-1.5 leading-none z-10">
@@ -161,7 +158,7 @@ export const DailyFastingSummaryCard = () => {
       )}
 
       {/* Hero: ring + text */}
-      <div className="flex items-center gap-3 flex-1">
+      <div className={`relative flex items-center gap-3 flex-1 min-h-0 px-2 ${metricTile}`}>
         {/* Ring */}
         <div className="relative w-[104px] h-[104px] flex items-center justify-center shrink-0">
           <svg width="104" height="104" className="rotate-[-90deg]">
@@ -180,7 +177,7 @@ export const DailyFastingSummaryCard = () => {
             ) : (
               <Timer className="w-4 h-4 text-white/90" />
             )}
-            <span className="text-white text-lg font-black leading-tight">{percentage}%</span>
+            <span className="text-white text-lg font-black leading-tight"><CountUp value={percentage} />%</span>
           </div>
         </div>
 
@@ -198,7 +195,7 @@ export const DailyFastingSummaryCard = () => {
                 <phase.Icon className={`w-3.5 h-3.5 ${phase.label === 'Queima de gordura' ? 'animate-pulse' : ''}`} />
                 <span className="text-[11px] font-semibold">{phase.label}</span>
               </div>
-              <span className="text-white/70 text-[10px] mt-0.5">
+              <span className="text-white/80 text-[11px] mt-0.5">
                 Decorrido {formatTime(elapsedHours)} · Meta {targetHours}h
               </span>
             </>
@@ -219,7 +216,7 @@ export const DailyFastingSummaryCard = () => {
           <button
             onClick={stopFast}
             disabled={busy}
-            className="w-full bg-white/30 hover:bg-white/40 active:scale-95 disabled:opacity-50 transition-all rounded-full py-2 text-white text-xs font-bold"
+            className={`w-full py-2 text-xs ${metricBtn}`}
           >
             Encerrar jejum
           </button>
@@ -230,7 +227,7 @@ export const DailyFastingSummaryCard = () => {
                 key={p.label}
                 onClick={(e) => startFast(e, p)}
                 disabled={busy}
-                className="flex-1 bg-white/25 hover:bg-white/35 active:scale-95 disabled:opacity-50 transition-all rounded-full py-1.5 text-white text-[12px] font-bold"
+                className={`flex-1 py-1.5 text-[12px] ${metricBtn}`}
               >
                 {p.label}
               </button>

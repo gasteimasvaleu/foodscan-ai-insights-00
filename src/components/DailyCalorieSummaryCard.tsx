@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CountUp, MetricAurora, metricTileLight } from '@/components/metrics/MetricShell';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Flame, ChevronRight } from 'lucide-react';
@@ -127,16 +128,17 @@ export const DailyCalorieSummaryCard = () => {
 
   return (
     <div
-      className="w-full h-full flex flex-col justify-between bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-xl cursor-pointer"
+      className="w-full h-full flex flex-col justify-between bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-xl cursor-pointer relative overflow-hidden"
       onClick={() => navigate('/controle-diario')}
     >
+      <MetricAurora tone="primary" />
       {/* Top row: remaining - ring - consumed */}
-      <div className="flex items-center justify-between flex-1">
+      <div className="relative flex items-center justify-between gap-2 flex-1">
         {/* Remaining */}
-        <div className="flex flex-col items-center flex-1">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wide">Restantes</span>
-          <span className="text-lg font-bold text-foreground">{remaining}</span>
-          <span className="text-[10px] text-muted-foreground">kcal</span>
+        <div className={`flex flex-col items-center flex-1 py-2 ${metricTileLight}`}>
+          <span className="text-[11px] text-muted-foreground uppercase tracking-wide">Restantes</span>
+          <span className="text-xl font-black text-foreground leading-tight"><CountUp value={remaining} /></span>
+          <span className="text-[11px] text-muted-foreground">kcal</span>
         </div>
 
         {/* Circular ring */}
@@ -165,28 +167,28 @@ export const DailyCalorieSummaryCard = () => {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <Flame className="w-4 h-4 text-orange-500" />
-            <span className="text-[10px] font-semibold text-foreground">{data.burnedCalories}</span>
+            <span className="text-[11px] font-semibold text-foreground"><CountUp value={data.burnedCalories} /></span>
           </div>
         </div>
 
         {/* Consumed */}
-        <div className="flex flex-col items-center flex-1">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wide">Consumidas</span>
-          <span className="text-lg font-bold text-foreground">{data.consumedCalories}</span>
-          <span className="text-[10px] text-muted-foreground">kcal</span>
+        <div className={`flex flex-col items-center flex-1 py-2 ${metricTileLight}`}>
+          <span className="text-[11px] text-muted-foreground uppercase tracking-wide">Consumidas</span>
+          <span className="text-xl font-black text-foreground leading-tight"><CountUp value={data.consumedCalories} /></span>
+          <span className="text-[11px] text-muted-foreground">kcal</span>
         </div>
       </div>
 
       {/* Macro progress bars */}
-      <div className="space-y-1.5 mt-2">
+      <div className={`relative space-y-1.5 mt-2 px-3 py-2 ${metricTileLight}`}>
         <MacroBar label="Carboidratos" current={data.consumedCarbs} goal={data.goalCarbs} percent={carbsPercent} color="bg-amber-400" />
         <MacroBar label="Proteínas" current={data.consumedProteins} goal={data.goalProteins} percent={proteinsPercent} color="bg-rose-400" />
         <MacroBar label="Gorduras" current={data.consumedFats} goal={data.goalFats} percent={fatsPercent} color="bg-blue-400" />
       </div>
 
       {/* Bottom CTA */}
-      <div className="flex items-center justify-center mt-2 gap-1">
-        <span className="text-[10px] text-muted-foreground">Ver Controle Diário</span>
+      <div className="relative flex items-center justify-center mt-2 gap-1">
+        <span className="text-[11px] text-muted-foreground">Ver Controle Diário</span>
         <ChevronRight className="w-3 h-3 text-muted-foreground" />
       </div>
     </div>
@@ -195,14 +197,14 @@ export const DailyCalorieSummaryCard = () => {
 
 const MacroBar = ({ label, current, goal, percent, color }: { label: string; current: number; goal: number; percent: number; color: string }) => (
   <div className="flex items-center gap-2">
-    <span className="text-[10px] text-muted-foreground w-20 truncate">{label}</span>
-    <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
+    <span className="text-[11px] text-muted-foreground w-20 truncate">{label}</span>
+    <div className="flex-1 h-2 rounded-full bg-white/80 overflow-hidden">
       <div
         className={`h-full rounded-full transition-all duration-500 ${color}`}
         style={{ width: `${percent}%` }}
       />
     </div>
-    <span className="text-[10px] text-muted-foreground w-14 text-right">
+    <span className="text-[11px] text-muted-foreground w-16 text-right">
       {Math.round(current)}/{goal}g
     </span>
   </div>
