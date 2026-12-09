@@ -153,7 +153,7 @@ export const DailyHydrationSummaryCard = () => {
       <MetricAurora />
 
       {/* Top row: bottle | text stack | weekly chart */}
-      <div className="flex items-center gap-6 flex-1 min-h-0 relative">
+      <div className="flex items-center gap-3 flex-1 min-h-0 relative">
         {/* Bottle (left, big) */}
         <div className="flex items-center justify-center shrink-0 relative">
           <svg width={BOTTLE_W} height={BOTTLE_H} viewBox="0 0 56 112" className="drop-shadow-md">
@@ -195,7 +195,7 @@ export const DailyHydrationSummaryCard = () => {
         </div>
 
         {/* Middle column: title + percent + ml */}
-        <div className="flex-1 flex flex-col justify-center min-w-0 mr-3">
+        <div className={`flex-1 flex flex-col justify-center min-w-0 self-stretch px-3 py-2 ${metricTile}`}>
           <p className="text-white/90 text-xs font-semibold uppercase tracking-wider">
             Hidratação do Dia
           </p>
