@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { CountUp, MetricAurora, metricTileLight } from '@/components/metrics/MetricShell';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { Flame, ChevronRight } from 'lucide-react';
+import { Flame } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { format } from 'date-fns';
 
@@ -184,12 +184,6 @@ export const DailyCalorieSummaryCard = () => {
         <MacroBar label="Carboidratos" current={data.consumedCarbs} goal={data.goalCarbs} percent={carbsPercent} color="bg-amber-400" />
         <MacroBar label="Proteínas" current={data.consumedProteins} goal={data.goalProteins} percent={proteinsPercent} color="bg-rose-400" />
         <MacroBar label="Gorduras" current={data.consumedFats} goal={data.goalFats} percent={fatsPercent} color="bg-blue-400" />
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="relative flex items-center justify-center mt-2 gap-1">
-        <span className="text-[11px] text-muted-foreground">Ver Controle Diário</span>
-        <ChevronRight className="w-3 h-3 text-muted-foreground" />
       </div>
     </div>
   );
