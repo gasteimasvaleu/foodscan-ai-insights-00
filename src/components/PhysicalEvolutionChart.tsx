@@ -78,12 +78,12 @@ export const PhysicalEvolutionChart = () => {
         <CardTitle className="text-center text-2xl font-semibold">Evolução Física</CardTitle>
         <CardDescription className="text-center">Acompanhe sua evolução ao longo do tempo</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-3">
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={chartData}>
+          <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
             <XAxis dataKey="date" className="text-xs" />
-            <YAxis className="text-xs" />
+            <YAxis width={40} className="text-xs" />
             <Tooltip
               contentStyle={{
                 backgroundColor: "hsl(var(--card))",

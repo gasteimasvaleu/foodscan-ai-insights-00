@@ -346,12 +346,12 @@ export default function ChartsProgress() {
                 <CardTitle className="text-center text-2xl font-semibold">Balanço Calórico</CardTitle>
                 <CardDescription className="text-center">Últimos 7 dias - Calorias consumidas vs gastas</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-3">
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={calorieBalanceData}>
+                  <BarChart data={calorieBalanceData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: "hsl(var(--foreground))" }} />
-                    <YAxis className="text-xs" tick={{ fill: "hsl(var(--foreground))" }} />
+                    <YAxis width={40} className="text-xs" tick={{ fill: "hsl(var(--foreground))" }} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: "hsl(var(--card))",
