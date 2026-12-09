@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CountUp, MetricAurora, metricTile, metricBtn } from '@/components/metrics/MetricShell';
+import { CountUp, MetricAurora, metricTile } from '@/components/metrics/MetricShell';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Plus, Trophy } from 'lucide-react';
@@ -274,7 +274,7 @@ export const DailyHydrationSummaryCard = () => {
             key={ml}
             onClick={(e) => quickAdd(e, ml)}
             disabled={adding !== null}
-            className={`flex-1 px-1.5 py-1.5 text-[12px] ${metricBtn}`}
+            className="relative z-10 flex-1 px-1.5 py-1.5 text-[12px] rounded-full font-bold flex items-center justify-center gap-1 bg-white/20 border border-white/30 backdrop-blur-md text-white hover:bg-white/30 active:scale-95 disabled:opacity-50 transition-all"
             aria-label={`Adicionar ${ml}ml`}
           >
             <Plus className="w-3 h-3" strokeWidth={3} />
