@@ -125,7 +125,6 @@ export const MiniBalanceCard: React.FC = () => {
   const isDeficit = totalBalance < 0;
 
   return (
-      {/* Card direito: mini balanço (espelha card de treino do Hero) */}
       <button
         onClick={() => navigate('/graficos-progresso')}
         className="relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all text-left"
