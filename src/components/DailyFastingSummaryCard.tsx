@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CountUp, MetricAurora, MetricHeader, metricTile, metricBtn } from '@/components/metrics/MetricShell';
+import { CountUp, MetricAurora, MetricHeader, metricTile } from '@/components/metrics/MetricShell';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -216,7 +216,7 @@ export const DailyFastingSummaryCard = () => {
           <button
             onClick={stopFast}
             disabled={busy}
-            className={`w-full py-2 text-xs ${metricBtn}`}
+            className="w-full py-2 text-xs relative z-10 rounded-full font-bold flex items-center justify-center gap-1 bg-white/20 border border-white/30 backdrop-blur-md text-white hover:bg-white/30 active:scale-95 disabled:opacity-50 transition-all"
           >
             Encerrar jejum
           </button>
@@ -227,7 +227,7 @@ export const DailyFastingSummaryCard = () => {
                 key={p.label}
                 onClick={(e) => startFast(e, p)}
                 disabled={busy}
-                className={`flex-1 py-1.5 text-[12px] ${metricBtn}`}
+                className="flex-1 py-1.5 text-[12px] relative z-10 rounded-full font-bold flex items-center justify-center gap-1 bg-white/20 border border-white/30 backdrop-blur-md text-white hover:bg-white/30 active:scale-95 disabled:opacity-50 transition-all"
               >
                 {p.label}
               </button>
