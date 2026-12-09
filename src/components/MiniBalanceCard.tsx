@@ -13,9 +13,6 @@ interface BalanceDay {
   balance: number;
 }
 
-const LOJA_BG =
-  'https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/gpt-image-2-edit-1%20(1).png';
-
 const emptyWeek = (): BalanceDay[] => {
   const today = new Date();
   const out: BalanceDay[] = [];
@@ -33,7 +30,7 @@ const emptyWeek = (): BalanceDay[] => {
   return out;
 };
 
-export const SecondaryDeckRow: React.FC = () => {
+export const MiniBalanceCard: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isConnected: hkConnected, getWeeklyData: getHKWeeklyData } = useHealthKit();
@@ -128,23 +125,6 @@ export const SecondaryDeckRow: React.FC = () => {
   const isDeficit = totalBalance < 0;
 
   return (
-    <div className="grid grid-cols-[1fr_1.6fr] gap-3 items-stretch">
-      {/* Card esquerdo: Loja (espelha card de passos do Hero) */}
-      <button
-        onClick={() => navigate('/loja')}
-        className="relative rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all aspect-[4/5]"
-      >
-        <img
-          src={LOJA_BG}
-          alt="Loja We Diet"
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#FD46A1] text-white text-xs font-medium px-4 py-1.5 rounded-full shadow-md">
-          Comprar
-        </span>
-      </button>
-
       {/* Card direito: mini balanço (espelha card de treino do Hero) */}
       <button
         onClick={() => navigate('/graficos-progresso')}
@@ -194,6 +174,5 @@ export const SecondaryDeckRow: React.FC = () => {
           </div>
         </div>
       </button>
-    </div>
   );
 };

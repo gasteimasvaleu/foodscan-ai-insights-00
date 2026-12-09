@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Dumbbell, Footprints, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useHealthKit } from '@/hooks/useHealthKit';
+import { MiniBalanceCard } from '@/components/MiniBalanceCard';
 
 interface LatestWorkout {
   id: string;
@@ -39,26 +40,8 @@ export const HeroDeckRow: React.FC = () => {
 
   return (
     <div className="grid grid-cols-[1.6fr_1fr] gap-3 items-stretch">
-      {/* TEMP revisão Apple: card Mercado Fácil no lugar do "Último treino" (original em git ad3705cd) */}
-      <button
-        onClick={() => navigate('/mercado-facil')}
-        className="relative rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all text-left"
-      >
-        <img
-          src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/02177928163662711300f35b2a874e35aceb4d35afb57b85ac48c_0.jpeg"
-          alt="Mercado Fácil"
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="invisible aspect-[5/4]" />
-        <div className="absolute bottom-0 inset-x-0 bg-black/55 backdrop-blur-sm px-3 py-2.5 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wide text-white/70">Mercado Fácil</p>
-            <p className="text-base text-white truncate">Compre das lojas da sua cidade</p>
-          </div>
-          <ChevronRight className="w-5 h-5 text-white flex-shrink-0" />
-        </div>
-      </button>
+      {/* TEMP revisão Apple: Balanço Calórico no lugar do "Último treino" (original em git ad3705cd) */}
+      <MiniBalanceCard />
 
       {/* Card direito: passos */}
       <button

@@ -6,7 +6,6 @@ import { MercadoFacilPromoCard } from '@/components/MercadoFacilPromoCard';
 import { ToAquiPromoCard } from '@/components/ToAquiPromoCard';
 import { QuickActions } from '@/components/QuickActions';
 import { HeroDeckRow } from '@/components/HeroDeckRow';
-import { SecondaryDeckRow } from '@/components/SecondaryDeckRow';
 import { TertiaryDeckRow } from '@/components/TertiaryDeckRow';
 import { StreakBadge } from '@/components/StreakBadge';
 import { FirstStepsCard } from '@/components/FirstStepsCard';
@@ -118,7 +117,7 @@ const Index = () => {
             {/* TEMP revisão Apple: <ToAquiPromoCard /> */}
             {/* TEMP revisão Apple: <NoveltyCard /> */}
             <HeroDeckRow />
-            <SecondaryDeckRow />
+            {/* TEMP revisão Apple: SecondaryDeckRow (Loja + Balanço) removido */}
             <TertiaryDeckRow />
             {/* TEMP revisão Apple: <MercadoFacilPromoCard /> */}
             <QuickActions />
