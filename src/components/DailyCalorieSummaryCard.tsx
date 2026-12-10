@@ -191,7 +191,7 @@ export const DailyCalorieSummaryCard = () => {
 
 const MacroBar = ({ label, current, goal, percent, color }: { label: string; current: number; goal: number; percent: number; color: string }) => (
   <div className="flex items-center gap-2">
-    <span className="text-[11px] text-muted-foreground w-20 truncate">{label}</span>
+    <span className="text-[11px] text-muted-foreground min-w-[5rem] shrink-0">{label}</span>
     <div className="flex-1 h-2 rounded-full bg-white/80 overflow-hidden">
       <div
         className={`h-full rounded-full transition-all duration-500 ${color}`}

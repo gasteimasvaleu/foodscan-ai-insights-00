@@ -196,7 +196,7 @@ export const DailyHydrationSummaryCard = () => {
 
         {/* Middle column: title + percent + ml */}
         <div className={`flex-1 flex flex-col justify-center min-w-0 self-stretch px-3 py-2 ${metricTile}`}>
-          <p className="text-white/90 text-xs font-semibold uppercase tracking-wider">
+          <p className="text-white/90 text-xs font-semibold uppercase tracking-wider leading-tight break-words">
             Hidratação do Dia
           </p>
 
@@ -212,8 +212,9 @@ export const DailyHydrationSummaryCard = () => {
             </div>
           )}
 
-          <span className="text-white/85 text-sm mt-1 truncate">
-            <CountUp value={consumedMl} /> / {goalMl} ml
+          <span className="text-white/85 text-[13px] min-[360px]:text-sm mt-1 leading-tight flex flex-wrap gap-x-1">
+            <span className="whitespace-nowrap"><CountUp value={consumedMl} /></span>
+            <span className="whitespace-nowrap">/ {goalMl} ml</span>
           </span>
         </div>
 
