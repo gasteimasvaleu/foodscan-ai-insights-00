@@ -8,7 +8,6 @@ import { QuickActions } from '@/components/QuickActions';
 import { HeroDeckRow } from '@/components/HeroDeckRow';
 import { TertiaryDeckRow } from '@/components/TertiaryDeckRow';
 import { StreakBadge } from '@/components/StreakBadge';
-import { FirstStepsCard } from '@/components/FirstStepsCard';
 import { useAuth } from '@/hooks/useAuth';
 import { useNativePlatform } from '@/hooks/useNativePlatform';
 
@@ -113,7 +112,6 @@ const Index = () => {
           <div className="max-w-4xl mx-auto space-y-6">
             <StreakBadge />
             <AuthCard />
-            <FirstStepsCard />
             {/* TEMP revisão Apple: <ToAquiPromoCard /> */}
             {/* TEMP revisão Apple: <NoveltyCard /> */}
             <HeroDeckRow />
