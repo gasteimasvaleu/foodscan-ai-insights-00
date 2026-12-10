@@ -117,13 +117,13 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
     <>
       <div
         className={cn(
-          "fixed bottom-0 left-1/2 -translate-x-1/2 z-40 max-w-[98vw] md:max-w-none pb-[env(safe-area-inset-bottom)]",
+          "fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-16px)] max-w-md md:w-auto md:max-w-none pb-[env(safe-area-inset-bottom)]",
           className,
         )}
       >
         <div
           className={cn(
-            "relative flex items-center gap-1.5 sm:gap-2 backdrop-blur-md py-2 px-2 sm:px-2.5 rounded-2xl overflow-hidden",
+            "relative flex items-center gap-1.5 sm:gap-2 backdrop-blur-md py-2 px-1.5 sm:px-2.5 rounded-2xl overflow-hidden",
             "bg-[#FA1690]/85 border border-white/30",
           )}
           style={{
@@ -144,7 +144,7 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
           />
 
           {/* Items */}
-          <div className="relative z-10 flex items-center gap-1.5 sm:gap-2.5">
+          <div className="relative z-10 flex w-full items-center justify-between gap-0.5 sm:gap-2.5">
           {items.map((item) => {
             const Icon = item.icon
             const isMore = item.url === "#more"
@@ -155,7 +155,7 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
                 key={item.name}
                 onClick={(e) => handleItemClick(item, e)}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold px-3 sm:px-3 py-3 sm:py-2 rounded-2xl min-h-[48px] min-w-[48px] flex items-center justify-center",
+                    "relative cursor-pointer text-sm font-semibold flex-1 md:flex-none min-w-0 px-1.5 sm:px-3 py-2.5 sm:py-2 rounded-2xl min-h-[44px] flex items-center justify-center",
                     "text-white/90 hover:text-white active:scale-110",
                   "transition-all duration-500",
                   moreSheetOpen && "bg-white/20 text-white",
@@ -164,7 +164,7 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
               >
                 <span className="hidden md:inline">{item.name}</span>
                 <span className="md:hidden">
-                  <Icon size={26} strokeWidth={2.5} />
+                  <Icon strokeWidth={2.5} className="w-[22px] h-[22px] min-[360px]:w-[26px] min-[360px]:h-[26px]" />
                 </span>
               </button>
             ) : (
@@ -173,7 +173,7 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
                 to={item.url}
                 onClick={(e) => handleItemClick(item, e)}
                 className={cn(
-                  "relative cursor-pointer text-sm font-semibold px-3 sm:px-3 py-3 sm:py-2 rounded-2xl min-h-[48px] min-w-[48px] flex items-center justify-center",
+                  "relative cursor-pointer text-sm font-semibold flex-1 md:flex-none min-w-0 px-1.5 sm:px-3 py-2.5 sm:py-2 rounded-2xl min-h-[44px] flex items-center justify-center",
                   "text-white/90 hover:text-white active:scale-110",
                   "transition-all duration-500",
                   isActive && "bg-white/20 text-white",
@@ -182,7 +182,7 @@ export function TubelightNavbar({ items, className }: NavBarProps) {
               >
                 <span className="hidden md:inline">{item.name}</span>
                 <span className="md:hidden">
-                  <Icon size={26} strokeWidth={2.5} />
+                  <Icon strokeWidth={2.5} className="w-[22px] h-[22px] min-[360px]:w-[26px] min-[360px]:h-[26px]" />
                 </span>
                 {isActive && (
                   <motion.div
