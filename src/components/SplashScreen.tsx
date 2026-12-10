@@ -117,6 +117,7 @@ const NativeIOSSplash: React.FC<{ isVisible: boolean; onShortTimeout: () => void
 
 const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisible, onEnd }) => {
   const [videoFailed, setVideoFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -162,12 +163,22 @@ const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisi
               preload="auto"
               disablePictureInPicture
               controls={false}
+              poster="/splash-frame.png"
+              onPlaying={() => setPlaying(true)}
               onEnded={onEnd}
               onLoadedData={handleLoadedData}
               onError={() => setVideoFailed(true)}
               className="w-full h-full object-cover pointer-events-none"
               {...({ 'webkit-playsinline': '' } as any)}
               src="/splashrosa.mp4"
+            />
+          )}
+          {!videoFailed && !playing && (
+            <img
+              src="/splash-frame.png"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+              draggable={false}
             />
           )}
         </motion.div>
