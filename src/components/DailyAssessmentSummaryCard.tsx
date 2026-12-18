@@ -9,6 +9,7 @@ import { Scale, ArrowDown, ArrowUp, Minus, Plus } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { BentoCard } from '@/components/home/BentoCard';
 
 interface Assessment {
   weight: number | null;
@@ -34,7 +35,12 @@ const daysAgoLabel = (date: string) => {
   return `há ${Math.floor(d / 30)}m`;
 };
 
-export const DailyAssessmentSummaryCard = () => {
+interface DailyAssessmentSummaryCardProps {
+  variant?: 'slide' | 'bento';
+}
+
+export const DailyAssessmentSummaryCard = ({ variant = 'slide' }: DailyAssessmentSummaryCardProps) => {
+  const isBento = variant === 'bento';
   const { user } = useAuth();
   const navigate = useNavigate();
   const [history, setHistory] = useState<Assessment[]>([]);
@@ -94,7 +100,7 @@ export const DailyAssessmentSummaryCard = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#FD46A1] via-[#FF6FB3] to-[#FF9DCB] flex items-center justify-center">
+      <div className={`w-full bg-gradient-to-br from-[#FD46A1] via-[#FF6FB3] to-[#FF9DCB] flex items-center justify-center ${isBento ? 'min-h-[190px] rounded-3xl shadow-bento' : 'h-full'}`}>
         <div className="animate-pulse text-white/80 text-sm">Carregando...</div>
       </div>
     );
@@ -113,6 +119,64 @@ export const DailyAssessmentSummaryCard = () => {
   const radius = 32;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (bfPct / 100) * circumference;
+
+  if (isBento) {
+    const bentoBmiInfo = bmi ? bmiClass(bmi) : null;
+
+    return (
+      <>
+        <BentoCard
+          tone="pink"
+          onClick={() => navigate('/profile/assessment')}
+          className="flex min-h-[190px] w-full cursor-pointer flex-col p-4 hover:shadow-bento-lg"
+          aria-label="Abrir Avaliação Física"
+        >
+          <MetricAurora />
+          <div className="relative flex items-center justify-between gap-2">
+            <p className="text-base text-bento-on">Avaliação física</p>
+            {latest && <span className="text-[10px] text-bento-on/70">{daysAgoLabel(latest.assessment_date)}</span>}
+          </div>
+
+          {latest ? (
+            <>
+              <div className="relative mt-4 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p className="text-3xl font-black leading-none text-bento-on">
+                    {weight ? <CountUp value={weight} decimals={1} /> : '—'} <span className="text-sm font-semibold">kg</span>
+                  </p>
+                  <p className="mt-2 text-[11px] text-bento-on/75">
+                    {bmi && bentoBmiInfo ? `IMC ${bmi.toFixed(1).replace('.', ',')} · ${bentoBmiInfo.label}` : 'Informe sua altura para ver o IMC'}
+                  </p>
+                </div>
+                {delta !== null && (
+                  <span className="rounded-full bg-bento-glass/85 px-2 py-1 text-[10px] font-bold text-primary">
+                    {delta === 0 ? 'estável' : `${delta > 0 ? '+' : '−'}${Math.abs(delta).toString().replace('.', ',')} kg`}
+                  </span>
+                )}
+              </div>
+              <div className="relative mt-3 flex gap-3 text-[11px] text-bento-on/75">
+                <span>Gordura: {bodyFat !== null ? `${bodyFat}%` : '—'}</span>
+              </div>
+            </>
+          ) : (
+            <div className="relative mt-4 flex-1">
+              <p className="text-sm text-bento-on">Comece sua jornada</p>
+              <p className="mt-1 text-[11px] leading-snug text-bento-on/70">Registre sua primeira avaliação.</p>
+            </div>
+          )}
+
+          <button
+            onClick={handleOpen}
+            className="relative z-10 mt-auto w-full rounded-full border border-bento-glass/30 bg-bento-glass/20 py-2 text-[11px] font-bold text-bento-on backdrop-blur-md transition-all hover:bg-bento-glass/30 active:scale-95"
+          >
+            {latest ? 'Registrar peso' : 'Registrar agora'}
+          </button>
+        </BentoCard>
+
+        <WeightDialog open={open} onOpenChange={setOpen} value={weightInput} onChange={setWeightInput} onSave={handleSave} saving={saving} />
+      </>
+    );
+  }
 
   // Empty state
   if (!latest) {

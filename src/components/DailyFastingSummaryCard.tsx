@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Timer, Trophy, Flame, Zap, Sparkles, Battery, Utensils } from 'lucide-react';
+import { BentoCard } from '@/components/home/BentoCard';
 
 const QUICK_PROTOCOLS = [
   { label: '16:8', hours: 16 },
@@ -23,7 +24,12 @@ const FAST_PHASES = [
 const getPhase = (hours: number) =>
   FAST_PHASES.find(p => hours < p.max) ?? FAST_PHASES[FAST_PHASES.length - 1];
 
-export const DailyFastingSummaryCard = () => {
+interface DailyFastingSummaryCardProps {
+  variant?: 'slide' | 'bento';
+}
+
+export const DailyFastingSummaryCard = ({ variant = 'slide' }: DailyFastingSummaryCardProps) => {
+  const isBento = variant === 'bento';
   const { user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
@@ -131,7 +137,7 @@ export const DailyFastingSummaryCard = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-600 flex items-center justify-center">
+      <div className={`w-full bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-600 flex items-center justify-center ${isBento ? 'min-h-[320px] rounded-3xl shadow-bento' : 'h-full'}`}>
         <div className="animate-pulse text-white/80 text-sm">Carregando...</div>
       </div>
     );
@@ -142,6 +148,82 @@ export const DailyFastingSummaryCard = () => {
     : 'from-purple-500 via-violet-500 to-indigo-600';
 
   const ringStroke = goalReached ? '#fde68a' : 'white';
+
+  if (isBento) {
+    return (
+      <BentoCard
+        tone="fasting"
+        onClick={() => navigate('/jejum')}
+        className="flex min-h-[320px] w-full cursor-pointer flex-col p-4 hover:shadow-bento-lg"
+        aria-label="Abrir Jejum Intermitente"
+      >
+        <MetricAurora />
+        <div className="relative flex items-center justify-between gap-2">
+          <p className="text-base text-bento-on">Jejum</p>
+          <span className="rounded-full border border-bento-glass/20 bg-bento-glass/15 px-2 py-0.5 text-[11px] text-bento-on">{protocol}</span>
+        </div>
+
+        <div className="relative mt-3 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            {isFasting ? (
+              <>
+                <p className="text-2xl min-[420px]:text-3xl font-black leading-none text-bento-on">
+                  {goalReached ? formatTime(elapsedHours) : formatTime(remainingHours)}
+                </p>
+                <p className="mt-1.5 text-[11px] text-bento-on/70">{goalReached ? 'meta atingida' : 'restantes'}</p>
+                <div className={`mt-3 flex items-center gap-1 ${phase.color}`}>
+                  <phase.Icon className="h-3.5 w-3.5" />
+                  <span className="text-[11px] font-semibold">{phase.label}</span>
+                </div>
+                <p className="mt-1.5 text-[10px] leading-tight text-bento-on/60">Decorrido {formatTime(elapsedHours)}</p>
+              </>
+            ) : (
+              <>
+                <p className="text-xl font-black leading-tight text-bento-on">Pronto?</p>
+                <p className="mt-1.5 text-[11px] leading-snug text-bento-on/70">Escolha um protocolo para começar.</p>
+              </>
+            )}
+          </div>
+
+          <div className="relative h-16 w-16 min-[420px]:h-[84px] min-[420px]:w-[84px] shrink-0">
+            <svg viewBox="0 0 92 92" className="h-full w-full -rotate-90">
+              <circle cx="46" cy="46" r={radius} fill="none" stroke="hsl(var(--bento-glass) / 0.2)" strokeWidth="7" />
+              <circle
+                cx="46" cy="46" r={radius} fill="none" stroke="hsl(var(--bento-glass))" strokeWidth="7" strokeLinecap="round"
+                strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} className="transition-all duration-700"
+              />
+            </svg>
+            <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-bento-on"><CountUp value={percentage} />%</span>
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-auto pt-4">
+          {isFasting ? (
+            <button
+              onClick={stopFast}
+              disabled={busy}
+              className="w-full rounded-full border border-bento-glass/30 bg-bento-glass/20 py-2 text-xs font-bold text-bento-on backdrop-blur-md transition-all hover:bg-bento-glass/30 active:scale-95 disabled:opacity-50"
+            >
+              Encerrar jejum
+            </button>
+          ) : (
+            <div className="flex gap-1.5">
+              {QUICK_PROTOCOLS.map((p) => (
+                <button
+                  key={p.label}
+                  onClick={(e) => startFast(e, p)}
+                  disabled={busy}
+                  className="flex-1 rounded-full border border-bento-glass/30 bg-bento-glass/20 py-1.5 text-[11px] font-bold text-bento-on backdrop-blur-md transition-all hover:bg-bento-glass/30 active:scale-95 disabled:opacity-50"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </BentoCard>
+    );
+  }
 
   return (
     <div

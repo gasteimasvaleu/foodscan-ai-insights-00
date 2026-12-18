@@ -9,3 +9,6 @@
 - Health UI text uses healthProviderName() (Apple Health / Health Connect); public/privacypolicy.html is required by Health Connect.
 - SplashScreen keeps both branches: iOS native image, web/Android video.
 - Do not change capacitor.config.ts, appflow.config.json, scripts/cap-sync.sh or package.json allowScripts; warn the user with per-platform impact first.
+
+## Home bento
+- Home-specific bento layout pieces live in `src/components/home`; metric components keep their data/actions and default `slide` variant — separates layout from data and preserves the pre-bento restore path.

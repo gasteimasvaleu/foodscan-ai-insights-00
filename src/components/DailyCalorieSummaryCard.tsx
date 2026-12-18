@@ -1,7 +1,8 @@
 
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CountUp, MetricAurora, metricTileLight } from '@/components/metrics/MetricShell';
+import { CountUp, MetricAurora, metricTileDark, metricTileLight } from '@/components/metrics/MetricShell';
+import { BentoCard } from '@/components/home/BentoCard';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Flame } from 'lucide-react';
@@ -20,7 +21,12 @@ interface DailyData {
   burnedCalories: number;
 }
 
-export const DailyCalorieSummaryCard = () => {
+interface DailyCalorieSummaryCardProps {
+  variant?: 'slide' | 'bento';
+}
+
+export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSummaryCardProps) => {
+  const isBento = variant === 'bento';
   const { user } = useAuth();
   const navigate = useNavigate();
   const [data, setData] = useState<DailyData | null>(null);
@@ -89,7 +95,7 @@ export const DailyCalorieSummaryCard = () => {
   // CTA when no goals
   if (!hasGoals) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-xl">
+      <div className={`w-full flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 p-4 ${isBento ? 'min-h-[260px] rounded-3xl shadow-bento' : 'h-full rounded-xl'}`}>
         <Flame className="w-10 h-10 text-orange-500 mb-2" />
         <p className="text-sm font-semibold text-foreground mb-1">Configure suas metas</p>
         <p className="text-xs text-muted-foreground text-center mb-3">
@@ -107,7 +113,7 @@ export const DailyCalorieSummaryCard = () => {
 
   if (!data) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 rounded-xl">
+      <div className={`w-full flex items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 ${isBento ? 'min-h-[260px] rounded-3xl shadow-bento' : 'h-full rounded-xl'}`}>
         <div className="animate-pulse text-sm text-muted-foreground">Carregando...</div>
       </div>
     );
@@ -125,6 +131,68 @@ export const DailyCalorieSummaryCard = () => {
   const radius = (ringSize - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (consumedPercent / 100) * circumference;
+
+  if (isBento) {
+    const bentoRingSize = 92;
+    const bentoRadius = (bentoRingSize - strokeWidth) / 2;
+    const bentoCircumference = 2 * Math.PI * bentoRadius;
+    const bentoDashOffset = bentoCircumference - (consumedPercent / 100) * bentoCircumference;
+
+    return (
+      <BentoCard
+        tone="dark"
+        onClick={() => navigate('/controle-diario')}
+        className="min-h-[300px] w-full cursor-pointer p-5 hover:shadow-bento-lg"
+        aria-label="Abrir Controle Diário"
+      >
+        <MetricAurora tone="primary" />
+        <div className="relative flex items-center justify-between gap-3">
+          <p className="text-base text-bento-on">Calorias</p>
+          <span className="text-[11px] text-bento-on/60">Meta {data.goalCalories.toLocaleString('pt-BR')} kcal</span>
+        </div>
+
+        <div className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <div className="min-w-0">
+            <p className="text-3xl font-black leading-none text-bento-on"><CountUp value={remaining} /></p>
+            <p className="mt-1.5 text-[11px] text-bento-on/65">kcal restantes</p>
+          </div>
+
+          <div className="relative flex items-center justify-center">
+            <svg width={bentoRingSize} height={bentoRingSize} className="-rotate-90">
+              <circle cx={bentoRingSize / 2} cy={bentoRingSize / 2} r={bentoRadius} fill="none" stroke="hsl(var(--bento-glass) / 0.15)" strokeWidth={strokeWidth} />
+              <circle
+                cx={bentoRingSize / 2}
+                cy={bentoRingSize / 2}
+                r={bentoRadius}
+                fill="none"
+                stroke="hsl(var(--primary))"
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                strokeDasharray={bentoCircumference}
+                strokeDashoffset={bentoDashOffset}
+                className="transition-all duration-700"
+              />
+            </svg>
+            <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-bento-on">
+              <CountUp value={Math.round(consumedPercent)} />%
+            </span>
+          </div>
+
+          <div className="min-w-0 text-right">
+            <p className="text-2xl font-black leading-none text-bento-on"><CountUp value={data.consumedCalories} /></p>
+            <p className="mt-1.5 text-[11px] text-bento-on/65">consumidas</p>
+            <p className="mt-2 text-[11px] text-bento-on/50">{data.burnedCalories.toLocaleString('pt-BR')} kcal queimadas</p>
+          </div>
+        </div>
+
+        <div className={`relative mt-5 space-y-2 px-3 py-3 ${metricTileDark}`}>
+          <MacroBar dark label="Carboidratos" current={data.consumedCarbs} goal={data.goalCarbs} percent={carbsPercent} color="bg-amber-400" />
+          <MacroBar dark label="Proteínas" current={data.consumedProteins} goal={data.goalProteins} percent={proteinsPercent} color="bg-primary" />
+          <MacroBar dark label="Gorduras" current={data.consumedFats} goal={data.goalFats} percent={fatsPercent} color="bg-blue-400" />
+        </div>
+      </BentoCard>
+    );
+  }
 
   return (
     <div
@@ -189,16 +257,16 @@ export const DailyCalorieSummaryCard = () => {
   );
 };
 
-const MacroBar = ({ label, current, goal, percent, color }: { label: string; current: number; goal: number; percent: number; color: string }) => (
+const MacroBar = ({ label, current, goal, percent, color, dark = false }: { label: string; current: number; goal: number; percent: number; color: string; dark?: boolean }) => (
   <div className="flex items-center gap-2">
-    <span className="text-[11px] text-muted-foreground min-w-[5rem] shrink-0">{label}</span>
-    <div className="flex-1 h-2 rounded-full bg-white/80 overflow-hidden">
+    <span className={`text-[11px] min-w-[5rem] shrink-0 ${dark ? 'text-bento-on/70' : 'text-muted-foreground'}`}>{label}</span>
+    <div className={`flex-1 h-2 rounded-full overflow-hidden ${dark ? 'bg-bento-glass/15' : 'bg-white/80'}`}>
       <div
         className={`h-full rounded-full transition-all duration-500 ${color}`}
         style={{ width: `${percent}%` }}
       />
     </div>
-    <span className="text-[11px] text-muted-foreground w-16 text-right">
+    <span className={`text-[11px] w-16 text-right ${dark ? 'text-bento-on/70' : 'text-muted-foreground'}`}>
       {Math.round(current)}/{goal}g
     </span>
   </div>

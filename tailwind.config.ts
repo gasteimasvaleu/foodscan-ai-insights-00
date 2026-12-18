@@ -69,6 +69,13 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				bento: {
+					dark: 'hsl(var(--bento-dark))',
+					'dark-foreground': 'hsl(var(--bento-dark-foreground))',
+					on: 'hsl(var(--bento-on-color))',
+					glass: 'hsl(var(--bento-glass))',
+					light: 'hsl(var(--bento-light))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -83,6 +90,15 @@ export default {
 			backgroundImage: {
 				'gradient-primary': '#F7FAFB',
 				'gradient-card': 'linear-gradient(145deg, #FFFFFF 0%, #FFF5F8 100%)',
+				'bento-dark-gradient': 'var(--gradient-bento-dark)',
+				'bento-pink-gradient': 'var(--gradient-bento-pink)',
+				'bento-hydration-gradient': 'var(--gradient-bento-hydration)',
+				'bento-fasting-gradient': 'var(--gradient-bento-fasting)',
+				'bento-light-gradient': 'var(--gradient-bento-light)',
+			},
+			boxShadow: {
+				bento: 'var(--shadow-bento)',
+				'bento-lg': 'var(--shadow-bento-lg)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

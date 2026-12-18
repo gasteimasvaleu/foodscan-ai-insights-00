@@ -5,6 +5,8 @@ import { BarChart, Bar, XAxis, ResponsiveContainer } from 'recharts';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useHealthKit } from '@/hooks/useHealthKit';
+import { cn } from '@/lib/utils';
+import { bentoBaseClasses, bentoToneClasses } from '@/components/home/BentoCard';
 
 interface BalanceDay {
   day: string;
@@ -30,7 +32,12 @@ const emptyWeek = (): BalanceDay[] => {
   return out;
 };
 
-export const MiniBalanceCard: React.FC = () => {
+interface MiniBalanceCardProps {
+  variant?: 'slide' | 'bento';
+}
+
+export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'slide' }) => {
+  const isBento = variant === 'bento';
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isConnected: hkConnected, getWeeklyData: getHKWeeklyData } = useHealthKit();
@@ -127,12 +134,16 @@ export const MiniBalanceCard: React.FC = () => {
   return (
       <button
         onClick={() => navigate('/graficos-progresso')}
-        className="relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all text-left"
+        className={cn(
+          isBento
+            ? cn(bentoBaseClasses, bentoToneClasses.light, 'h-[190px] w-full hover:shadow-bento-lg')
+            : 'relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl',
+          'text-left active:scale-[0.98] transition-all'
+        )}
       >
-        {/* placeholder para igualar a altura do card de treino */}
-        <div className="invisible aspect-[5/4]" />
+        {!isBento && <div className="invisible aspect-[5/4]" />}
 
-        <div className="absolute inset-0 flex flex-col p-3">
+        <div className={cn('absolute inset-0 flex flex-col', isBento ? 'p-4' : 'p-3')}>
           <div className="flex-shrink-0">
             <p className="text-[10px] uppercase tracking-wide text-foreground/60 leading-none">
               Últimos 7 dias
@@ -150,8 +161,8 @@ export const MiniBalanceCard: React.FC = () => {
                   tick={{ fontSize: 9, fill: 'hsl(var(--foreground) / 0.6)' }}
                   interval={0}
                 />
-                <Bar dataKey="consumed" fill="#FD46A1" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="burned" fill="#FFB3D4" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="burned" fill="hsl(var(--primary) / 0.3)" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { CountUp, MetricAurora, metricTile } from '@/components/metrics/MetricShell';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { Plus, Trophy } from 'lucide-react';
+import { Droplet, Plus, Trophy } from 'lucide-react';
+import { BentoCard } from '@/components/home/BentoCard';
 import { toast } from 'sonner';
 
 const QUICK_ADDS = [200, 300, 500];
@@ -29,7 +30,12 @@ const getMonday = (d: Date) => {
   return m;
 };
 
-export const DailyHydrationSummaryCard = () => {
+interface DailyHydrationSummaryCardProps {
+  variant?: 'slide' | 'bento';
+}
+
+export const DailyHydrationSummaryCard = ({ variant = 'slide' }: DailyHydrationSummaryCardProps) => {
+  const isBento = variant === 'bento';
   const { user } = useAuth();
   const navigate = useNavigate();
   const [goalMl, setGoalMl] = useState(3000);
@@ -126,7 +132,7 @@ export const DailyHydrationSummaryCard = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500 flex items-center justify-center">
+      <div className={`w-full bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500 flex items-center justify-center ${isBento ? 'min-h-[320px] rounded-3xl shadow-bento' : 'h-full'}`}>
         <div className="animate-pulse text-white/80 text-sm">Carregando...</div>
       </div>
     );
@@ -143,6 +149,86 @@ export const DailyHydrationSummaryCard = () => {
   const bgClass = goalReached
     ? 'bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-500'
     : 'bg-gradient-to-br from-blue-400 via-cyan-400 to-teal-500';
+
+  if (isBento) {
+    const radius = 32;
+    const circumference = 2 * Math.PI * radius;
+    const dashOffset = circumference - (percentage / 100) * circumference;
+
+    return (
+      <BentoCard
+        tone="hydration"
+        onClick={() => navigate('/hidratacao')}
+        className="min-h-[320px] w-full cursor-pointer p-4 hover:shadow-bento-lg"
+        aria-label="Abrir Hidratação"
+      >
+        <MetricAurora />
+        <div className="relative flex items-center justify-between gap-2">
+          <p className="text-base text-bento-on">Hidratação</p>
+          {goalReached && <Trophy className="h-4 w-4 text-bento-on" />}
+        </div>
+
+        <div className="relative mt-3 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-1">
+              <span className="text-3xl min-[420px]:text-4xl font-black leading-none text-bento-on"><CountUp value={percentage} /></span>
+              <span className="text-lg font-semibold text-bento-on/75">%</span>
+            </div>
+            <p className="mt-2 flex flex-wrap gap-x-1 text-[12px] leading-tight text-bento-on/80">
+              <span className="whitespace-nowrap"><CountUp value={consumedMl} /></span>
+              <span className="whitespace-nowrap">/ {goalMl} ml</span>
+            </p>
+          </div>
+          <div className="relative h-16 w-16 min-[420px]:h-[76px] min-[420px]:w-[76px] shrink-0">
+            <svg viewBox="0 0 76 76" className="h-full w-full -rotate-90">
+              <circle cx="38" cy="38" r={radius} fill="none" stroke="hsl(var(--bento-glass) / 0.2)" strokeWidth="6" />
+              <circle
+                cx="38" cy="38" r={radius} fill="none" stroke="hsl(var(--bento-glass))" strokeWidth="6" strokeLinecap="round"
+                strokeDasharray={circumference} strokeDashoffset={dashOffset} className="transition-all duration-700"
+              />
+            </svg>
+            <Droplet className="absolute inset-0 m-auto h-5 w-5 text-bento-on" />
+          </div>
+        </div>
+
+        <div className="relative mt-4 rounded-2xl border border-bento-glass/20 bg-bento-glass/15 px-3 py-2 backdrop-blur-md">
+          <div className="flex h-12 items-end justify-between gap-1.5">
+            {weekly.map((ml, i) => {
+              const rawPct = goalMl > 0 ? (ml / goalMl) * 100 : 0;
+              const heightPct = ml > 0 ? Math.max(8, Math.min(100, rawPct)) : 4;
+              return (
+                <div key={i} className="relative h-full w-2 overflow-hidden rounded-full bg-bento-glass/20">
+                  <div
+                    className={`absolute bottom-0 w-full rounded-full ${i === todayIdx ? 'bg-bento-on' : 'bg-bento-on/75'}`}
+                    style={{ height: `${heightPct}%` }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-1.5 flex justify-between gap-1">
+            {DAY_LABELS.map((label, i) => (
+              <span key={i} className={`w-2 text-center text-[9px] ${i === todayIdx ? 'font-bold text-bento-on' : 'text-bento-on/65'}`}>{label}</span>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-3 flex items-center gap-1.5">
+          {QUICK_ADDS.map((ml) => (
+            <button
+              key={ml}
+              onClick={(e) => quickAdd(e, ml)}
+              disabled={adding !== null}
+              className="flex-1 rounded-full border border-bento-glass/30 bg-bento-glass/20 px-1 py-1.5 text-[11px] font-bold text-bento-on backdrop-blur-md transition-all hover:bg-bento-glass/30 active:scale-95 disabled:opacity-50"
+              aria-label={`Adicionar ${ml}ml`}
+            >
+              +{ml}
+            </button>
+          ))}
+        </div>
+      </BentoCard>
+    );
+  }
 
   return (
     <div

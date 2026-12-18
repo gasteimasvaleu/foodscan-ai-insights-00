@@ -5,8 +5,7 @@ import { NoveltyCard } from '@/components/NoveltyCard';
 import { MercadoFacilPromoCard } from '@/components/MercadoFacilPromoCard';
 import { ToAquiPromoCard } from '@/components/ToAquiPromoCard';
 import { QuickActions } from '@/components/QuickActions';
-import { HeroDeckRow } from '@/components/HeroDeckRow';
-import { TertiaryDeckRow } from '@/components/TertiaryDeckRow';
+import { HomeBentoGrid } from '@/components/home/HomeBentoGrid';
 import { StreakBadge } from '@/components/StreakBadge';
 import { useAuth } from '@/hooks/useAuth';
 import { useNativePlatform } from '@/hooks/useNativePlatform';
@@ -114,9 +113,7 @@ const Index = () => {
             <AuthCard />
             {/* TEMP revisão Apple: <ToAquiPromoCard /> */}
             {/* TEMP revisão Apple: <NoveltyCard /> */}
-            <HeroDeckRow />
-            {/* TEMP revisão Apple: SecondaryDeckRow (Loja + Balanço) removido */}
-            <TertiaryDeckRow />
+            <HomeBentoGrid />
             {/* TEMP revisão Apple: <MercadoFacilPromoCard /> */}
             <QuickActions />
           </div>

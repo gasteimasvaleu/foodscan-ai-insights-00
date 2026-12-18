@@ -34,6 +34,20 @@
 
     --radius: 0.5rem;
 
+    /* Home bento */
+    --bento-dark: 230 22% 16%;
+    --bento-dark-foreground: 0 0% 100%;
+    --bento-on-color: 0 0% 100%;
+    --bento-glass: 0 0% 100%;
+    --bento-light: 336 100% 99%;
+    --shadow-bento: 0 18px 45px -24px hsl(230 30% 15% / 0.32);
+    --shadow-bento-lg: 0 24px 55px -24px hsl(230 30% 15% / 0.38);
+    --gradient-bento-dark: linear-gradient(145deg, hsl(230 22% 18%), hsl(230 20% 12%));
+    --gradient-bento-pink: linear-gradient(145deg, hsl(337 98% 64%), hsl(337 92% 72%));
+    --gradient-bento-hydration: linear-gradient(145deg, hsl(199 89% 48%), hsl(187 82% 52%));
+    --gradient-bento-fasting: linear-gradient(145deg, hsl(262 72% 58%), hsl(246 72% 64%));
+    --gradient-bento-light: linear-gradient(145deg, hsl(0 0% 100% / 0.92), hsl(336 100% 99% / 0.78));
+
     /* Splash Screen Colors */
     --primary-glow: 330 100% 50%;
     --gradient-primary: linear-gradient(135deg, hsl(336 100% 40%), hsl(330 100% 50%), hsl(340 100% 45%));

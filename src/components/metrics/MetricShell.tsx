@@ -62,4 +62,5 @@ export const MetricHeader = ({ title, badge, dark = false }: { title: string; ba
 
 export const metricTile = 'rounded-2xl bg-white/15 border border-white/25 backdrop-blur-md shadow-[inset_0_1px_0_hsl(0_0%_100%/0.25)]';
 export const metricTileLight = 'rounded-2xl bg-white/60 border border-white/80 backdrop-blur-md shadow-sm';
+export const metricTileDark = 'rounded-2xl bg-bento-glass/10 border border-bento-glass/15 backdrop-blur-md shadow-[inset_0_1px_0_hsl(0_0%_100%/0.12)]';
 export const metricBtn = 'relative z-10 bg-white text-primary shadow-[0_6px_16px_-6px_hsl(0_0%_0%/0.35)] hover:bg-white/90 active:scale-95 disabled:opacity-50 transition-all rounded-full font-bold flex items-center justify-center gap-1';
