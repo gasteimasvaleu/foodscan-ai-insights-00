@@ -1,3 +1,5 @@
+import { AppSection } from '@/components/AppSection';
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useState, useEffect } from "react";
 import { normalizeHeightCm } from "@/lib/height";
 import { useAuth } from "@/hooks/useAuth";
@@ -272,9 +274,9 @@ export default function ChartsProgress() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 flex items-center justify-center">
+        <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="container max-w-4xl mx-auto px-[13px]">
-            <div className="max-w-md mx-auto text-center space-y-6">
+            <div className="max-w-md mx-auto text-center space-y-4">
               <h1 className="text-3xl font-bold text-gray-800">Acesso Restrito</h1>
               <p className="text-gray-600">Você precisa estar logado para acessar esta página.</p>
               <Button onClick={() => navigate("/")} className="mt-4">Retornar à Página Inicial</Button>
@@ -296,58 +298,31 @@ export default function ChartsProgress() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
+      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
         <div className="container mx-auto px-[13px] pb-8 max-w-4xl">
           {/* Header */}
-          <div className="mb-6 animate-fade-in">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-              <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                <BarChart3 className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">Gráficos e Progresso</h1>
-            </div>
+          <div className="mb-3 animate-fade-in">
+            <AppPageHeader title="Gráficos e Progresso" icon={BarChart3} />
           </div>
 
-          {/* Estatísticas Gerais */}
-          <Card className="mb-8 bg-[#FFD1E7] rounded-3xl shadow-xl border border-white/20">
-            <CardHeader>
-              <CardTitle className="text-center">Estatísticas Gerais</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 rounded-2xl bg-[#F9FAFB]">
-                  <Utensils className="w-8 h-8 mx-auto mb-2 text-pink-500" />
-                  <p className="text-2xl font-bold text-[#FD46A1]">{stats.totalMeals}</p>
-                  <p className="text-sm text-muted-foreground">Refeições</p>
-                </div>
-                <div className="text-center p-4 rounded-2xl bg-[#F9FAFB]">
-                  <Flame className="w-8 h-8 mx-auto mb-2 text-pink-500" />
-                  <p className="text-2xl font-bold text-[#FD46A1]">{stats.totalCaloriesConsumed.toLocaleString()}</p>
-                  <p className="text-sm text-muted-foreground">Calorias</p>
-                </div>
-                <div className="text-center p-4 rounded-2xl bg-[#F9FAFB]">
-                  <Dumbbell className="w-8 h-8 mx-auto mb-2 text-pink-500" />
-                  <p className="text-2xl font-bold text-[#FD46A1]">{stats.totalExercises}</p>
-                  <p className="text-sm text-muted-foreground">Exercícios</p>
-                </div>
-                <div className="text-center p-4 rounded-2xl bg-[#F9FAFB]">
-                  <Calendar className="w-8 h-8 mx-auto mb-2 text-pink-500" />
-                  <p className="text-2xl font-bold text-[#FD46A1]">{stats.activeDays}</p>
-                  <p className="text-sm text-muted-foreground">Dias Ativos</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <AppSection title="Estatísticas gerais" tone="dark" className="mb-3">
+            <div className="grid grid-cols-2 gap-y-4 md:grid-cols-4">
+              <div className="text-center"><Utensils className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalMeals}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Refeições</p></div>
+              <div className="text-center"><Flame className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalCaloriesConsumed.toLocaleString()}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Calorias</p></div>
+              <div className="text-center"><Dumbbell className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalExercises}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Exercícios</p></div>
+              <div className="text-center"><Calendar className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.activeDays}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Dias ativos</p></div>
+            </div>
+          </AppSection>
 
           {/* Balanço Calórico */}
           {calorieBalanceData.length > 0 && (
-            <Card className="mb-8 bg-card/80 backdrop-blur-sm border-border/50 shadow-xl">
+            <Card className="mb-3 rounded-3xl border-border/60 bg-card shadow-bento">
               <CardHeader>
-                <CardTitle className="text-center text-2xl font-semibold">Balanço Calórico</CardTitle>
+                <CardTitle className="text-left text-[13px] font-normal text-primary">Balanço Calórico</CardTitle>
                 <CardDescription className="text-center">Últimos 7 dias - Calorias consumidas vs gastas</CardDescription>
               </CardHeader>
               <CardContent className="px-3">
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={240}>
                   <BarChart data={calorieBalanceData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: "hsl(var(--foreground))" }} />
@@ -368,14 +343,14 @@ export default function ChartsProgress() {
                         return value;
                       }}
                     />
-                    <Bar dataKey="consumed" fill="hsl(142, 76%, 36%)" radius={[8, 8, 0, 0]} name="consumed" />
-                    <Bar dataKey="burned" fill="hsl(24, 95%, 53%)" radius={[8, 8, 0, 0]} name="burned" />
+                    <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={[8, 8, 0, 0]} name="consumed" />
+                    <Bar dataKey="burned" fill="hsl(var(--metric-water))" radius={[8, 8, 0, 0]} name="burned" />
                   </BarChart>
                 </ResponsiveContainer>
 
                 {/* Summary */}
-                <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="text-center p-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-blue-500/5">
+                <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+                  <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-2">TMB Diária</p>
                     {!editBMR && (
                       <p className="text-xs font-medium text-primary mb-2">Defina sua TMB pela calculadora</p>
@@ -394,7 +369,7 @@ export default function ChartsProgress() {
                         </Button>
                         <Dialog open={showBMRCalculator} onOpenChange={setShowBMRCalculator}>
                           <DialogTrigger asChild>
-                            <Button size="sm" variant={editBMR ? "outline" : "default"} className="h-7 px-2">
+                            <Button size="sm" variant={editBMR ? "outline" : "default"} className="h-7 px-2" aria-label="Abrir calculadora de TMB">
                               <Calculator className="w-3 h-3" />
                             </Button>
                           </DialogTrigger>
@@ -433,22 +408,22 @@ export default function ChartsProgress() {
                       </div>
                     </div>
                   </div>
-                  <div className="text-center p-3 rounded-lg bg-gradient-to-br from-green-500/10 to-green-500/5">
+                  <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Total Consumido</p>
-                    <p className="text-xl font-bold text-green-600">
+                    <p className="text-lg font-semibold text-foreground">
                       {calorieBalanceData.reduce((sum, day) => sum + day.consumed, 0).toLocaleString()} kcal
                     </p>
                   </div>
-                  <div className="text-center p-3 rounded-lg bg-gradient-to-br from-orange-500/10 to-orange-500/5">
+                  <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Total Gasto</p>
                     <p className="text-sm text-muted-foreground">TMB: {(editBMR * 7).toLocaleString()} kcal</p>
-                    <p className="text-xl font-bold text-orange-600">
+                    <p className="text-lg font-semibold text-foreground">
                       {calorieBalanceData.reduce((sum, day) => sum + day.burned, 0).toLocaleString()} kcal
                     </p>
                   </div>
-                  <div className="text-center p-3 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5">
+                  <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Saldo</p>
-                    <p className={`text-xl font-bold ${calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? 'text-primary' : 'text-red-600'}`}>
+                    <p className={`text-lg font-semibold ${calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? 'text-primary' : 'text-red-600'}`}>
                       {calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? '+' : ''}
                       {calorieBalanceData.reduce((sum, day) => sum + day.balance, 0).toLocaleString()} kcal
                     </p>
@@ -470,18 +445,18 @@ export default function ChartsProgress() {
 
           {/* Gráfico de Progresso */}
           {weeklyData.length > 0 && (
-            <Card className="mb-8 bg-card/80 backdrop-blur-sm border-border/50 shadow-xl">
+            <Card className="mb-3 rounded-3xl border-border/60 bg-card shadow-bento">
               <CardHeader>
-                <CardTitle className="text-center text-2xl font-semibold">Gráfico de Progresso</CardTitle>
+                <CardTitle className="text-left text-[13px] font-normal text-primary">Gráfico de Progresso</CardTitle>
                 <CardDescription className="text-center">Média de calorias por dia nas últimas 4 semanas</CardDescription>
               </CardHeader>
               <CardContent className="px-3">
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={240}>
                   <AreaChart data={weeklyData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorCalories" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="#6C63FF" stopOpacity={0} />
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8} />
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -494,8 +469,8 @@ export default function ChartsProgress() {
                         borderRadius: "8px"
                       }}
                     />
-                    <Area type="monotone" dataKey="calories" stroke="#6C63FF" fillOpacity={1} fill="url(#colorCalories)" name="Calorias" />
-                    <Area type="monotone" dataKey="goal" stroke="#10b981" strokeDasharray="5 5" fill="none" name="Meta" />
+                    <Area type="monotone" dataKey="calories" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorCalories)" name="Calorias" />
+                    <Area type="monotone" dataKey="goal" stroke="hsl(var(--muted-foreground))" strokeDasharray="5 5" fill="none" name="Meta" />
                   </AreaChart>
                 </ResponsiveContainer>
               </CardContent>

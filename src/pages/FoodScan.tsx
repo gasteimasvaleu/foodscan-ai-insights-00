@@ -1,3 +1,5 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
+import { AppSection } from '@/components/AppSection';
 import React, { useState, useEffect } from 'react';
 import { ImageUpload } from '@/components/ImageUpload';
 import { FoodNutritionResults } from '@/components/FoodNutritionResults';
@@ -618,165 +620,40 @@ const FoodScan = () => {
 
   return (
     <>
-      <VideoOverlay 
-        isVisible={isAnalyzing || isDescribing || isBarcodeAnalyzing} 
-        message={isBarcodeAnalyzing ? "Consultando base de dados..." : "Analisando seu prato..."} 
-        subMessage={isBarcodeAnalyzing ? "Buscando informações nutricionais do produto" : "Nossa IA está identificando os alimentos"} 
-      />
+      <VideoOverlay isVisible={isAnalyzing || isDescribing || isBarcodeAnalyzing} message={isBarcodeAnalyzing ? 'Consultando base de dados...' : 'Analisando seu prato...'} subMessage={isBarcodeAnalyzing ? 'Buscando informações nutricionais do produto' : 'Nossa IA está identificando os alimentos'} />
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-8">
-          {/* Header Card */}
-          <div className="mb-6 animate-fade-in">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                  <Scan className="w-6 h-6 text-white" />
-                </div>
-                <h1 className="text-xl font-bold text-[#FD46A1]">FoodScan</h1>
-              </div>
-              {isGated && (
-                <span className="text-xs font-medium bg-white/70 text-[#FD46A1] rounded-full px-3 py-1">
-                  {remaining}/{FOODSCAN_DAILY_LIMIT} grátis hoje
-                </span>
+      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)] font-inter">
+        <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+          <AppPageHeader title="FoodScan" icon={Scan} aside={isGated ? <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] text-primary">{remaining}/{FOODSCAN_DAILY_LIMIT} grátis hoje</span> : undefined} />
+
+          {(isBarcodeAnalyzing || isAnalyzing || isDescribing) ? null : incompleteProductData ? (
+            <AppSection title="Produto identificado" contentClassName="text-center">
+              <Badge variant="outline" className="gap-1.5 border-primary/30 text-primary"><BarChart3 className="h-3 w-3" />Dados incompletos</Badge>
+              <h2 className="mt-3 text-base font-medium text-foreground">{incompleteProductData.foodName}</h2>
+              {incompleteProductData.brands && <p className="mt-1 text-xs text-muted-foreground">Marca: {incompleteProductData.brands}</p>}
+              <p className="mx-auto mt-3 max-w-md text-xs leading-5 text-muted-foreground">O produto foi encontrado no Open Food Facts, mas não possui dados nutricionais completos.</p>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center"><Button onClick={handleFallbackToAI} className="h-10 rounded-full text-xs" disabled={isAnalyzing}>{isAnalyzing ? 'Analisando...' : 'Completar com IA'}</Button><Button variant="outline" onClick={handleReset} className="h-10 rounded-full text-xs">Nova análise</Button></div>
+            </AppSection>
+          ) : nutritionData ? (
+            <div data-results-section className="space-y-3">
+              {nutritionData.source === 'open-food-facts' && <div className="text-center"><Badge variant="secondary" className="gap-1.5"><BarChart3 className="h-3 w-3" />Dados do Open Food Facts</Badge></div>}
+              {nutritionData.source === 'ai' && nutritionData.barcode && <div className="text-center"><Badge variant="outline" className="gap-1.5 border-primary/30 text-primary"><BarChart3 className="h-3 w-3" />IA + Open Food Facts</Badge></div>}
+              <FoodNutritionResults data={nutritionData} onReset={handleReset} imageUrl={selectedImage || undefined} />
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <ImageUpload onImageSelect={handleImageAnalysis} onBarcodeAnalysis={handleBarcodeAnalysis} onManualInput={handleManualInput} isAnalyzing={isAnalyzing || isBarcodeAnalyzing} />
+              {!selectedImage && !imageDescription && <RecentScans />}
+              {(selectedImage || imageDescription) && (
+                <AppSection title="Descrição da imagem">
+                  {selectedImage && <div className="mb-3 flex items-center gap-3"><img src={selectedImage} alt="Imagem selecionada" className="h-20 w-20 shrink-0 rounded-xl object-cover" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Dica:</strong> acrescente detalhes como “café sem açúcar” ou “salada com azeite” para refinar a análise.</p></div>}
+                  {isDescribing ? <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground"><div className="h-4 w-4 animate-spin rounded-full border-b-2 border-primary" />Analisando imagem...</div> : <><Textarea value={imageDescription} onChange={e => setImageDescription(e.target.value)} placeholder="A descrição da imagem aparecerá aqui..." className="mb-3 min-h-32 rounded-2xl text-base" />{imageDescription && <Button onClick={handleNutritionAnalysis} className="h-10 w-full rounded-full text-xs">Analisar nutrição</Button>}</>}
+                </AppSection>
               )}
             </div>
-          </div>
-          
-          <div className="max-w-4xl mx-auto space-y-8">
-            {(isBarcodeAnalyzing || isAnalyzing || isDescribing) ? null : incompleteProductData ? (
-              <div data-results-section className="space-y-6">
-                <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-lg p-6">
-                  <div className="text-center mb-4">
-                    <Badge variant="outline" className="gap-2 border-amber-300 text-amber-700">
-                      <BarChart3 className="w-3 h-3" />
-                      Produto identificado - Dados incompletos
-                    </Badge>
-                  </div>
-                  
-                  <div className="text-center space-y-4">
-                    <h3 className="text-lg font-semibold text-gray-800">
-                      {incompleteProductData.foodName}
-                    </h3>
-                    
-                    {incompleteProductData.brands && (
-                      <p className="text-sm text-gray-600">
-                        Marca: {incompleteProductData.brands}
-                      </p>
-                    )}
-                    
-                    <p className="text-amber-700 text-sm">
-                      O produto foi encontrado no Open Food Facts, mas não possui dados nutricionais completos.
-                    </p>
-                    
-                    <div className="flex gap-3 justify-center">
-                      <Button 
-                        onClick={handleFallbackToAI}
-                        className="bg-green-600 hover:bg-green-700"
-                        disabled={isAnalyzing}
-                      >
-                        {isAnalyzing ? "Analisando..." : "Completar com IA"}
-                      </Button>
-                      
-                      <Button 
-                        variant="outline" 
-                        onClick={handleReset}
-                      >
-                        Nova Análise
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : nutritionData ? (
-              <div data-results-section className="space-y-4">
-                {nutritionData.source === 'open-food-facts' && (
-                  <div className="text-center">
-                    <Badge variant="secondary" className="gap-2">
-                      <BarChart3 className="w-3 h-3" />
-                      Dados do Open Food Facts
-                    </Badge>
-                  </div>
-                )}
-                {nutritionData.source === 'ai' && nutritionData.barcode && (
-                  <div className="text-center">
-                    <Badge variant="outline" className="gap-2 border-pink-300 text-pink-700">
-                      <BarChart3 className="w-3 h-3" />
-                      IA + Open Food Facts
-                    </Badge>
-                  </div>
-                )}
-                <FoodNutritionResults data={nutritionData} onReset={handleReset} imageUrl={selectedImage || undefined} />
-              </div>
-            ) : (
-              <div className="space-y-8">
-                <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-2xl hover:shadow-primary/10 transition-all duration-500 rounded-3xl p-4 max-w-4xl mx-auto">
-                  <ImageUpload 
-                    onImageSelect={handleImageAnalysis} 
-                    onBarcodeAnalysis={handleBarcodeAnalysis}
-                    onManualInput={handleManualInput}
-                    isAnalyzing={isAnalyzing || isBarcodeAnalyzing}
-                  />
-                </div>
-
-                {!selectedImage && !imageDescription && <RecentScans />}
-                
-                {(selectedImage || imageDescription) && (
-                  <div data-description-section className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-white/20">
-                        <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">
-                          Descrição da Imagem
-                        </h3>
-                    
-                    {selectedImage && (
-                      <div className="mb-4 flex flex-col md:flex-row gap-4">
-                        <img src={selectedImage} alt="Imagem selecionada" className="w-32 h-32 object-cover rounded-lg mx-auto md:mx-0" />
-                        <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg flex-1">
-                          <div className="flex">
-                            <div className="ml-3">
-                              <p className="text-sm text-blue-700">
-                                💡 <strong>Dica:</strong> Para uma análise mais refinada, você pode adicionar informações específicas no campo abaixo. 
-                                Por exemplo: "café sem açúcar", "pizza margherita", "salada com azeite", etc.
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    
-                    {isDescribing ? (
-                      <div className="flex items-center space-x-2">
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-500"></div>
-                        <span className="text-gray-600">Analisando imagem...</span>
-                      </div>
-                    ) : (
-                      <>
-                        <Textarea
-                          value={imageDescription}
-                          onChange={(e) => setImageDescription(e.target.value)}
-                          placeholder="A descrição da imagem aparecerá aqui..."
-                          className="min-h-[200px] md:min-h-[250px] mb-4"
-                        />
-                        
-                        {imageDescription && (
-                          <div>
-                            <Button
-                              onClick={handleNutritionAnalysis}
-                              className="w-full bg-primary-500 hover:bg-primary-600 text-white rounded-xl"
-                            >
-                              Analisar Nutrição
-                            </Button>
-                          </div>
-                        )}
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+          )}
+        </main>
       </div>
-      
     </>
   );
 };

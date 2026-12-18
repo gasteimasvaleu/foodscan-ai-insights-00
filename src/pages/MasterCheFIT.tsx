@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -352,12 +353,12 @@ const MasterCheFIT = () => {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
-            <div className="max-w-md mx-auto space-y-8">
+        <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+            <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
-                <p className="text-gray-600 mb-8">Você precisa estar logado para acessar o MasterCheFIT</p>
+                <p className="text-gray-600 mb-3">Você precisa estar logado para acessar o MasterCheFIT</p>
               </div>
               <AuthCard mode="login" />
             </div>
@@ -371,24 +372,19 @@ const MasterCheFIT = () => {
     <>
       <VideoOverlay isVisible={isGenerating} message="Criando seu cardápio..." subMessage="Preparando receitas personalizadas para você" />
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-8">
+      <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4">
           <div className="max-w-4xl mx-auto">
             
             {/* Header */}
-            <div className="mb-6 animate-fade-in">
-              <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-                <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                  <ChefHat className="w-6 h-6 text-white" />
-                </div>
-                <h1 className="text-xl font-bold text-[#FD46A1]">MasterCheFIT</h1>
-              </div>
+            <div className="mb-3 animate-fade-in">
+              <AppPageHeader title="MasterCheFIT" icon={ChefHat} />
             </div>
 
             {/* Preferences Card */}
-            <Card className="mb-8 bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20 animate-fade-in">
-              <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <CardTitle className="text-2xl text-center w-full">
+            <Card className="mb-3 bg-card rounded-3xl shadow-bento border border-border/60 animate-fade-in">
+              <CardHeader className="flex flex-col gap-3 p-4 pb-0 sm:flex-row sm:items-center sm:justify-between">
+                <CardTitle className="text-[13px] font-normal text-primary">
                   Preferências Alimentares
                 </CardTitle>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -397,7 +393,7 @@ const MasterCheFIT = () => {
                       variant="outline"
                       size="sm"
                       onClick={() => setShowHistory(!showHistory)}
-                      className="bg-white border-white/20 hover:bg-white/90 transition-all duration-300 hover:scale-105"
+                      className="rounded-full bg-background hover:bg-accent"
                     >
                       <History className="w-4 h-4 mr-2" />
                       Histórico
@@ -408,7 +404,7 @@ const MasterCheFIT = () => {
                       variant="outline"
                       size="sm"
                       onClick={() => setIsEditing(true)}
-                      className="bg-white border-white/20 hover:bg-white/90 transition-all duration-300 hover:scale-105"
+                      className="rounded-full bg-background hover:bg-accent"
                     >
                       <Edit2 className="w-4 h-4 mr-2" />
                       Editar
@@ -419,7 +415,7 @@ const MasterCheFIT = () => {
                         variant="default" 
                         size="sm"
                         onClick={handleSavePreferences}
-                        className="flex-1 bg-gradient-to-r from-primary to-primary hover:from-primary/80 hover:to-primary/80 shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:scale-105"
+                        className="h-9 flex-1 rounded-full"
                       >
                         <Save className="w-4 h-4 mr-2" />
                         Salvar
@@ -428,7 +424,7 @@ const MasterCheFIT = () => {
                         variant="default" 
                         size="sm"
                         onClick={() => setIsEditing(false)}
-                        className="flex-1 bg-gradient-to-r from-primary to-primary hover:from-primary/80 hover:to-primary/80 shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:scale-105"
+                        className="h-9 flex-1 rounded-full"
                       >
                         <X className="w-4 h-4" />
                       </Button>
@@ -436,7 +432,7 @@ const MasterCheFIT = () => {
                   )}
                 </div>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4">
                 {isEditing ? (
                   <>
                     <div className="group">
@@ -486,18 +482,18 @@ const MasterCheFIT = () => {
                     </div>
                   </>
                 ) : (
-                  <div className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="p-4 rounded-xl bg-[#F9FAFB] border border-white/20">
-                        <h4 className="font-semibold text-sm text-primary mb-3 flex items-center gap-2">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="border-t border-border/60 py-3">
+                        <h4 className="mb-1 flex items-center gap-2 text-[13px] font-normal text-primary">
                           <ChefHat className="w-4 h-4" />
                           INGREDIENTES FAVORITOS
                         </h4>
                         <p className="leading-relaxed text-gray-800">{preferences.favoriteIngredients || 'Não definido'}</p>
                       </div>
                       
-                      <div className="p-4 rounded-xl bg-[#F9FAFB] border border-white/20">
-                        <h4 className="font-semibold text-sm text-primary mb-3 flex items-center gap-2">
+                      <div className="border-t border-border/60 py-3">
+                        <h4 className="mb-1 flex items-center gap-2 text-[13px] font-normal text-primary">
                           <Target className="w-4 h-4" />
                           LIMITE CALÓRICO
                         </h4>
@@ -506,8 +502,8 @@ const MasterCheFIT = () => {
                     </div>
                     
                     {preferences.specificRequirements && (
-                      <div className="p-4 rounded-xl bg-[#F9FAFB] border border-white/20">
-                        <h4 className="font-semibold text-sm text-primary mb-2">ESPECIFICAÇÕES ESPECIAIS</h4>
+                      <div className="border-t border-border/60 py-3">
+                        <h4 className="mb-1 text-[13px] font-normal text-primary">ESPECIFICAÇÕES ESPECIAIS</h4>
                         <p className="text-sm leading-relaxed text-gray-800">{preferences.specificRequirements}</p>
                       </div>
                     )}
@@ -518,9 +514,9 @@ const MasterCheFIT = () => {
 
             {/* Menu History */}
             {showHistory && savedMenuPlans.length > 0 && (
-              <Card className="mb-8 bg-[#FFD1E7] rounded-3xl shadow-xl border border-white/20 transition-all duration-500 animate-fade-in">
+              <Card className="mb-3 bg-card rounded-3xl shadow-bento border border-border/60 transition-all duration-500 animate-fade-in">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-center">
+                  <CardTitle className="text-[13px] font-normal text-primary">
                     Histórico de Cardápios
                   </CardTitle>
                 </CardHeader>
@@ -540,7 +536,7 @@ const MasterCheFIT = () => {
                       return (
                         <div
                           key={savedMenu.id}
-                          className="relative p-4 rounded-2xl bg-white/80 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_-4px_rgba(253,70,161,0.15)] transition-all duration-300 hover:shadow-[0_8px_24px_-4px_rgba(253,70,161,0.25)]"
+                          className="relative rounded-2xl border border-border/60 bg-background p-3"
                           style={{ animationDelay: `${index * 100}ms` }}
                         >
                           <div className="flex flex-col gap-3">
@@ -551,14 +547,14 @@ const MasterCheFIT = () => {
                                 </p>
                                 <h3 className="text-base text-gray-900 truncate">{dateLabel}</h3>
                               </div>
-                              <div className="shrink-0 rounded-xl bg-[#FFD1E7]/60 border border-[#FD46A1]/15 px-3 py-1.5 text-right">
+                              <div className="shrink-0 px-2 py-1 text-right">
                                 <p className="text-[10px] uppercase tracking-wide text-[#FD46A1]/80 leading-none">Total</p>
                                 <p className="text-sm font-semibold text-[#FD46A1] leading-tight">{totalKcal} kcal</p>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#FD46A1]/5 border border-[#FD46A1]/15 px-2 py-0.5">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5">
                                 {mealsCount} refeições
                               </span>
                             </div>
@@ -567,7 +563,7 @@ const MasterCheFIT = () => {
                               <Button
                                 size="sm"
                                 onClick={() => loadSavedMenu(savedMenu)}
-                                className="flex-1 justify-center flex items-center gap-1.5 bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-xl h-9 shadow-sm"
+                                className="flex-1 justify-center flex items-center gap-1.5 bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-full h-9 shadow-sm"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 Ver
@@ -576,7 +572,7 @@ const MasterCheFIT = () => {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => deleteSavedMenu(savedMenu.id)}
-                                className="flex-1 justify-center flex items-center gap-1.5 rounded-xl h-9 border-[#FD46A1]/20 text-[#FD46A1] hover:bg-[#FD46A1]/5 hover:text-[#FD46A1]"
+                                className="flex-1 justify-center flex items-center gap-1.5 rounded-full h-9 border-[#FD46A1]/20 text-[#FD46A1] hover:bg-[#FD46A1]/5 hover:text-[#FD46A1]"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 Excluir
@@ -593,12 +589,12 @@ const MasterCheFIT = () => {
 
             {/* Generate Menu Button */}
             {!isEditing && (
-              <div className="mb-8">
+              <div className="mb-3">
                 <Button
                   onClick={generateMenuPlan}
                   disabled={isGenerating}
                   size="lg"
-                  className="w-full py-4 text-lg font-semibold bg-[#FD46A1] hover:bg-[#FD46A1]/80 shadow-2xl hover:shadow-[#FD46A1]/25 transition-all duration-500 hover:scale-105"
+                  className="h-11 w-full rounded-full text-sm font-medium"
                 >
                   {isGenerating ? (
                     <>
@@ -620,35 +616,35 @@ const MasterCheFIT = () => {
             {/* Menu Plan */}
             {menuPlan && (
               <div className="animate-fade-in">
-                <h2 className="text-center text-2xl font-bold text-gray-800 mb-8">
+                <h2 className="text-center text-2xl font-bold text-gray-800 mb-3">
                   Seu Cardápio Personalizado
                 </h2>
-                <div className="grid gap-6">
+                <div className="grid gap-3">
                   {Object.entries(menuPlan).map(([mealType, meal]: [string, Meal]) => (
                     <div key={mealType} className="relative group">
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-transparent rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300" />
-                      <div className="relative bg-[#F9FAFB] rounded-xl p-6 border border-white/20 hover:border-primary/40 transition-all duration-300 shadow-xl hover:shadow-2xl">
+                      <div className="hidden" />
+                      <div className="relative rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
                         <div className="flex items-center justify-between mb-4">
-                          <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
+                          <h3 className="flex items-center gap-2 text-sm font-medium text-foreground">
                             {getMealIcon(mealType)}
                             {getMealName(mealType)}
                           </h3>
-                          <span className="px-3 py-1 bg-primary/20 text-primary-foreground rounded-full text-sm font-medium border border-primary/30">
+                          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
                             {meal.calories} kcal
                           </span>
                         </div>
                         
-                        <div className="bg-white/5 rounded-lg p-4 border border-white/10 mb-4">
-                          <h4 className="font-semibold text-gray-800 mb-2">{meal.name}</h4>
-                          <p className="text-sm text-black whitespace-pre-line">{meal.recipe}</p>
+                        <div className="mb-3 border-t border-border/60 pt-3">
+                          <h4 className="mb-1 text-sm font-medium text-foreground">{meal.name}</h4>
+                          <p className="text-xs leading-5 text-muted-foreground whitespace-pre-line">{meal.recipe}</p>
                         </div>
 
-                        <div className="bg-white/5 rounded-lg p-4 border border-white/10 mb-4">
-                          <h4 className="font-semibold text-gray-800 mb-2">Modo de Preparo</h4>
-                          <p className="text-sm text-black whitespace-pre-line">{meal.instructions}</p>
+                        <div className="mb-3 border-t border-border/60 pt-3">
+                          <h4 className="mb-1 text-sm font-medium text-foreground">Modo de Preparo</h4>
+                          <p className="text-xs leading-5 text-muted-foreground whitespace-pre-line">{meal.instructions}</p>
                         </div>
 
-                        <div className="flex flex-wrap gap-4 text-sm text-black">
+                        <div className="flex flex-wrap gap-4 text-xs leading-5 text-muted-foreground">
                           <div className="flex items-center gap-2">
                             <Clock className="w-4 h-4" />
                             <span>{meal.time}</span>

@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -142,28 +143,23 @@ export default function NutricionistaQueVende() {
         subMessage="A IA está montando seu post para o Instagram"
       />
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-4">
-        <div className="max-w-4xl mx-auto space-y-4">
+      <div className="min-h-screen bg-background px-[13px] pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
+        <div className="max-w-4xl mx-auto space-y-3">
           <div className="animate-fade-in">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-              <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                <Megaphone className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">Nutricionista que Vende</h1>
-            </div>
-            <p className="text-sm text-muted-foreground px-1 mt-2">
+            <AppPageHeader title="Nutricionista que Vende" icon={Megaphone} />
+            <p className="mt-2 px-1 text-xs leading-5 text-muted-foreground">
               Gere posts profissionais para o Instagram. Baixe a imagem, copie a legenda e cole direto no app do Instagram.
             </p>
           </div>
 
           <Tabs defaultValue="criar">
-          <TabsList className="grid w-full grid-cols-3 bg-[#FFD1E7]/50 rounded-2xl">
-            <TabsTrigger value="criar" className="rounded-xl">Criar</TabsTrigger>
-            <TabsTrigger value="ideias" className="rounded-xl">Ideias</TabsTrigger>
-            <TabsTrigger value="meus" className="rounded-xl" onClick={reload}>Meus posts</TabsTrigger>
+          <TabsList className="grid h-10 w-full grid-cols-3 rounded-full bg-muted p-1">
+            <TabsTrigger value="criar" className="rounded-full">Criar</TabsTrigger>
+            <TabsTrigger value="ideias" className="rounded-full">Ideias</TabsTrigger>
+            <TabsTrigger value="meus" className="rounded-full" onClick={reload}>Meus posts</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="criar" className="space-y-4 mt-4">
+          <TabsContent value="criar" className="space-y-3 mt-3">
             <PostGeneratorForm
               initial={form}
               loading={loadingCaption || loadingImage}
@@ -190,11 +186,11 @@ export default function NutricionistaQueVende() {
             )}
           </TabsContent>
 
-          <TabsContent value="ideias" className="mt-4">
+          <TabsContent value="ideias" className="mt-3">
             <WeeklyIdeasCard audience={form.audience} onPick={handlePickIdea} />
           </TabsContent>
 
-          <TabsContent value="meus" className="mt-4">
+          <TabsContent value="meus" className="mt-3">
             <PostHistoryGrid posts={posts} loading={loadingPosts} onDelete={remove} />
           </TabsContent>
         </Tabs>

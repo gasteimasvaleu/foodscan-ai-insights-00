@@ -151,7 +151,7 @@ export const MyRecipesTab = () => {
         </div>
       ) : (
         recipes!.map(r => (
-          <Card key={r.id} className="bg-[#FFD1E7] border-0 rounded-3xl p-4">
+          <Card key={r.id} className="bg-card border-0 rounded-3xl p-4">
             <div className="flex items-start gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-base text-foreground truncate">{r.name}</p>
@@ -188,7 +188,7 @@ export const MyRecipesTab = () => {
 
       {/* Modal de criação */}
       <Dialog open={createOpen} onOpenChange={(o) => { setCreateOpen(o); if (!o) resetForm(); }}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold pr-8">Nova receita</DialogTitle>
             <DialogClose className="absolute right-3 top-3 rounded-full bg-[#FD46A1] text-white p-1.5 hover:bg-[#FD46A1]/90">
@@ -219,7 +219,7 @@ export const MyRecipesTab = () => {
               <p className="text-sm mb-2">Ingredientes</p>
               <div className="space-y-2">
                 {ingredients.map((ing, i) => (
-                  <Card key={i} className="bg-[#FFD1E7]/60 border-0 rounded-2xl p-3 space-y-2">
+                  <Card key={i} className="bg-card/60 border-0 rounded-2xl p-3 space-y-2">
                     <div className="flex gap-2">
                       <Input
                         value={ing.name}
@@ -256,7 +256,7 @@ export const MyRecipesTab = () => {
               </Button>
             </div>
 
-            <div className="bg-[#FFD1E7] rounded-2xl p-3">
+            <div className="bg-card rounded-2xl p-3">
               <p className="text-xs text-muted-foreground mb-1">Por porção:</p>
               <p className="text-base text-foreground">
                 {totals.perServing.kcal} kcal • P {totals.perServing.p}g • C {totals.perServing.c}g • G {totals.perServing.f}g

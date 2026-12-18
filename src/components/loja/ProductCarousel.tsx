@@ -21,9 +21,9 @@ export const ProductCarousel = ({
   emptyMessage = "Nenhum produto disponível ainda.",
 }: ProductCarouselProps) => {
   return (
-    <section className="space-y-3">
+    <section className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-base font-semibold text-primary">{title}</h2>
+        <h2 className="text-[13px] font-normal text-primary">{title}</h2>
         {onSeeAll && products.length > 0 && (
           <Button
             variant="ghost"
@@ -50,7 +50,7 @@ export const ProductCarousel = ({
             {products.map((product) => (
               <CarouselItem
                 key={product.id}
-                className="pl-3 basis-[38%] sm:basis-[28%]"
+                className="pl-3 basis-[44%] sm:basis-[28%]"
               >
                 <ProductCard product={product} />
               </CarouselItem>

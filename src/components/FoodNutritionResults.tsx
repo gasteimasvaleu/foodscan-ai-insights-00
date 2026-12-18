@@ -1,3 +1,4 @@
+import { AppSection } from '@/components/AppSection';
 import React, { useState, useEffect, useMemo } from 'react';
 import { RotateCcw, Save, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -175,109 +176,22 @@ export const FoodNutritionResults: React.FC<FoodNutritionResultsProps> = ({ data
   };
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20">
-        <div className="text-center mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 mb-2">{data.foodName}</h3>
-          <p className="text-gray-600">{data.description}</p>
-        </div>
+    <div className="space-y-3">
+      <AppSection title="Resultado nutricional" tone="dark">
+        <h2 className="text-base font-medium leading-6 text-bento-on">{data.foodName}</h2>
+        <p className="mt-1 text-xs leading-5 text-bento-on/60">{data.description}</p>
+        <div className="mt-4 border-y border-bento-glass/10 py-3 text-center"><p className="text-3xl font-semibold leading-9 text-bento-on">{calories} <span className="text-sm font-normal text-bento-on/60">kcal</span></p><p className="mt-1 text-[11px] text-bento-on/50">na porção selecionada</p></div>
+        <div className="mt-3 grid grid-cols-3 divide-x divide-bento-glass/10 text-center"><div><p className="text-lg font-semibold text-bento-on">{carbohydrates}g</p><p className="mt-0.5 text-[11px] text-bento-on/50">Carboidratos</p></div><div><p className="text-lg font-semibold text-bento-on">{proteins}g</p><p className="mt-0.5 text-[11px] text-bento-on/50">Proteínas</p></div><div><p className="text-lg font-semibold text-bento-on">{fats}g</p><p className="mt-0.5 text-[11px] text-bento-on/50">Gorduras</p></div></div>
+      </AppSection>
 
-      {hasMultipleElements && (
-        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-6">
-          <div className="flex items-start space-x-3">
-            <Info className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-            <div className="text-sm text-blue-800">
-              <p className="font-medium mb-1">Múltiplos elementos identificados</p>
-              <p>A IA identificou e estimou o peso de cada elemento do prato. Os valores nutricionais já estão calculados com base nos pesos estimados. Você pode ajustar as porções no card abaixo se necessário.</p>
-            </div>
-          </div>
-        </div>
-      )}
+      {hasMultipleElements && <div className="flex items-start gap-2.5 rounded-3xl border border-border/60 bg-card p-3.5 shadow-bento"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><div className="text-xs leading-5 text-muted-foreground"><p className="font-medium text-foreground">Múltiplos elementos identificados</p><p className="mt-1">A IA estimou o peso de cada elemento. Ajuste as porções abaixo se necessário.</p></div></div>}
 
-      <div className="mb-4">
-        {hasMultipleElements ? (
-          <MultipleElementsPortionSelector
-            elements={data.elements || []}
-            onPortionsChange={handleElementPortionsChange}
-          />
-        ) : (
-          <PortionSelector
-            currentPortion={currentPortion}
-            onPortionChange={handlePortionChange}
-          />
-        )}
-      </div>
+      <AppSection title="Ajustar porção">
+        {hasMultipleElements ? <MultipleElementsPortionSelector elements={data.elements || []} onPortionsChange={handleElementPortionsChange} /> : <PortionSelector currentPortion={currentPortion} onPortionChange={handlePortionChange} />}
+      </AppSection>
 
-      <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
-            Calorias
-          </h4>
-          <div className="text-2xl font-bold text-[#FD46A1]">{calories} kcal</div>
-        </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
-            Carboidratos
-          </h4>
-          <div className="text-2xl font-bold text-[#FD46A1]">{carbohydrates} g</div>
-        </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
-            Proteínas
-          </h4>
-          <div className="text-2xl font-bold text-[#FD46A1]">{proteins} g</div>
-        </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
-            Gorduras
-          </h4>
-          <div className="text-2xl font-bold text-[#FD46A1]">{fats} g</div>
-        </div>
-      </div>
-
-      {/* Card de Detalhes Expandível */}
-        <FoodDetailsCard 
-          elements={data.elements || data.foods_identified} 
-          analysisData={{
-            analysis_summary: data.analysis_summary,
-            overall_confidence: data.overall_confidence,
-            total_estimated_weight: data.total_estimated_weight,
-            cuisine_analysis: data.cuisine_analysis,
-            comprehensive_observations: data.comprehensive_observations,
-            dietary_compatibility: data.dietary_compatibility,
-            serving_context: data.serving_context
-          }}
-        />
-
-      <MealTypeSelector value={mealType} onChange={setMealType} />
-
-      <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Button
-          onClick={onReset}
-          variant="outline"
-          className="rounded-xl px-6 py-3 font-semibold w-full sm:w-auto"
-        >
-          <RotateCcw className="w-5 h-5 mr-2" />
-          Nova Análise
-        </Button>
-        
-        <Button
-          onClick={handleSaveMeal}
-          disabled={isSaving}
-          className="bg-primary-500 hover:bg-primary-600 text-white rounded-xl px-8 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
-        >
-          {isSaving ? (
-            <div className="flex items-center">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-              Salvando...
-            </div>
-          ) : (
-            <>
-              <Save className="w-5 h-5 mr-2" />
-              Salvar Refeição
-            </>
-          )}
-        </Button>
-      </div>
+      <FoodDetailsCard elements={data.elements || data.foods_identified} analysisData={{ analysis_summary: data.analysis_summary, overall_confidence: data.overall_confidence, total_estimated_weight: data.total_estimated_weight, cuisine_analysis: data.cuisine_analysis, comprehensive_observations: data.comprehensive_observations, dietary_compatibility: data.dietary_compatibility, serving_context: data.serving_context }} />
+      <AppSection title="Registrar refeição"><MealTypeSelector value={mealType} onChange={setMealType} /><div className="mt-3 flex flex-col gap-2 sm:flex-row"><Button onClick={onReset} variant="outline" className="h-10 w-full rounded-full text-xs sm:flex-1"><RotateCcw className="h-4 w-4" />Nova análise</Button><Button onClick={handleSaveMeal} disabled={isSaving} className="h-10 w-full rounded-full text-xs sm:flex-1">{isSaving ? <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-primary-foreground" /> : <Save className="h-4 w-4" />}{isSaving ? 'Salvando...' : 'Salvar refeição'}</Button></div></AppSection>
     </div>
   );
 };

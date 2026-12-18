@@ -1,3 +1,6 @@
+import { AppSection } from '@/components/AppSection';
+import { BentoProgress } from '@/components/home/BentoProgress';
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useEffect, useMemo, useState } from "react";
 import { Droplets, Plus, Save, Target, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -230,7 +233,7 @@ export default function Hydration() {
       <>
         <Navbar />
         <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
+          <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <p className="text-center text-muted-foreground">Carregando hidratação...</p>
           </div>
         </div>
@@ -243,8 +246,8 @@ export default function Hydration() {
       <>
         <Navbar />
         <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
-            <div className="max-w-md mx-auto space-y-8">
+          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+            <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
                 <p className="text-muted-foreground mb-8">Você precisa estar logado para acessar a hidratação.</p>
@@ -260,220 +263,49 @@ export default function Hydration() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-40">
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 space-y-4">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-background/60 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Droplets className="w-6 h-6 text-primary-foreground" />
+      <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
+        <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+          <AppPageHeader title="Hidratação" icon={Droplets} />
+
+          <AppSection title="Progresso de hidratação" tone="dark" aside={<span className="text-xs text-metric-water">{hydrationPercentRaw.toFixed(0)}%</span>}>
+            <div className="flex items-end justify-between gap-3">
+              <div><p className="text-2xl font-semibold leading-8 text-bento-on">{Math.round(hydrationTodayMl)} <span className="text-sm font-normal text-bento-on/60">ml</span></p><p className="mt-1 text-xs text-bento-on/60">impacto hidratante hoje</p></div>
+              <p className="text-right text-xs text-bento-on/60">Meta: {hydrationGoalMl} ml</p>
             </div>
-            <h1 className="text-xl font-bold text-primary">Hidratação</h1>
-          </div>
+            <BentoProgress value={hydrationPercentBar} accent="water" label="Progresso de hidratação" />
+            <div className="mt-4 grid grid-cols-[1fr_auto] items-end gap-2 border-t border-bento-glass/10 pt-3">
+              <div><Label htmlFor="hydration-goal" className="text-xs text-bento-on/60">Meta diária (ml)</Label><Input id="hydration-goal" type="number" min={500} step={100} value={goalInput} onChange={event => setGoalInput(event.target.value)} className="mt-1 h-10 border-bento-glass/15 bg-bento-glass/10 text-base text-bento-on" /></div>
+              <Button type="button" onClick={handleSaveGoal} disabled={savingGoal} className="h-10 rounded-full px-4 text-xs"><Save className="h-4 w-4" />Salvar</Button>
+            </div>
+          </AppSection>
 
-          <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Progresso de hidratação</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-end justify-between gap-3">
-                <div>
-                  <p className="text-2xl font-bold text-primary">{hydrationPercentRaw.toFixed(1)}%</p>
-                  <p className="text-xs text-muted-foreground">
-                    {Math.round(hydrationTodayMl)} ml de impacto hidratante hoje
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-semibold">Meta: {hydrationGoalMl} ml</p>
-                </div>
-              </div>
+          <AppSection title="Calorias por bebida" aside={<span className="text-[11px] text-muted-foreground">{weeklyVolumeTotal} ml na semana</span>}>
+            <div className="grid h-32 grid-cols-7 items-end gap-1.5">
+              {weeklyData.map(day => {
+                const barHeight = (day.calories / maxWeeklyCalories) * 100;
+                return <div key={day.key} className="flex flex-col items-center gap-1.5"><p className="text-[9px] text-muted-foreground">{day.calories}</p><div className="flex h-20 w-full items-end rounded-full bg-muted p-0.5"><div className="w-full rounded-full bg-metric-water transition-[height] duration-300" style={{ height: `${Math.max(6, barHeight)}%` }} /></div><p className="text-[10px] uppercase text-muted-foreground">{day.label}</p></div>;
+              })}
+            </div>
+          </AppSection>
 
-              <Progress value={hydrationPercentBar} className="h-3 bg-background/80" />
+          <AppSection title="Bebidas consumidas hoje" contentClassName="divide-y divide-border/60">
+            {todayRecords.length === 0 ? <p className="py-4 text-center text-sm text-muted-foreground">Nenhuma bebida registrada hoje.</p> : todayRecords.map(record => {
+              const catalogItem = hydrationCatalog.find(beverage => beverage.key === record.beverage_key);
+              return <div key={record.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-metric-water/10 text-lg">{catalogItem?.icon ?? '🥤'}</div><div className="min-w-0 flex-1"><p className="truncate text-sm text-foreground">{record.beverage_name}</p><p className="mt-0.5 text-xs text-muted-foreground">{record.volume_ml} ml · {record.calories} kcal</p></div><div className="shrink-0 text-right"><p className="text-[11px] text-muted-foreground">{new Date(record.consumed_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p><Button type="button" variant="ghost" size="sm" onClick={() => handleDeleteRecord(record.id)} disabled={deletingRecordId === record.id} className="-mr-2 h-8 px-2 text-[11px] text-destructive hover:text-destructive"><Trash2 className="h-3.5 w-3.5" />{deletingRecordId === record.id ? 'Removendo' : 'Remover'}</Button></div></div>;
+            })}
+          </AppSection>
+        </main>
 
-              <div className="grid grid-cols-[1fr_auto] gap-2 items-end">
-                <div>
-                  <Label htmlFor="hydration-goal" className="text-xs text-muted-foreground">
-                    Meta diária personalizada (ml)
-                  </Label>
-                  <Input
-                    id="hydration-goal"
-                    type="number"
-                    min={500}
-                    step={100}
-                    value={goalInput}
-                    onChange={(event) => setGoalInput(event.target.value)}
-                    className="bg-background"
-                  />
-                </div>
-                <Button type="button" onClick={handleSaveGoal} disabled={savingGoal} className="gap-2">
-                  <Save className="h-4 w-4" />
-                  Salvar
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Calorias por bebida (semana)</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Últimos 7 dias</span>
-                <span className="font-semibold">Volume total: {weeklyVolumeTotal} ml</span>
-              </div>
-
-              <div className="grid grid-cols-7 gap-2 items-end h-44">
-                {weeklyData.map((day) => {
-                  const barHeight = (day.calories / maxWeeklyCalories) * 100;
-
-                  return (
-                    <div key={day.key} className="flex flex-col items-center gap-2">
-                      <div className="h-24 w-full rounded-xl bg-background/80 flex items-end p-1">
-                        <div
-                          className="w-full rounded-lg bg-primary transition-all duration-300"
-                          style={{ height: `${Math.max(6, barHeight)}%` }}
-                        />
-                      </div>
-                      <p className="text-[10px] leading-none font-semibold uppercase">{day.label}</p>
-                      <p className="text-[10px] leading-none text-muted-foreground">{day.calories} kcal</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Bebidas consumidas hoje</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {todayRecords.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Nenhuma bebida registrada hoje.</p>
-              ) : (
-                todayRecords.map((record) => {
-                  const catalogItem = hydrationCatalog.find((beverage) => beverage.key === record.beverage_key);
-                  return (
-                    <div key={record.id} className="rounded-2xl border border-primary/20 bg-background p-3 flex items-center justify-between">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-10 w-10 rounded-full bg-primary/15 flex items-center justify-center text-lg">
-                          {catalogItem?.icon ?? "🥤"}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-semibold truncate">{record.beverage_name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {record.volume_ml} ml • {record.calories} kcal
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex flex-col items-end gap-1 shrink-0">
-                        <p className="text-xs font-semibold text-muted-foreground">
-                          {new Date(record.consumed_at).toLocaleTimeString("pt-BR", {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                        </p>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleDeleteRecord(record.id)}
-                          disabled={deletingRecordId === record.id}
-                          className="h-7 px-2 text-destructive hover:text-destructive"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                          {deletingRecordId === record.id ? "Removendo..." : "Remover"}
-                        </Button>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] w-full max-w-md px-4 z-40">
+        <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] left-1/2 z-40 w-full max-w-md -translate-x-1/2 px-4">
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="w-full h-12 rounded-2xl shadow-lg gap-2 text-base">
-                <Plus className="h-5 w-5" />
-                Adicionar bebida
-              </Button>
-            </DialogTrigger>
-
-            <DialogContent className="w-[calc(100%-2rem)] max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-background/70 backdrop-blur-md border-2 border-primary shadow-xl p-4 sm:p-6">
-              <DialogHeader className="pr-8">
-                <DialogTitle>Registrar bebida</DialogTitle>
-              </DialogHeader>
-
+            <DialogTrigger asChild><Button className="h-11 w-full rounded-full text-sm shadow-bento"><Plus className="h-4 w-4" />Adicionar bebida</Button></DialogTrigger>
+            <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-2 border-primary bg-background/70 p-4 shadow-xl backdrop-blur-md sm:p-6">
+              <DialogHeader className="pr-8"><DialogTitle>Registrar bebida</DialogTitle></DialogHeader>
               <div className="space-y-4 pr-1 sm:pr-0">
-                <div className="space-y-2">
-                  <Label>Escolha a bebida</Label>
-                  <div className="max-h-[38vh] overflow-y-auto pr-1">
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {hydrationCatalog.map((beverage) => (
-                        <button
-                          key={beverage.key}
-                          type="button"
-                          onClick={() => {
-                            setSelectedBeverageKey(beverage.key);
-                            setVolumeMl(beverage.defaultVolumeOptions[0]);
-                          }}
-                          className={`w-full px-3 py-2 rounded-xl border text-sm font-medium transition-colors flex items-center justify-center gap-1 min-h-10 ${
-                            selectedBeverageKey === beverage.key
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "bg-background text-foreground border-border"
-                          }`}
-                        >
-                          <span>{beverage.icon}</span>
-                          <span className="truncate">{beverage.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Quantidade (ml)</Label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {selectedBeverage.defaultVolumeOptions.map((option) => (
-                      <Button
-                        key={option}
-                        type="button"
-                        variant={volumeMl === option ? "default" : "outline"}
-                        size="sm"
-                        className="w-full"
-                        onClick={() => setVolumeMl(option)}
-                      >
-                        {option} ml
-                      </Button>
-                    ))}
-                  </div>
-                  <Input
-                    type="number"
-                    min={10}
-                    step={10}
-                    value={volumeMl}
-                    onChange={(event) => setVolumeMl(Math.max(10, Number(event.target.value) || 10))}
-                  />
-                </div>
-
-                <div className="rounded-xl bg-primary/10 border border-primary/20 p-3 text-sm space-y-1">
-                  <p className="font-semibold flex items-center gap-2">
-                    <Target className="h-4 w-4" />
-                    Prévia do registro
-                  </p>
-                  <p>
-                    Impacto de hidratação: <strong>{Math.round(volumeMl * (selectedBeverage.hydrationFactor / 100))} ml</strong>
-                  </p>
-                  <p>
-                    Calorias: <strong>{Math.round((volumeMl / 100) * selectedBeverage.defaultCaloriesPer100ml)} kcal</strong>
-                  </p>
-                </div>
-
-                <Button type="button" onClick={handleSaveRecord} disabled={savingRecord} className="w-full">
-                  Salvar consumo
-                </Button>
+                <div className="space-y-2"><Label>Escolha a bebida</Label><div className="max-h-[38vh] overflow-y-auto pr-1"><div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{hydrationCatalog.map(beverage => <button key={beverage.key} type="button" onClick={() => { setSelectedBeverageKey(beverage.key); setVolumeMl(beverage.defaultVolumeOptions[0]); }} className={`flex min-h-10 w-full items-center justify-center gap-1 rounded-xl border px-3 py-2 text-sm transition-colors ${selectedBeverageKey === beverage.key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-foreground'}`}><span>{beverage.icon}</span><span className="truncate">{beverage.name}</span></button>)}</div></div></div>
+                <div className="space-y-2"><Label>Quantidade (ml)</Label><div className="grid grid-cols-3 gap-2">{selectedBeverage.defaultVolumeOptions.map(option => <Button key={option} type="button" variant={volumeMl === option ? 'default' : 'outline'} size="sm" className="w-full rounded-full" onClick={() => setVolumeMl(option)}>{option} ml</Button>)}</div><Input type="number" min={10} step={10} value={volumeMl} onChange={event => setVolumeMl(Math.max(10, Number(event.target.value) || 10))} className="text-base" /></div>
+                <div className="border-y border-border/60 py-3 text-sm"><p className="flex items-center gap-2 font-medium"><Target className="h-4 w-4 text-primary" />Prévia do registro</p><p className="mt-2 text-xs text-muted-foreground">Hidratação: <strong className="text-foreground">{Math.round(volumeMl * (selectedBeverage.hydrationFactor / 100))} ml</strong> · Calorias: <strong className="text-foreground">{Math.round((volumeMl / 100) * selectedBeverage.defaultCaloriesPer100ml)} kcal</strong></p></div>
+                <Button type="button" onClick={handleSaveRecord} disabled={savingRecord} className="h-10 w-full rounded-full">Salvar consumo</Button>
               </div>
             </DialogContent>
           </Dialog>

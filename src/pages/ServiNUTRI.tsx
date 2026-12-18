@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import React, { useState, useEffect } from 'react';
 import servinutriHero from '@/assets/servinutri-hero.jpg';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -483,52 +484,31 @@ const ServiNUTRI = () => {
     return `R$ ${price.toFixed(2).replace('.', ',')}`;
   };
   return (
-    <div className="min-h-screen bg-gradient-primary">
+    <div className="min-h-screen bg-background">
         <Navbar />
         <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
           {/* Header Card */}
-          <div className="mb-6 animate-fade-in">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-              <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                <Stethoscope className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">ServiNUTRI</h1>
-            </div>
+          <div className="mb-3 animate-fade-in">
+            <AppPageHeader title="ServiNUTRI" icon={Stethoscope} />
           </div>
 
-          {/* Card Informativo */}
-        <Card className="mb-8 bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
-          <CardContent className="p-3 sm:p-4 md:p-6">
-            <div className="block lg:table w-full">
-              <div className="block lg:table-row">
-                <div className="block lg:table-cell w-full lg:w-2/3 p-3 sm:p-4 md:p-6 align-top">
-                  <p className="text-gray-700 leading-relaxed text-justify text-sm sm:text-base">
-                    Aqui na We Diet, acreditamos que tecnologia é uma aliada, mas jamais um substituto para o olhar humano. 
-                    Por mais avançada que seja a inteligência artificial, nada supera o cuidado, a empatia e o atendimento personalizado 
-                    que só um profissional de Nutrição pode oferecer. Por isso, criamos o ServiNUTRI, uma funcionalidade que conecta 
-                    você diretamente com nutricionistas qualificados. Nosso objetivo é unir tecnologia e atendimento humanizado, 
-                    oferecendo não só dados, mas também orientação, acompanhamento e motivação real para sua jornada alimentar.
-                  </p>
-                </div>
-                <div className="block lg:table-cell w-full lg:w-1/3 p-3 sm:p-4 md:p-6 align-top">
-                  <div className="flex justify-center bg-white rounded-lg p-2">
-                    <img alt="Nutrição e alimentação saudável" className="rounded-lg shadow-md w-full max-w-xs sm:max-w-sm object-cover aspect-video" src={servinutriHero} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <details className="mb-3 rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
+          <summary className="cursor-pointer list-none text-[13px] font-normal text-primary">Por que falar com um nutricionista?</summary>
+          <div className="mt-3 grid gap-3 border-t border-border/60 pt-3 md:grid-cols-[1fr_220px] md:items-center">
+            <p className="text-xs leading-5 text-muted-foreground">A tecnologia é uma aliada, mas não substitui o cuidado humano. O ServiNUTRI conecta você diretamente com nutricionistas qualificados para orientação, acompanhamento e motivação real na sua jornada alimentar.</p>
+            <img alt="Nutricionista com equipamento de avaliação" className="aspect-video w-full rounded-2xl object-cover" src={servinutriHero} />
+          </div>
+        </details>
 
         {/* Busca com IA */}
-        <Card className="mb-8">
-          <CardContent className="p-6">
-            <div className="flex gap-4 items-center">
+        <Card className="mb-3 rounded-3xl border-border/60 shadow-bento">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2">
               <div className="flex-1">
-                <Input placeholder="Busque por especialidade, cidade, estado ou qualquer critério..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="text-sm lg:text-lg" />
+                <Input placeholder="Especialidade, cidade ou estado..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="h-10 rounded-full text-base" />
               </div>
-              <Button onClick={handleAISearch} disabled={searchLoading} className="bg-blue-600 hover:bg-blue-700">
-                <Search className="w-4 h-4 mr-2" />
+              <Button onClick={handleAISearch} disabled={searchLoading} className="h-10 rounded-full px-4 text-xs">
+                <Search className="mr-1.5 h-4 w-4" />
                 {searchLoading ? 'Buscando...' : 'Buscar'}
               </Button>
             </div>
@@ -536,13 +516,13 @@ const ServiNUTRI = () => {
         </Card>
 
         {/* Meus Anúncios - só mostra se o usuário está logado e tem anúncios */}
-        {user && userAds.length > 0 && <Card className="mb-8">
-            <CardHeader>
-              <CardTitle>Meus Anúncios</CardTitle>
+        {user && userAds.length > 0 && <Card className="mb-3 rounded-3xl border-border/60 shadow-bento">
+            <CardHeader className="p-4 pb-0">
+              <CardTitle className="text-[13px] font-normal text-primary">Meus Anúncios</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {userAds.map(ad => <Card key={ad.id} className="relative">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {userAds.map(ad => <Card key={ad.id} className="relative rounded-2xl border-border/60 shadow-sm">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3 mb-3">
                         {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-12 h-12 rounded-full object-cover" /> : <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
@@ -558,11 +538,11 @@ const ServiNUTRI = () => {
                       </div>
 
                        <div className="space-y-1 text-xs">
-                        <div className="flex items-center gap-2 text-gray-600">
+                        <div className="flex items-center gap-2 text-muted-foreground">
                           <MapPin className="w-3 h-3" />
                           {ad.city}, {ad.state}
                         </div>
-                        <div className="flex items-start gap-2 text-gray-600">
+                        <div className="flex items-start gap-2 text-muted-foreground">
                           <Stethoscope className="w-3 h-3 mt-0.5" />
                           <div className="flex flex-wrap gap-1">
                             {ad.specialties && ad.specialties.length > 0 ? (
@@ -576,11 +556,11 @@ const ServiNUTRI = () => {
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-600">
+                        <div className="flex items-center gap-2 text-muted-foreground">
                           <Phone className="w-3 h-3" />
                           ({ad.phone_ddd}) {ad.phone_number}
                         </div>
-                        <div className="flex items-center gap-2 text-gray-600">
+                        <div className="flex items-center gap-2 text-muted-foreground">
                           <DollarSign className="w-3 h-3" />
                           {formatPrice(ad.consultation_price)}
                         </div>
@@ -592,28 +572,28 @@ const ServiNUTRI = () => {
           </Card>}
 
         {/* Card de Cadastro */}
-        {!showForm && <Card className="mb-8 border-2 border-dashed border-green-300 hover:border-green-500 transition-colors">
-            <CardContent className="p-8 text-center">
-              <UserPlus className="w-16 h-16 text-green-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Cadastrar Serviço</h3>
-              <p className="text-gray-600 mb-4">Divulgue seu trabalho como nutricionista</p>
-              <Button onClick={() => setShowForm(true)} className="bg-green-600 hover:bg-green-700">
-                <UserPlus className="w-4 h-4 mr-2" />
+        {!showForm && <Card className="mb-3 border border-dashed border-primary/30 hover:border-primary/60 transition-colors">
+            <CardContent className="p-5 text-center">
+              <UserPlus className="w-10 h-10 text-primary mx-auto mb-4" />
+              <h3 className="mb-1 text-sm font-medium">Cadastrar Serviço</h3>
+              <p className="text-muted-foreground mb-4">Divulgue seu trabalho como nutricionista</p>
+              <Button onClick={() => setShowForm(true)} className="h-10 rounded-full px-4 text-xs">
+                <UserPlus className="mr-1.5 h-4 w-4" />
                 Cadastrar
               </Button>
             </CardContent>
           </Card>}
 
         {/* Formulário de Cadastro */}
-        {showForm && <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+        {showForm && <Card className="mb-3 rounded-3xl border-border/60 shadow-bento">
+            <CardHeader className="p-4 pb-0">
+              <CardTitle className="flex items-center gap-2 text-[13px] font-normal text-primary">
                 <UserPlus className="w-5 h-5" />
                 Cadastrar Anúncio
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <Label htmlFor="name">Nome Completo *</Label>
                   <Input
@@ -637,7 +617,7 @@ const ServiNUTRI = () => {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="state">Estado</Label>
                     <SectionPicker
@@ -670,7 +650,7 @@ const ServiNUTRI = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
                     <Label htmlFor="ddd">DDD</Label>
                     <SectionPicker
@@ -699,7 +679,7 @@ const ServiNUTRI = () => {
               })} placeholder="150.00" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="photo">Foto Pessoal</Label>
                     <Input id="photo" type="file" accept="image/*" onChange={e => setPhotoFile(e.target.files?.[0] || null)} className="cursor-pointer" />
@@ -710,8 +690,8 @@ const ServiNUTRI = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-4">
-                  <Button type="submit" disabled={loading} className="bg-green-600 hover:bg-green-700">
+                <div className="flex gap-3">
+                  <Button type="submit" disabled={loading} className="h-10 rounded-full px-4 text-xs">
                     {loading ? 'Cadastrando...' : 'Cadastrar Anúncio'}
                   </Button>
                   <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
@@ -723,10 +703,10 @@ const ServiNUTRI = () => {
           </Card>}
 
         {/* Lista de Anúncios */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ads.map(ad => <Card key={ad.id} className="hover:shadow-lg transition-shadow">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {ads.map(ad => <Card key={ad.id} className="rounded-3xl border-border/60 shadow-bento">
+              <CardContent className="p-4">
+                <div className="flex items-start gap-3 mb-4">
                   {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-16 h-16 rounded-full object-cover" /> : <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
                       <ImageIcon className="w-8 h-8 text-gray-400" />
                     </div>}
@@ -737,11 +717,11 @@ const ServiNUTRI = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="w-4 h-4" />
                     {ad.city}, {ad.state}
                   </div>
-                  <div className="flex items-start gap-2 text-sm text-gray-600">
+                  <div className="flex items-start gap-2 text-sm text-muted-foreground">
                     <Stethoscope className="w-4 h-4 mt-1" />
                     <div className="flex flex-wrap gap-1.5">
                       {ad.specialties && ad.specialties.length > 0 ? (
@@ -755,26 +735,26 @@ const ServiNUTRI = () => {
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Phone className="w-4 h-4" />
                     ({ad.phone_ddd}) {ad.phone_number}
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <DollarSign className="w-4 h-4" />
                     {formatPrice(ad.consultation_price)}
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Mail className="w-4 h-4" />
                     {ad.email}
                   </div>
                 </div>
 
                 <div className="flex gap-2 mt-4">
-                  <Button className="flex-1 bg-green-600 hover:bg-green-700" onClick={() => {
+                  <Button className="flex-1 bg-primary hover:bg-primary/90" onClick={() => {
                 const message = encodeURIComponent("Oi, ví seu anúncio no FoodScan & Diet, tenho interesse no atendimento");
                 window.open(`https://wa.me/55${ad.phone_ddd}${ad.phone_number}?text=${message}`, '_blank');
               }}>
-                    <MessageCircle className="w-4 h-4 mr-2" />
+                    <MessageCircle className="mr-1.5 h-4 w-4" />
                     WhatsApp
                   </Button>
                   
@@ -783,7 +763,7 @@ const ServiNUTRI = () => {
                     className="flex-1"
                     onClick={() => window.location.href = `mailto:${ad.email}`}
                   >
-                    <Mail className="w-4 h-4 mr-2" />
+                    <Mail className="mr-1.5 h-4 w-4" />
                     Email
                   </Button>
                 </div>
@@ -792,7 +772,7 @@ const ServiNUTRI = () => {
         </div>
 
         {ads.length === 0 && <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">Nenhum anúncio encontrado.</p>
+            <p className="text-muted-foreground text-lg">Nenhum anúncio encontrado.</p>
           </div>}
       </div>
     </div>

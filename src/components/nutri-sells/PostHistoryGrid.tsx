@@ -87,7 +87,7 @@ export const PostHistoryGrid = ({ posts, loading, onDelete }: Props) => {
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+            className="h-8 w-8 text-[#FD46A1] hover:bg-card/40"
             onClick={() => setCurrentMonth((m) => subMonths(m, 1))}
             aria-label="Mês anterior"
           >
@@ -97,7 +97,7 @@ export const PostHistoryGrid = ({ posts, loading, onDelete }: Props) => {
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+            className="h-8 w-8 text-[#FD46A1] hover:bg-card/40"
             onClick={() => setCurrentMonth((m) => addMonths(m, 1))}
             aria-label="Próximo mês"
           >
@@ -128,7 +128,7 @@ export const PostHistoryGrid = ({ posts, loading, onDelete }: Props) => {
                   "relative aspect-square rounded-lg text-xs flex items-center justify-center transition-colors",
                   !inMonth ? "text-muted-foreground/40" : "text-foreground",
                   has
-                    ? "bg-[#FFD1E7] text-[#FD46A1] font-medium cursor-pointer hover:bg-[#FFD1E7]/80"
+                    ? "bg-card text-[#FD46A1] font-medium cursor-pointer hover:bg-card/80"
                     : "bg-transparent cursor-default",
                   isSel && has ? "ring-2 ring-[#FD46A1]" : "",
                   isToday && !isSel ? "border border-[#FD46A1]/40" : "",
@@ -163,7 +163,7 @@ export const PostHistoryGrid = ({ posts, loading, onDelete }: Props) => {
               onClick={() => setOpenPost(p)}
               className={`${CARD_WRAPPER} pl-5 pr-3 py-3 flex gap-3 text-left w-full hover:bg-white transition-colors`}
             >
-              <div className="w-20 h-20 rounded-xl overflow-hidden bg-[#FFD1E7]/30 border border-[#FD46A1]/15 flex-shrink-0">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-card/30 border border-[#FD46A1]/15 flex-shrink-0">
                 {p.image_url ? (
                   <img src={p.image_url} alt="" className="w-full h-full object-cover" />
                 ) : null}

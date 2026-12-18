@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useAuth } from "@/hooks/useAuth";
 import { useHealthKit, type WeeklyDataPoint, type RecentWorkout } from "@/hooks/useHealthKit";
 import { AuthCard } from "@/components/AuthCard";
@@ -248,9 +249,9 @@ export default function AppleHealth() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-primary pb-28">
+      <div className="min-h-screen bg-background pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
+        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+4rem)]">
           <div className="animate-pulse space-y-6">
             <div className="h-8 w-64 bg-muted rounded" />
             <div className="h-96 bg-muted rounded" />
@@ -262,9 +263,9 @@ export default function AppleHealth() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-primary pb-28">
+      <div className="min-h-screen bg-background pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
+        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+4rem)]">
           <div className="max-w-md mx-auto space-y-8">
             <div className="text-center">
               <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
@@ -278,31 +279,15 @@ export default function AppleHealth() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
+    <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
       <Navbar />
-      <div className="container mx-auto px-[13px] py-8 max-w-4xl">
-        {/* Header */}
-        <div className="mb-4 animate-fade-in">
-          <div className="bg-gradient-to-r from-red-500/20 via-pink-500/20 to-primary/20 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="bg-gradient-to-br from-red-500 to-pink-500 p-2.5 rounded-xl shadow-lg">
-                <Heart className="w-6 h-6 text-white" fill="white" />
-              </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">{healthProviderName()}</h1>
-            </div>
-            <Badge
-              variant="secondary"
-              className={`text-xs ${isConnected ? 'bg-green-100 text-green-700 border-green-200' : 'bg-gray-100 text-gray-500'}`}
-            >
-              {isConnected ? 'Conectado' : 'Desconectado'}
-            </Badge>
-          </div>
-        </div>
+      <div className="container mx-auto px-[13px] py-4 max-w-4xl">
+        <div className="mb-3 animate-fade-in"><AppPageHeader title={healthProviderName()} icon={Heart} aside={<Badge variant="secondary" className={`text-[11px] ${isConnected ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>{isConnected ? 'Conectado' : 'Desconectado'}</Badge>} /></div>
 
         {/* FitTracker button */}
         <Button
           onClick={() => navigate('/fit-tracker')}
-          className="w-full mb-6 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white font-semibold"
+          className="mb-3 h-10 w-full rounded-full text-xs"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Acessar FitTracker
@@ -320,47 +305,47 @@ export default function AppleHealth() {
 
         {/* Connected content */}
         {isConnected && (
-          <div className="space-y-4 animate-fade-in">
+          <div className="space-y-2 animate-fade-in">
             {/* Action buttons */}
             <div className="flex gap-2 justify-end">
-              <Button variant="outline" size="sm" onClick={refreshData} disabled={isLoading} className="rounded-xl">
+              <Button variant="outline" size="sm" onClick={refreshData} disabled={isLoading} className="rounded-full">
                 <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
                 Atualizar
               </Button>
-              <Button variant="outline" size="sm" onClick={handleDisconnect} className="rounded-xl text-muted-foreground hover:text-destructive">
+              <Button variant="outline" size="sm" onClick={handleDisconnect} className="rounded-full text-muted-foreground hover:text-destructive">
                 <Unlink className="w-4 h-4 mr-1" />
                 Desconectar
               </Button>
             </div>
 
             {/* Steps card */}
-            <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
-              <div className="flex items-center gap-2 mb-3">
-                <Footprints className="w-5 h-5 text-blue-500" />
-                <span className="font-semibold text-foreground">Passos Hoje</span>
+            <div className="rounded-3xl border border-bento-glass/10 bg-bento-dark-gradient p-4 text-bento-on shadow-bento">
+              <div className="mb-3 flex items-center gap-2">
+                <Footprints className="h-5 w-5 text-metric-water" />
+                <span className="text-[13px] font-normal text-bento-on/70">Passos hoje</span>
               </div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">
+              <div className="mb-1 text-3xl font-semibold text-bento-on">
                 {isLoading ? '...' : dailySteps.toLocaleString('pt-BR')}
               </div>
-              <Progress value={stepsPercent} className="h-3 mb-1" />
-              <p className="text-xs text-muted-foreground">
+              <Progress value={stepsPercent} className="mb-1 h-2 bg-bento-glass/10" />
+              <p className="text-xs text-bento-on/60">
                 {isLoading ? '' : `${Math.round(stepsPercent)}% da meta de ${stepsGoal.toLocaleString('pt-BR')} passos`}
               </p>
             </div>
 
             {/* Calories + Weight row */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
-                <Flame className="w-5 h-5 text-orange-500 mb-2" />
-                <div className="text-3xl font-bold text-orange-600">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
+                <Flame className="w-5 h-5 mb-2 text-primary" />
+                <div className="text-2xl font-semibold text-primary">
                   {isLoading ? '...' : dailyCalories.toLocaleString('pt-BR')}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">kcal ativas</p>
               </div>
 
-              <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
-                <Scale className="w-5 h-5 text-purple-500 mb-2" />
-                <div className="text-3xl font-bold text-purple-600">
+              <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
+                <Scale className="w-5 h-5 mb-2 text-primary" />
+                <div className="text-2xl font-semibold text-primary">
                   {isLoading ? '...' : weight !== null ? `${weight.toFixed(1)}` : '—'}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">{weight !== null ? 'kg' : 'Sem dados'}</p>
@@ -379,9 +364,9 @@ export default function AppleHealth() {
               const totalCal = weeklyData.reduce((s, d) => s + d.calories, 0);
               const fmtSteps = totalSteps >= 1000 ? `${(totalSteps / 1000).toFixed(1)}k` : `${totalSteps}`;
               return (
-                <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
+                <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-semibold text-foreground">Histórico Semanal</h3>
+                    <h3 className="text-[13px] font-normal text-primary">Histórico Semanal</h3>
                     <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-blue-500" /> Passos
@@ -401,7 +386,7 @@ export default function AppleHealth() {
                     </div>
                   </div>
 
-                  <div className="h-56 -mx-2">
+                  <div className="-mx-2 h-48">
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                         <defs>
@@ -479,8 +464,8 @@ export default function AppleHealth() {
             })()}
 
             {/* Connected Apps Workouts */}
-            <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
-              <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+            <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
+              <h3 className="text-[13px] font-normal text-primary mb-4 flex items-center gap-2">
                 <Smartphone className="w-5 h-5 text-[#FD46A1]" />
                 Atividades de Apps Conectados
               </h3>
@@ -496,7 +481,7 @@ export default function AppleHealth() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {visibleWorkouts.map((workout, index) => {
                     const style = getSourceStyle(workout.sourceName);
                     const IconComponent = style.icon;
@@ -507,7 +492,7 @@ export default function AppleHealth() {
                     return (
                       <div
                         key={workout.startDate + index}
-                        className={`flex items-center gap-3 p-3 rounded-xl ${style.bg} transition-all cursor-pointer`}
+                        className={`flex items-center gap-3 p-3 rounded-full ${style.bg} transition-all cursor-pointer`}
                         role="button"
                         tabIndex={0}
                         onClick={() => setSelectedWorkout(workout)}
@@ -553,8 +538,8 @@ export default function AppleHealth() {
             </div>
 
             {/* Guia de conexão de apps externos */}
-            <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-lg">
-              <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+            <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
+              <h3 className="text-[13px] font-normal text-primary mb-4 flex items-center gap-2">
                 <HelpCircle className="w-5 h-5 text-[#FD46A1]" />
                 Como conectar apps externos
               </h3>
@@ -564,7 +549,7 @@ export default function AppleHealth() {
 
               <Accordion type="single" collapsible className="space-y-2">
                 {/* Strava */}
-                <AccordionItem value="strava" className="border rounded-xl px-3 bg-orange-50/50 border-orange-200/50">
+                <AccordionItem value="strava" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
                       <Activity className="w-4 h-4 text-orange-600" />
@@ -582,7 +567,7 @@ export default function AppleHealth() {
                 </AccordionItem>
 
                 {/* Garmin */}
-                <AccordionItem value="garmin" className="border rounded-xl px-3 bg-blue-50/50 border-blue-200/50">
+                <AccordionItem value="garmin" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
                       <Watch className="w-4 h-4 text-blue-600" />
@@ -600,7 +585,7 @@ export default function AppleHealth() {
                 </AccordionItem>
 
                 {/* Nike Run Club */}
-                <AccordionItem value="nike" className="border rounded-xl px-3 bg-green-50/50 border-green-200/50">
+                <AccordionItem value="nike" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
                       <Activity className="w-4 h-4 text-green-600" />
@@ -617,11 +602,11 @@ export default function AppleHealth() {
                 </AccordionItem>
 
                 {/* Verificação */}
-                <AccordionItem value="verify" className="border rounded-xl px-3 bg-muted/30 border-border/50">
+                <AccordionItem value="verify" className="border rounded-full px-3 bg-muted/30 border-border/50">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
                       <Settings className="w-4 h-4 text-muted-foreground" />
-                      <span className="text-sm font-semibold text-foreground">Como verificar</span>
+                      <span className="text-sm text-[13px] font-normal text-primary">Como verificar</span>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
@@ -651,33 +636,33 @@ export default function AppleHealth() {
 
                     <div className="flex-1 space-y-4 overflow-y-auto pr-1">
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Origem</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{selectedWorkout.sourceName}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{selectedWorkout.sourceName}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Duração</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{formatDuration(selectedWorkout.value)}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{formatDuration(selectedWorkout.value)}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Início</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{formatDateTime(selectedWorkout.startDate)}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{formatDateTime(selectedWorkout.startDate)}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Fim</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{formatDateTime(selectedWorkout.endDate)}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{formatDateTime(selectedWorkout.endDate)}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Tipo</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{selectedWorkout.workoutType || '—'}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{selectedWorkout.workoutType || '—'}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Distância</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">{formatDistance(selectedWorkout)}</p>
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">{formatDistance(selectedWorkout)}</p>
                         </div>
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Calorias</p>
-                          <p className="mt-1 text-sm font-semibold text-foreground">
+                          <p className="mt-1 text-sm text-[13px] font-normal text-primary">
                             {typeof selectedWorkout.calories === 'number'
                               ? `${selectedWorkout.calories.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} ${selectedWorkout.caloriesUnit ?? 'kcal'}`
                               : '—'}
@@ -686,14 +671,14 @@ export default function AppleHealth() {
                       </div>
 
                       {selectedWorkout.notes && (
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Observações</p>
                           <p className="mt-1 break-words text-sm text-foreground">{selectedWorkout.notes}</p>
                         </div>
                       )}
 
                       {workoutSummaryDetails.length > 0 && (
-                        <div className="rounded-xl border border-primary/30 bg-background/75 p-3 shadow-sm">
+                        <div className="rounded-full border border-primary/30 bg-background/75 p-3 shadow-sm">
                           <p className="text-xs text-muted-foreground">Informações adicionais</p>
                           <div className="mt-2 space-y-2">
                             {workoutSummaryDetails.map((detail) => (
@@ -708,7 +693,7 @@ export default function AppleHealth() {
 
                       {technicalDetails.length > 0 && (
                         <Accordion type="single" collapsible>
-                          <AccordionItem value="technical-details" className="rounded-xl border border-primary/30 bg-background/75 px-3 shadow-sm">
+                          <AccordionItem value="technical-details" className="rounded-full border border-primary/30 bg-background/75 px-3 shadow-sm">
                             <AccordionTrigger className="py-3 text-xs text-muted-foreground hover:no-underline">
                               Detalhes técnicos
                             </AccordionTrigger>

@@ -77,47 +77,49 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
   };
 
   return (
-    <div className="mb-6 animate-fade-in">
-      <div className="relative bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10 backdrop-blur-xl border border-primary/20 rounded-2xl p-6 shadow-lg">
+    <div className="mb-3 animate-fade-in">
+      <div className="relative rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
         <button
+          type="button"
+          aria-label="Fechar conexão de saúde"
           onClick={onDismiss}
-          className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-gradient-to-br from-red-500 to-pink-500 p-2.5 rounded-xl shadow-md">
-            <Heart className="w-6 h-6 text-white" fill="white" />
+          <div className="rounded-xl bg-primary/10 p-2 text-primary">
+            <Heart className="h-5 w-5" fill="white" />
           </div>
-          <h3 className="text-lg font-bold text-foreground">{healthProviderName()}</h3>
+          <h3 className="text-[13px] font-normal text-primary">{healthProviderName()}</h3>
         </div>
 
-        <p className="text-sm text-muted-foreground mb-4">
+        <p className="mb-3 pr-5 text-xs leading-5 text-muted-foreground">
           Sincronize automaticamente seus dados de saúde para uma experiência completa.
         </p>
 
-        <div className="space-y-2 mb-5">
-          <div className="flex items-center gap-2 text-sm text-foreground/80">
+        <div className="mb-3 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Activity className="w-4 h-4 text-primary" />
             <span>Passos e calorias queimadas</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-foreground/80">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Watch className="w-4 h-4 text-primary" />
             <span>Dados do Apple Watch, Garmin e Strava</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-foreground/80">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Heart className="w-4 h-4 text-primary" />
             <span>Refeições salvas no {healthProviderName()}</span>
           </div>
         </div>
 
 
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <Button
             onClick={handleConnect}
             disabled={connecting || isLoading}
-            className="flex-1 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white rounded-xl font-semibold shadow-md"
+            className="h-10 flex-1 rounded-full text-xs"
           >
             {connecting ? (
               <div className="flex items-center gap-2">
@@ -134,7 +136,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
           <Button
             variant="ghost"
             onClick={onDismiss}
-            className="text-muted-foreground rounded-xl"
+            className="h-10 rounded-full text-xs text-muted-foreground"
           >
             Agora não
           </Button>

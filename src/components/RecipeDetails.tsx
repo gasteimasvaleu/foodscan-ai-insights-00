@@ -102,7 +102,7 @@ export const RecipeDetails = ({ recipeId, open, onOpenChange }: RecipeDetailsPro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto p-0" aria-describedby={undefined}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento max-h-[85vh] overflow-y-auto p-0" aria-describedby={undefined}>
         {loading ? (
           <div className="flex flex-col items-center justify-center p-12 min-h-[300px] space-y-4">
             <DialogHeader>

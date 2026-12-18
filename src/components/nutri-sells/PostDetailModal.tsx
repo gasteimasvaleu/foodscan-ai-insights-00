@@ -30,7 +30,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
 
   return (
     <Dialog open={!!post} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border border-[#FD46A1]/30 shadow-xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border border-[#FD46A1]/30 shadow-bento max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-base font-normal pr-6 line-clamp-2">
             {post.theme}
@@ -41,7 +41,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
         </DialogHeader>
 
         <div
-          className={`relative ${isVertical ? "aspect-[9/16] max-w-[260px] mx-auto" : "aspect-square"} w-full rounded-xl overflow-hidden bg-[#FFD1E7]/30 border border-[#FD46A1]/15 flex items-center justify-center`}
+          className={`relative ${isVertical ? "aspect-[9/16] max-w-[260px] mx-auto" : "aspect-square"} w-full rounded-2xl overflow-hidden bg-card/30 border border-[#FD46A1]/15 flex items-center justify-center`}
         >
           {post.image_url ? (
             <img src={post.image_url} alt={post.theme} className="w-full h-full object-cover" />
@@ -53,7 +53,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
           )}
         </div>
 
-        <div className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-3 space-y-2">
+        <div className="rounded-2xl bg-card/30 border border-[#FD46A1]/15 p-3 space-y-2">
           {post.caption && (
             <p className="whitespace-pre-wrap text-sm text-foreground">{post.caption}</p>
           )}

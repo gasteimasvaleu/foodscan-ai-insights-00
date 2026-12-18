@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useEffect, useMemo, useState } from "react";
 import { Search, X, ShoppingBag, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -91,26 +92,21 @@ const Loja = () => {
   return (
     <div className="min-h-screen bg-background pb-24">
       <Navbar />
-      <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-5">
+      <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-3">
         {/* Card título da seção */}
         <div className="animate-fade-in">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <ShoppingBag className="w-6 h-6 text-white" />
-            </div>
-            <h1 className="text-lg font-bold text-primary">Nossa Loja</h1>
-          </div>
+          <AppPageHeader title="Nossa Loja" icon={ShoppingBag} />
         </div>
 
         {/* Buscador + categorias */}
-        <div className="space-y-3">
+        <div className="space-y-2.5 rounded-3xl border border-border/60 bg-card p-3.5 shadow-bento">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar produto..."
-              className="pl-9 pr-9 rounded-full bg-white border-0 shadow-sm h-11"
+              className="pl-9 pr-9 rounded-full bg-background h-10 text-base"
             />
             {search && (
               <button
@@ -127,7 +123,7 @@ const Loja = () => {
             <Button
               type="button"
               variant="outline"
-              className="flex-1 h-10 justify-between text-sm font-normal bg-white"
+              className="flex-1 h-10 justify-between rounded-full text-sm font-normal"
               onClick={() => {
                 setPendingCategory(activeCategory ?? ALL_VALUE);
                 setIsCategoryDrawerOpen(true);
@@ -145,7 +141,7 @@ const Loja = () => {
               <Button
                 type="button"
                 variant="outline"
-                className="flex-1 h-10 justify-between text-sm font-normal bg-white"
+                className="flex-1 h-10 justify-between rounded-full text-sm font-normal"
                 onClick={() => {
                   setPendingSubcategory(activeSubcategory ?? ALL_VALUE);
                   setIsSubcategoryDrawerOpen(true);
@@ -200,7 +196,7 @@ const Loja = () => {
             )}
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <ProductCarousel
               title="Novidades"
               products={newest}

@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -58,10 +59,10 @@ export default function FitTracker() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-primary pb-28">
+      <div className="min-h-screen bg-background pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-          <div className="animate-pulse space-y-6">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
+          <div className="animate-pulse space-y-4">
             <div className="h-8 w-64 bg-muted rounded"></div>
             <div className="h-96 bg-muted rounded"></div>
           </div>
@@ -72,10 +73,10 @@ export default function FitTracker() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-primary pb-28">
+      <div className="min-h-screen bg-background pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-          <div className="max-w-md mx-auto space-y-8">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
+          <div className="max-w-md mx-auto space-y-4">
             <div className="text-center">
               <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
               <p className="text-gray-600 mb-8">Você precisa estar logado para acessar o FitTracker</p>
@@ -88,17 +89,12 @@ export default function FitTracker() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
+    <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4">
           {/* Header Card */}
-          <div className="mb-6 animate-fade-in">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-              <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                <Activity className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">FitTracker</h1>
-            </div>
+          <div className="mb-3 animate-fade-in">
+            <AppPageHeader title="FitTracker" icon={Activity} />
           </div>
 
 
@@ -112,27 +108,27 @@ export default function FitTracker() {
             />
           )}
 
-          <Tabs defaultValue="register" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3 mb-6">
-              <TabsTrigger value="register" className="gap-2">
+          <Tabs defaultValue="register" className="space-y-3">
+            <TabsList className="grid h-10 w-full grid-cols-3 rounded-full bg-muted p-1">
+              <TabsTrigger value="register" className="gap-1.5 rounded-full text-xs">
                 <Activity className="h-4 w-4" />
                 Registrar
               </TabsTrigger>
-              <TabsTrigger value="dashboard" className="gap-2">
+              <TabsTrigger value="dashboard" className="gap-1.5 rounded-full text-xs">
                 <BarChart3 className="h-4 w-4" />
                 Dashboard
               </TabsTrigger>
-              <TabsTrigger value="history" className="gap-2">
+              <TabsTrigger value="history" className="gap-1.5 rounded-full text-xs">
                 <Activity className="h-4 w-4" />
                 Histórico
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="register" className="space-y-6">
+            <TabsContent value="register" className="space-y-4">
               <ExerciseForm onExerciseAdded={handleExerciseAdded} />
             </TabsContent>
 
-            <TabsContent value="dashboard" className="space-y-6">
+            <TabsContent value="dashboard" className="space-y-4">
               {isConnected && (
                 <>
                   <HealthKitDashboard
@@ -146,7 +142,7 @@ export default function FitTracker() {
                   <Button
                     variant="outline"
                     onClick={() => navigate('/apple-health')}
-                    className="w-full rounded-xl border-primary/30 text-[#FD46A1] hover:bg-primary/5"
+                    className="h-10 w-full rounded-full text-xs"
                   >
                     <Heart className="w-4 h-4 mr-2" fill="currentColor" />
                     Ver detalhes {healthProviderName()}
@@ -156,7 +152,7 @@ export default function FitTracker() {
               <ExerciseDashboard key={refreshTrigger} healthKitCalories={isConnected ? dailyCalories : 0} healthKitWeeklyData={isConnected ? weeklyData : []} />
             </TabsContent>
 
-            <TabsContent value="history" className="space-y-6">
+            <TabsContent value="history" className="space-y-4">
               <ExerciseHistory key={refreshTrigger} />
             </TabsContent>
           </Tabs>

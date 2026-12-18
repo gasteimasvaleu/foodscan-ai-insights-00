@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -40,19 +40,19 @@ export const CreateListModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl [&>button]:hidden"
+        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl [&>button:last-child]:hidden"
       >
         <button
           type="button"
           onClick={() => onOpenChange(false)}
           aria-label="Fechar"
-          className="absolute right-3 top-3 w-8 h-8 rounded-lg bg-[#FD46A1] flex items-center justify-center text-white hover:bg-[#FD46A1]/90 transition-colors z-10"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FD46A1] text-white transition-colors hover:bg-[#FD46A1]/90"
         >
           <X size={16} />
         </button>
 
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4">
-          <h2 className="text-lg font-bold text-foreground pr-8">{title}</h2>
+          <DialogTitle className="pr-8 text-base font-semibold text-foreground">{title}</DialogTitle>
 
           <div className="flex flex-col gap-2">
             <label className="text-sm text-foreground/70">Nome da lista</label>

@@ -59,7 +59,7 @@ export const WeeklyIdeasCard = ({ audience, onPick }: Props) => {
             <button
               key={i}
               onClick={() => onPick(idea)}
-              className="w-full text-left rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-3 hover:bg-[#FFD1E7]/60 transition-colors"
+              className="w-full text-left rounded-2xl bg-card/30 border border-[#FD46A1]/15 p-3 hover:bg-card/60 transition-colors"
             >
               <p className="text-sm text-foreground">{idea.title}</p>
               <p className="text-xs text-muted-foreground">{idea.hook}</p>

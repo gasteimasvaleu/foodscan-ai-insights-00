@@ -1,3 +1,5 @@
+import { AppSection } from '@/components/AppSection';
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { toast } from "@/hooks/use-toast";
 
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -217,7 +219,7 @@ const IntermittentFasting = () => {
     return (
       <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 flex justify-center">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4 flex justify-center">
           <div className="animate-pulse text-muted-foreground">Carregando...</div>
         </div>
       </div>
@@ -225,183 +227,36 @@ const IntermittentFasting = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
+    <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] py-4 space-y-4">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-          <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-            <Timer className="w-6 h-6 text-white" />
-          </div>
-          <h1 className="text-lg font-bold text-primary">Jejum Intermitente</h1>
-        </div>
+      <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+        <AppPageHeader title="Jejum Intermitente" icon={Timer} />
         {user && <WhatsAppNotice userId={user.id} />}
-        {/* Timer Card */}
-        <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base font-bold text-foreground">Timer de Jejum</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {/* Protocol selector */}
-            {!activeFast && (
-              <button
-                onClick={() => {
-                  setPendingProtocol(selectedProtocol.label);
-                  setIsProtocolDrawerOpen(true);
-                }}
-                className="w-full flex items-center justify-between px-4 py-3 bg-white border-2 border-primary text-primary rounded-xl font-semibold text-sm"
-              >
-                <span>Selecionar Jejum — {selectedProtocol.label}</span>
-                <ChevronDown className="w-4 h-4" />
-              </button>
-            )}
 
-            {activeFast && (
-              <div className="flex items-center gap-2">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
-                  completed ? 'bg-green-100 text-green-700' : 'bg-primary/20 text-primary'
-                }`}>
-                  <span className={`w-2 h-2 rounded-full ${completed ? 'bg-green-500' : 'bg-primary animate-pulse'}`} />
-                  {completed ? 'Meta atingida!' : 'Em jejum'}
-                </span>
-                <span className="text-xs text-muted-foreground">Protocolo {activeFast.protocol}</span>
-              </div>
-            )}
-
-            {/* Ring */}
-            <div className="bg-[#F9FAFB] rounded-2xl p-6 shadow-sm">
-              <div className="relative w-[160px] h-[160px] flex items-center justify-center mx-auto">
-                <svg width="160" height="160" className="rotate-[-90deg]">
-                  <circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--muted))" strokeWidth="8" />
-                  <circle
-                    cx="80" cy="80" r={radius} fill="none"
-                    stroke={completed ? 'hsl(142, 71%, 45%)' : 'hsl(var(--primary))'}
-                    strokeWidth="8" strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={strokeDashoffset}
-                    className="transition-all duration-500"
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xl font-bold text-foreground font-mono">
-                    {activeFast ? formatTime(elapsedSeconds) : formatTime(0)}
-                  </span>
-                  <span className="text-[9px] text-muted-foreground mt-1">
-                    Meta: {selectedProtocol.hours}h
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Action button */}
-            {!activeFast ? (
-              <Button onClick={handleStart} className="w-full rounded-full gap-2">
-                <Play className="w-4 h-4" /> Iniciar Jejum
-              </Button>
-            ) : (
-              <Button onClick={handleStop} variant="destructive" className="w-full rounded-full gap-2">
-                <Square className="w-4 h-4" /> Finalizar Jejum
-              </Button>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Week History Card */}
-        <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-primary" /> Últimos 7 Dias
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-7 gap-1">
-              {weekDays.map((day, i) => (
-                <div key={i} className="flex flex-col items-center gap-1">
-                  <span className="text-[9px] text-muted-foreground capitalize">{day.label}</span>
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold ${
-                    day.hasRecord
-                      ? day.hit
-                        ? 'bg-green-100 text-green-700'
-                        : 'bg-orange-100 text-orange-600'
-                      : 'bg-muted text-muted-foreground'
-                  }`}>
-                    {day.hasRecord ? `${day.hours}h` : '-'}
-                  </div>
-                  <span className="text-[8px] text-muted-foreground">{day.date}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {activeFast && elapsedSeconds >= 24 * 3600 && (
-          <div role="alert" className="rounded-3xl border-2 border-primary bg-primary/10 p-4 text-sm font-medium text-foreground">
-            {HEALTH_WARNING}
+        <AppSection title="Timer de jejum" tone="dark" aside={activeFast ? <span className="flex items-center gap-1.5 text-[11px] text-bento-on/70"><span className={`h-1.5 w-1.5 rounded-full ${completed ? 'bg-metric-water' : 'bg-metric-fasting'}`} />{completed ? 'Meta atingida' : 'Em jejum'}</span> : undefined}>
+          {!activeFast && <button type="button" onClick={() => { setPendingProtocol(selectedProtocol.label); setIsProtocolDrawerOpen(true); }} className="flex h-10 w-full items-center justify-between rounded-full border border-bento-glass/15 bg-bento-glass/10 px-4 text-xs text-bento-on"><span>Protocolo {selectedProtocol.label}</span><ChevronDown className="h-4 w-4" /></button>}
+          {activeFast && <p className="text-center text-xs text-bento-on/60">Protocolo {activeFast.protocol}</p>}
+          <div className="relative mx-auto mt-2 flex h-40 w-40 items-center justify-center">
+            <svg width="160" height="160" className="rotate-[-90deg]"><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--bento-glass) / 0.1)" strokeWidth="7" /><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--metric-fasting))" strokeWidth="7" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} className="transition-all duration-500" /></svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="font-mono text-2xl font-semibold text-bento-on">{activeFast ? formatTime(elapsedSeconds) : formatTime(0)}</span><span className="mt-1 text-[10px] text-bento-on/50">Meta: {selectedProtocol.hours}h</span></div>
           </div>
-        )}
+          {!activeFast ? <Button onClick={handleStart} className="mt-2 h-10 w-full rounded-full text-xs"><Play className="h-4 w-4" />Iniciar jejum</Button> : <Button onClick={handleStop} variant="destructive" className="mt-2 h-10 w-full rounded-full text-xs"><Square className="h-4 w-4" />Finalizar jejum</Button>}
+        </AppSection>
 
-        {/* Stats Card */}
-        <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-primary" /> Estatísticas
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-background rounded-2xl p-3 text-center">
-                <Flame className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{stats.streak}</span>
-                <p className="text-[9px] text-muted-foreground">Dias seguidos</p>
-              </div>
-              <div className="bg-background rounded-2xl p-3 text-center">
-                <Timer className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{stats.avgHours}h</span>
-                <p className="text-[9px] text-muted-foreground">Média</p>
-              </div>
-              <div className="bg-background rounded-2xl p-3 text-center">
-                <TrendingUp className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{stats.longestHours}h</span>
-                <p className="text-[9px] text-muted-foreground">Recorde</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <p className="text-xs text-muted-foreground text-center px-2">{HEALTH_WARNING}</p>
-      </div>
-      {/* Protocol Drawer */}
+        <AppSection title="Últimos 7 dias">
+          <div className="grid grid-cols-7 gap-1">{weekDays.map((day, i) => <div key={i} className="flex flex-col items-center gap-1"><span className="text-[9px] capitalize text-muted-foreground">{day.label}</span><div className={`flex h-9 w-9 items-center justify-center rounded-xl text-[11px] ${day.hasRecord ? day.hit ? 'bg-metric-fasting/15 text-metric-fasting' : 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>{day.hasRecord ? `${day.hours}h` : '—'}</div><span className="text-[8px] text-muted-foreground">{day.date}</span></div>)}</div>
+        </AppSection>
+
+        {activeFast && elapsedSeconds >= 24 * 3600 && <div role="alert" className="rounded-3xl border border-primary/30 bg-card p-4 text-xs leading-5 text-foreground shadow-bento">{HEALTH_WARNING}</div>}
+
+        <AppSection title="Estatísticas">
+          <div className="grid grid-cols-3 divide-x divide-border/60 text-center"><div><Flame className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.streak}</p><p className="text-[10px] text-muted-foreground">Dias seguidos</p></div><div><Timer className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.avgHours}h</p><p className="text-[10px] text-muted-foreground">Média</p></div><div><TrendingUp className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.longestHours}h</p><p className="text-[10px] text-muted-foreground">Recorde</p></div></div>
+        </AppSection>
+        <p className="px-3 text-center text-[11px] leading-4 text-muted-foreground">{HEALTH_WARNING}</p>
+      </main>
+
       <Drawer open={isProtocolDrawerOpen} onOpenChange={setIsProtocolDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
-          <DrawerHeader>
-            <DrawerTitle className="text-center text-foreground">Selecionar Protocolo</DrawerTitle>
-          </DrawerHeader>
-          <div className="px-4">
-            <WheelPicker
-              value={pendingProtocol}
-              onChange={setPendingProtocol}
-              options={PROTOCOLS.map(p => ({ label: `${p.label} (${p.hours}h jejum)`, value: p.label }))}
-            />
-          </div>
-          <DrawerFooter className="flex-row gap-2">
-            <Button
-              variant="outline"
-              className="flex-1 rounded-xl"
-              onClick={() => setIsProtocolDrawerOpen(false)}
-            >
-              Cancelar
-            </Button>
-            <Button
-              className="flex-1 rounded-xl"
-              onClick={() => {
-                const proto = PROTOCOLS.find(p => p.label === pendingProtocol);
-                if (proto) setSelectedProtocol(proto);
-                setIsProtocolDrawerOpen(false);
-              }}
-            >
-              Confirmar
-            </Button>
-          </DrawerFooter>
-        </DrawerContent>
+        <DrawerContent className="mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-primary bg-white/70 shadow-xl backdrop-blur-md"><DrawerHeader><DrawerTitle className="text-center text-foreground">Selecionar protocolo</DrawerTitle></DrawerHeader><div className="px-4"><WheelPicker value={pendingProtocol} onChange={setPendingProtocol} options={PROTOCOLS.map(p => ({ label: `${p.label} (${p.hours}h jejum)`, value: p.label }))} /></div><DrawerFooter className="flex-row gap-2"><Button variant="outline" className="h-10 flex-1 rounded-full" onClick={() => setIsProtocolDrawerOpen(false)}>Cancelar</Button><Button className="h-10 flex-1 rounded-full" onClick={() => { const proto = PROTOCOLS.find(p => p.label === pendingProtocol); if (proto) setSelectedProtocol(proto); setIsProtocolDrawerOpen(false); }}>Confirmar</Button></DrawerFooter></DrawerContent>
       </Drawer>
     </div>
   );

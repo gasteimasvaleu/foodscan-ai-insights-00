@@ -17,7 +17,7 @@ export const AnalysisProgress = ({ step }: Props) => {
   const currentIdx = order.indexOf(step);
 
   return (
-    <div className="bg-[#FFD1E7]/40 border border-primary/20 rounded-3xl p-6 shadow-xl space-y-3 animate-fade-in">
+    <div className="bg-card/40 border border-primary/20 rounded-3xl p-4 shadow-bento space-y-3 animate-fade-in">
       <h3 className="font-bold text-foreground text-center mb-2">Analisando seu prato…</h3>
       {STEPS.map((s, i) => {
         const done = i < currentIdx;

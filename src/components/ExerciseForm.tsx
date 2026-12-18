@@ -243,15 +243,15 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-center">
+    <Card className="w-full max-w-2xl mx-auto rounded-3xl border border-border/60 bg-card shadow-bento">
+      <CardHeader className="p-4 pb-0">
+        <CardTitle className="text-left text-[13px] font-normal text-primary">
           Registrar Exercício
         </CardTitle>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <CardContent className="p-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="activityType" className="font-medium">Tipo de Atividade</Label>
               <Button
@@ -259,7 +259,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => handleActivityDrawerOpenChange(true)}
-                className="w-full justify-between hover:bg-accent/50 transition-colors duration-200 hover:shadow-md"
+                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
                 aria-haspopup="dialog"
                 aria-expanded={isActivityDrawerOpen}
                 aria-label="Selecionar tipo de atividade"
@@ -278,7 +278,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => handleDurationDrawerOpenChange(true)}
-                className="w-full justify-between hover:bg-accent/50 transition-colors duration-200 hover:shadow-md"
+                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
                 aria-haspopup="dialog"
                 aria-expanded={isDurationDrawerOpen}
                 aria-label="Selecionar duração"
@@ -297,7 +297,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => handleWeightDrawerOpenChange(true)}
-                className="w-full justify-between hover:bg-accent/50 transition-colors duration-200 hover:shadow-md"
+                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
                 aria-haspopup="dialog"
                 aria-expanded={isWeightDrawerOpen}
                 aria-label="Selecionar peso"
@@ -316,7 +316,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => handleAgeDrawerOpenChange(true)}
-                className="w-full justify-between hover:bg-accent/50 transition-colors duration-200 hover:shadow-md"
+                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
                 aria-haspopup="dialog"
                 aria-expanded={isAgeDrawerOpen}
                 aria-label="Selecionar idade"
@@ -329,12 +329,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
             </div>
           </div>
 
-          <div className="space-y-4 p-4 rounded-lg bg-[#F9FAFB] border border-accent/50">
-            <Label className="font-medium text-lg text-center block">Intensidade do Exercício</Label>
+          <div className="space-y-2 border-y border-border/60 py-3">
+            <Label className="block text-sm font-normal">Intensidade do Exercício</Label>
             <Button
               type="button"
               onClick={() => handleIntensityDrawerOpenChange(true)}
-              className="w-full justify-between rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-md"
+              className="h-10 w-full justify-between rounded-full border border-input bg-background text-foreground hover:bg-accent"
               aria-haspopup="dialog"
               aria-expanded={isIntensityDrawerOpen}
               aria-label="Selecionar intensidade"
@@ -346,7 +346,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
 
           <Button 
             type="submit" 
-            className="w-full bg-primary-500 hover:bg-primary-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 py-6 text-lg font-semibold" 
+            className="h-11 w-full rounded-full text-sm font-medium"
             disabled={isLoading}
           >
             <Calculator className="w-5 h-5 mr-2" />
@@ -355,7 +355,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </form>
 
         <Drawer open={isActivityDrawerOpen} onOpenChange={handleActivityDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Tipo de Atividade</DrawerTitle>
             </DrawerHeader>
@@ -377,12 +377,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="rounded-full"
                   onClick={() => setIsActivityDrawerOpen(false)}
                 >
                   Cancelar
                 </Button>
-                <Button type="button" className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground" onClick={confirmActivitySelection}>
+                <Button type="button" className="rounded-full" onClick={confirmActivitySelection}>
                   Confirmar
                 </Button>
               </div>
@@ -391,7 +391,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isDurationDrawerOpen} onOpenChange={handleDurationDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Duração (minutos)</DrawerTitle>
             </DrawerHeader>
@@ -413,12 +413,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="rounded-full"
                   onClick={() => setIsDurationDrawerOpen(false)}
                 >
                   Cancelar
                 </Button>
-                <Button type="button" className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground" onClick={confirmDurationSelection}>
+                <Button type="button" className="rounded-full" onClick={confirmDurationSelection}>
                   Confirmar
                 </Button>
               </div>
@@ -427,7 +427,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isWeightDrawerOpen} onOpenChange={handleWeightDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Peso (kg)</DrawerTitle>
             </DrawerHeader>
@@ -449,12 +449,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="rounded-full"
                   onClick={() => setIsWeightDrawerOpen(false)}
                 >
                   Cancelar
                 </Button>
-                <Button type="button" className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground" onClick={confirmWeightSelection}>
+                <Button type="button" className="rounded-full" onClick={confirmWeightSelection}>
                   Confirmar
                 </Button>
               </div>
@@ -463,7 +463,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isAgeDrawerOpen} onOpenChange={handleAgeDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Idade</DrawerTitle>
             </DrawerHeader>
@@ -485,12 +485,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="rounded-full"
                   onClick={() => setIsAgeDrawerOpen(false)}
                 >
                   Cancelar
                 </Button>
-                <Button type="button" className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground" onClick={confirmAgeSelection}>
+                <Button type="button" className="rounded-full" onClick={confirmAgeSelection}>
                   Confirmar
                 </Button>
               </div>
@@ -499,7 +499,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isIntensityDrawerOpen} onOpenChange={handleIntensityDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Intensidade do Exercício</DrawerTitle>
             </DrawerHeader>
@@ -521,12 +521,12 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="rounded-full"
                   onClick={() => setIsIntensityDrawerOpen(false)}
                 >
                   Cancelar
                 </Button>
-                <Button type="button" className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground" onClick={confirmIntensitySelection}>
+                <Button type="button" className="rounded-full" onClick={confirmIntensitySelection}>
                   Confirmar
                 </Button>
               </div>

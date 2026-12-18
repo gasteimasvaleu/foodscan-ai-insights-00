@@ -1,53 +1,15 @@
-import { Trash2 } from "lucide-react";
-import { Checkbox } from "@/components/ui/checkbox";
-import { cn } from "@/lib/utils";
-import type { ShoppingListItem } from "@/hooks/useShoppingLists";
+import { Trash2 } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { cn } from '@/lib/utils';
+import type { ShoppingListItem } from '@/hooks/useShoppingLists';
 
-interface ShoppingItemRowProps {
-  item: ShoppingListItem;
-  onToggle: (value: boolean) => void;
-  onDelete: () => void;
-}
+interface ShoppingItemRowProps { item: ShoppingListItem; onToggle: (value: boolean) => void; onDelete: () => void; }
+const formatQty = (q: number) => Number.isInteger(q) ? String(q) : q.toFixed(2).replace(/\.?0+$/, '');
 
-const formatQty = (q: number) => {
-  if (Number.isInteger(q)) return String(q);
-  return q.toFixed(2).replace(/\.?0+$/, "");
-};
-
-export const ShoppingItemRow = ({ item, onToggle, onDelete }: ShoppingItemRowProps) => {
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-3 px-3 py-3 rounded-2xl bg-white/70 transition-colors",
-        item.is_purchased && "bg-white/40"
-      )}
-    >
-      <Checkbox
-        checked={item.is_purchased}
-        onCheckedChange={(v) => onToggle(Boolean(v))}
-        className="w-6 h-6 rounded-md border-[#FD46A1] data-[state=checked]:bg-[#FD46A1] data-[state=checked]:border-[#FD46A1]"
-      />
-      <div className="flex-1 min-w-0">
-        <p
-          className={cn(
-            "text-base text-foreground truncate",
-            item.is_purchased && "line-through text-foreground/50"
-          )}
-        >
-          {item.name}
-        </p>
-        <p className="text-xs text-foreground/60">
-          {formatQty(item.quantity)} {item.unit}
-        </p>
-      </div>
-      <button
-        type="button"
-        onClick={onDelete}
-        aria-label="Remover item"
-        className="w-8 h-8 rounded-full flex items-center justify-center text-[#FD46A1] hover:bg-[#FD46A1]/10 transition-colors flex-shrink-0"
-      >
-        <Trash2 size={16} />
-      </button>
-    </div>
-  );
-};
+export const ShoppingItemRow = ({ item, onToggle, onDelete }: ShoppingItemRowProps) => (
+  <div className={cn('flex min-h-14 items-center gap-3 py-2.5', item.is_purchased && 'opacity-55')}>
+    <Checkbox checked={item.is_purchased} onCheckedChange={v => onToggle(Boolean(v))} aria-label={`Marcar ${item.name} como comprado`} className="h-5 w-5 rounded-full border-primary data-[state=checked]:border-primary data-[state=checked]:bg-primary" />
+    <div className="min-w-0 flex-1"><p className={cn('truncate text-sm text-foreground', item.is_purchased && 'line-through')}>{item.name}</p><p className="mt-0.5 text-xs text-muted-foreground">{formatQty(item.quantity)} {item.unit}</p></div>
+    <button type="button" onClick={onDelete} aria-label={`Remover ${item.name}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+  </div>
+);

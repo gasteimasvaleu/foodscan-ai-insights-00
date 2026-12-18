@@ -1,3 +1,4 @@
+import { AppPageHeader } from '@/components/AppPageHeader';
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { Navbar } from "@/components/Navbar";
@@ -135,28 +136,23 @@ const Receitas = () => {
       <Navbar />
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]">
         {/* Header */}
-        <div className="mb-6 animate-fade-in">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <UtensilsCrossed className="w-6 h-6 text-white" />
-            </div>
-            <h1 className="text-lg font-bold text-primary">Receitas</h1>
-          </div>
+        <div className="mb-3 animate-fade-in">
+          <AppPageHeader title="Receitas" icon={UtensilsCrossed} />
         </div>
 
         <Tabs defaultValue="buscar" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="buscar">
+          <TabsList className="mb-3 grid h-10 w-full grid-cols-2 rounded-full bg-muted p-1">
+            <TabsTrigger value="buscar" className="rounded-full text-xs">
               <Search className="w-4 h-4 mr-2" /> Buscar
             </TabsTrigger>
-            <TabsTrigger value="minhas">
+            <TabsTrigger value="minhas" className="rounded-full text-xs">
               <BookMarked className="w-4 h-4 mr-2" /> Minhas receitas
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="buscar">
             {/* Search */}
-            <div className="space-y-3 mb-6">
+            <div className="mb-3 space-y-2.5 rounded-3xl border border-border/60 bg-card p-3.5 shadow-bento">
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -165,7 +161,7 @@ const Receitas = () => {
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    className="pl-9 pr-8"
+                    className="h-10 rounded-full pl-9 pr-8 text-base"
                   />
                   {query && (
                     <button onClick={clearSearch} className="absolute right-2 top-1/2 -translate-y-1/2">
@@ -173,7 +169,7 @@ const Receitas = () => {
                     </button>
                   )}
                 </div>
-                <Button onClick={() => searchRecipes(true)} disabled={loading || !query.trim()} size="default">
+                <Button onClick={() => searchRecipes(true)} disabled={loading || !query.trim()} className="h-10 rounded-full text-xs">
                   Buscar
                 </Button>
               </div>
@@ -182,7 +178,7 @@ const Receitas = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1 h-9 justify-between text-xs font-normal"
+                  className="h-10 flex-1 justify-between rounded-full text-xs font-normal"
                   onClick={openDietDrawer}
                 >
                   <span>{getSelectedLabel(DIETS, diet, "Dieta")}</span>
@@ -192,7 +188,7 @@ const Receitas = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1 h-9 justify-between text-xs font-normal"
+                  className="h-10 flex-1 justify-between rounded-full text-xs font-normal"
                   onClick={openCuisineDrawer}
                 >
                   <span>{getSelectedLabel(CUISINES, cuisine, "Culinária")}</span>
@@ -232,7 +228,7 @@ const Receitas = () => {
                 {recipes.length < totalResults && (
                   <Button
                     variant="outline"
-                    className="w-full mt-4"
+                    className="mt-3 h-10 w-full rounded-full text-xs"
                     onClick={() => searchRecipes(false)}
                     disabled={loading}
                   >
@@ -241,11 +237,11 @@ const Receitas = () => {
                 )}
               </>
             ) : hasSearched ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <div className="w-20 h-20 rounded-full bg-muted/40 flex items-center justify-center mb-4">
-                  <UtensilsCrossed size={36} className="text-muted-foreground" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-10 text-center shadow-bento">
+                <div className="h-12 w-12 rounded-2xl bg-muted/40 flex items-center justify-center mb-4">
+                  <UtensilsCrossed size={22} className="text-muted-foreground" />
                 </div>
-                <h2 className="text-lg font-semibold text-foreground mb-2">
+                <h2 className="text-sm font-medium text-foreground mb-2">
                   Nenhuma receita encontrada
                 </h2>
                 <p className="text-muted-foreground text-sm max-w-xs">
@@ -253,11 +249,11 @@ const Receitas = () => {
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Search size={36} className="text-primary" />
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-10 text-center shadow-bento">
+                <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+                  <Search size={22} className="text-primary" />
                 </div>
-                <h2 className="text-lg font-semibold text-foreground mb-2">
+                <h2 className="text-sm font-medium text-foreground mb-2">
                   Busque receitas saudáveis
                 </h2>
                 <p className="text-muted-foreground text-sm max-w-xs">

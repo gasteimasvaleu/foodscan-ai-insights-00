@@ -1,5 +1,5 @@
 import { ShoppingBag } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { openExternalUrl } from "@/lib/openExternal";
 import { getCategory } from "@/data/storeCategories";
@@ -49,9 +49,9 @@ export const ProductDetailsModal = ({
 
           {/* Conteúdo */}
           <div className="p-5 flex flex-col gap-3">
-            <h2 className="text-lg font-bold text-foreground leading-tight pr-8">
+            <DialogTitle className="pr-8 text-base font-semibold leading-6 text-foreground">
               {product.name}
-            </h2>
+            </DialogTitle>
 
             {product.price != null && (
               <p className="text-2xl font-bold text-primary">

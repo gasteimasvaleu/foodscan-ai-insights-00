@@ -88,21 +88,21 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
   return (
     <div className="space-y-3 animate-fade-in">
       {/* Hero */}
-      <div className="bg-[#FFD1E7]/50 border border-primary/20 rounded-3xl p-5 shadow-xl">
-        <h2 className="text-xl font-bold text-foreground mb-1">{recipe.nome}</h2>
+      <div className="bg-card/50 border border-primary/20 rounded-3xl p-5 shadow-bento">
+        <h2 className="text-base font-semibold text-foreground mb-1">{recipe.nome}</h2>
         <p className="text-sm text-muted-foreground mb-4">{recipe.descricao}</p>
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="bg-white/70 rounded-xl py-2 px-1">
+          <div className="bg-white/70 rounded-2xl py-2 px-1">
             <Clock className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Tempo</p>
             <p className="text-xs font-bold">{recipe.tempoPreparo}</p>
           </div>
-          <div className="bg-white/70 rounded-xl py-2 px-1">
+          <div className="bg-white/70 rounded-2xl py-2 px-1">
             <ChefHat className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Dificuldade</p>
             <p className="text-xs font-bold">{recipe.dificuldade}</p>
           </div>
-          <div className="bg-white/70 rounded-xl py-2 px-1">
+          <div className="bg-white/70 rounded-2xl py-2 px-1">
             <Users className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Porções</p>
             <p className="text-xs font-bold">{recipe.porcoes}</p>
@@ -244,12 +244,12 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
       </Button>
 
       <Drawer open={showAddDrawer} onOpenChange={setShowAddDrawer}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
           <DrawerHeader>
             <DrawerTitle className="text-foreground">Adicionar ao Controle Diário</DrawerTitle>
           </DrawerHeader>
           <div className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4">
-            <div className="bg-[#FFD1E7]/40 rounded-2xl p-3 border border-primary/15">
+            <div className="bg-card/40 rounded-2xl p-3 border border-primary/15">
               <p className="text-sm font-semibold text-foreground">{recipe.nome}</p>
               <p className="text-xs text-muted-foreground mb-2">Valores por 1 porção</p>
               <div className="grid grid-cols-4 gap-2 text-center text-xs">
@@ -277,7 +277,7 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
             <Button
               onClick={handleAdd}
               disabled={isSaving}
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl py-6 text-base font-semibold"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl py-6 text-base font-semibold"
             >
               {isSaving ? (
                 <>

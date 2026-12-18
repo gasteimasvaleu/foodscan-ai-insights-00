@@ -20,8 +20,8 @@ export const DishImageUpload = ({ onSelect, disabled }: Props) => {
 
   return (
     <Card
-      className={`bg-[#FFD1E7]/40 border-2 border-dashed transition-colors rounded-3xl shadow-xl ${
-        isDragging ? "border-primary bg-[#FFD1E7]/70" : "border-primary/30"
+      className={`bg-card/40 border-2 border-dashed transition-colors rounded-3xl shadow-bento ${
+        isDragging ? "border-primary bg-card/70" : "border-primary/30"
       }`}
       onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
       onDragLeave={() => setIsDragging(false)}
@@ -31,7 +31,7 @@ export const DishImageUpload = ({ onSelect, disabled }: Props) => {
         handleFiles(e.dataTransfer.files);
       }}
     >
-      <CardContent className="p-6 flex flex-col items-center text-center">
+      <CardContent className="p-4 flex flex-col items-center text-center">
         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4 shadow-lg">
           <ImageIcon className="w-8 h-8 text-white" />
         </div>
@@ -61,7 +61,7 @@ export const DishImageUpload = ({ onSelect, disabled }: Props) => {
             type="button"
             disabled={disabled}
             onClick={() => cameraRef.current?.click()}
-            className="flex-1 gap-2 rounded-xl bg-primary hover:bg-primary/90 text-white"
+            className="flex-1 gap-2 rounded-2xl bg-primary hover:bg-primary/90 text-white"
           >
             <Camera className="w-4 h-4" />
             Tirar foto
@@ -71,7 +71,7 @@ export const DishImageUpload = ({ onSelect, disabled }: Props) => {
             disabled={disabled}
             variant="outline"
             onClick={() => fileRef.current?.click()}
-            className="flex-1 gap-2 rounded-xl"
+            className="flex-1 gap-2 rounded-2xl"
           >
             <Upload className="w-4 h-4" />
             Galeria

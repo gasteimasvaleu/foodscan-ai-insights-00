@@ -1,23 +1,11 @@
-import { Clock, Users, Flame, Drumstick, Wheat, Droplets } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Clock, Users } from 'lucide-react';
 
 interface RecipeCardProps {
-  recipe: {
-    id: number;
-    title: string;
-    image: string;
-    readyInMinutes?: number;
-    servings?: number;
-    nutrition?: {
-      nutrients: Array<{ name: string; amount: number; unit: string }>;
-    };
-  };
+  recipe: { id: number; title: string; image: string; readyInMinutes?: number; servings?: number; nutrition?: { nutrients: Array<{ name: string; amount: number; unit: string }> }; };
   onClick: (id: number) => void;
 }
 
-const getNutrient = (nutrients: Array<{ name: string; amount: number; unit: string }>, name: string) => {
-  return nutrients?.find(n => n.name === name)?.amount ?? 0;
-};
+const getNutrient = (nutrients: Array<{ name: string; amount: number; unit: string }>, name: string) => nutrients?.find(n => n.name === name)?.amount ?? 0;
 
 export const RecipeCard = ({ recipe, onClick }: RecipeCardProps) => {
   const nutrients = recipe.nutrition?.nutrients || [];
@@ -27,71 +15,13 @@ export const RecipeCard = ({ recipe, onClick }: RecipeCardProps) => {
   const fat = Math.round(getNutrient(nutrients, 'Fat'));
 
   return (
-    <Card
-      className="overflow-hidden cursor-pointer hover:shadow-lg transition-shadow border-border/50"
-      onClick={() => onClick(recipe.id)}
-    >
-      <div className="relative aspect-video">
-        <img
-          src={recipe.image}
-          alt={recipe.title}
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+    <button type="button" onClick={() => onClick(recipe.id)} className="overflow-hidden rounded-3xl border border-border/60 bg-card text-left shadow-bento transition-transform duration-200 active:scale-[0.99]">
+      <div className="aspect-video bg-muted"><img src={recipe.image} alt={recipe.title} className="h-full w-full object-cover" loading="lazy" /></div>
+      <div className="p-3">
+        <h2 className="line-clamp-2 min-h-8 text-[13px] font-medium leading-4 text-foreground">{recipe.title}</h2>
+        <div className="mt-1.5 flex items-center gap-3 text-[11px] text-muted-foreground">{recipe.readyInMinutes && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{recipe.readyInMinutes} min</span>}{recipe.servings && <span className="flex items-center gap-1"><Users className="h-3 w-3" />{recipe.servings} porções</span>}</div>
+        {calories > 0 && <div className="mt-2.5 grid grid-cols-4 divide-x divide-border/60 border-t border-border/60 pt-2 text-center"><div><p className="text-xs font-medium text-foreground">{calories}</p><p className="text-[9px] text-muted-foreground">kcal</p></div><div><p className="text-xs font-medium text-foreground">{protein}g</p><p className="text-[9px] text-muted-foreground">prot.</p></div><div><p className="text-xs font-medium text-foreground">{carbs}g</p><p className="text-[9px] text-muted-foreground">carb.</p></div><div><p className="text-xs font-medium text-foreground">{fat}g</p><p className="text-[9px] text-muted-foreground">gord.</p></div></div>}
       </div>
-      <div className="p-3 space-y-2">
-        <h3 className="font-semibold text-sm text-foreground line-clamp-2 leading-tight">
-          {recipe.title}
-        </h3>
-
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          {recipe.readyInMinutes && (
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              {recipe.readyInMinutes} min
-            </span>
-          )}
-          {recipe.servings && (
-            <span className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5" />
-              {recipe.servings}
-            </span>
-          )}
-        </div>
-
-        {calories > 0 && (
-          <div className="grid grid-cols-4 gap-1 pt-1 border-t border-border/50">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-0.5">
-                <Flame className="w-3 h-3 text-orange-500" />
-                <span className="text-xs font-bold text-foreground">{calories}</span>
-              </div>
-              <span className="text-[10px] text-muted-foreground">kcal</span>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-0.5">
-                <Drumstick className="w-3 h-3 text-red-500" />
-                <span className="text-xs font-bold text-foreground">{protein}g</span>
-              </div>
-              <span className="text-[10px] text-muted-foreground">prot</span>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-0.5">
-                <Wheat className="w-3 h-3 text-amber-500" />
-                <span className="text-xs font-bold text-foreground">{carbs}g</span>
-              </div>
-              <span className="text-[10px] text-muted-foreground">carb</span>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-0.5">
-                <Droplets className="w-3 h-3 text-yellow-500" />
-                <span className="text-xs font-bold text-foreground">{fat}g</span>
-              </div>
-              <span className="text-[10px] text-muted-foreground">gord</span>
-            </div>
-          </div>
-        )}
-      </div>
-    </Card>
+    </button>
   );
 };

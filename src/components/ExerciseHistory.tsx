@@ -90,7 +90,7 @@ export function ExerciseHistory() {
 
   if (loading) {
     return (
-      <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
+      <Card className="bg-card backdrop-blur-sm rounded-3xl shadow-bento border border-white/20">
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
             <div className="p-2 rounded-full bg-pink-500/10 text-pink-600">
@@ -118,9 +118,9 @@ export function ExerciseHistory() {
 
   if (exercises.length === 0) {
     return (
-      <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
+      <Card className="bg-card backdrop-blur-sm rounded-3xl shadow-bento border border-white/20">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-center">
+        <CardTitle className="text-base font-semibold text-center">
           Histórico de Exercícios
         </CardTitle>
       </CardHeader>
@@ -138,9 +138,9 @@ export function ExerciseHistory() {
   }
 
   return (
-    <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
+    <Card className="bg-card backdrop-blur-sm rounded-3xl shadow-bento border border-white/20">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-center">
+        <CardTitle className="text-base font-semibold text-center">
           Histórico de Exercícios
         </CardTitle>
       </CardHeader>
@@ -159,7 +159,7 @@ export function ExerciseHistory() {
                     {exercise.intensity}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2 group-hover:text-foreground transition-colors">
                      <div className="p-1 rounded-full bg-pink-500/10">
                        <Clock className="h-3 w-3 text-pink-500" />

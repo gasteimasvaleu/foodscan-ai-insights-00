@@ -77,7 +77,7 @@ export const CostEstimateCard = ({ listId, items }: CostEstimateCardProps) => {
   if (items.length === 0) return null;
 
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-3 flex items-center gap-3">
+    <div className="flex items-center gap-3 rounded-3xl border border-border/60 bg-card px-4 py-3 shadow-bento">
       <div className="bg-[#FD46A1]/10 p-2 rounded-xl">
         <Wallet className="w-5 h-5 text-[#FD46A1]" />
       </div>

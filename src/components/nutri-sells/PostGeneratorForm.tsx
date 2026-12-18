@@ -50,8 +50,8 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
     setValues((s) => ({ ...s, [k]: v }));
 
   return (
-    <div className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0] pl-5 pr-4 py-4 space-y-4">
-      <h2 className="text-base text-foreground">Criar novo post</h2>
+    <section className="space-y-4 rounded-3xl border border-border/60 bg-card p-4 shadow-bento" aria-labelledby="create-post-title">
+      <h2 id="create-post-title" className="text-[13px] font-normal text-primary">Criar novo post</h2>
 
       <div className="space-y-2">
         <Label className="text-sm">Tipo de post</Label>
@@ -96,7 +96,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
       </div>
 
       <Button
-        className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-2xl h-12 text-base"
+        className="h-10 w-full rounded-full text-sm"
         disabled={loading || !values.theme.trim()}
         onClick={() => onSubmit(values)}
       >
@@ -106,6 +106,6 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
           <><Sparkles className="w-4 h-4 mr-2" /> Gerar post com IA</>
         )}
       </Button>
-    </div>
+    </section>
   );
 };

@@ -126,7 +126,7 @@ export const PostResultCard = ({
       <h2 className="text-base text-foreground">Seu post</h2>
 
       {/* Imagem */}
-      <div className={`relative ${isVertical ? "aspect-[9/16] max-w-[280px] mx-auto" : "aspect-square"} w-full rounded-xl overflow-hidden bg-[#FFD1E7]/30 border border-[#FD46A1]/15 flex items-center justify-center`}>
+      <div className={`relative ${isVertical ? "aspect-[9/16] max-w-[280px] mx-auto" : "aspect-square"} w-full rounded-2xl overflow-hidden bg-card/30 border border-[#FD46A1]/15 flex items-center justify-center`}>
         {loadingImage ? (
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
             <Loader2 className="w-8 h-8 animate-spin text-[#FD46A1]" />
@@ -152,7 +152,7 @@ export const PostResultCard = ({
       </div>
 
       {/* Legenda */}
-      <div className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-3 space-y-2">
+      <div className="rounded-2xl bg-card/30 border border-[#FD46A1]/15 p-3 space-y-2">
         {loadingCaption ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-6 justify-center">
             <Loader2 className="w-4 h-4 animate-spin" /> Gerando legenda…
@@ -179,7 +179,7 @@ export const PostResultCard = ({
 
       {/* Receita IA */}
       {isRecipe && (
-        <div className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-3 space-y-3">
+        <div className="rounded-2xl bg-card/30 border border-[#FD46A1]/15 p-3 space-y-3">
           {!recipe ? (
             <Button
               className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-2xl h-11"

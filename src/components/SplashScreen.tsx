@@ -158,7 +158,6 @@ const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisi
               ref={videoRef}
               autoPlay
               muted
-              defaultMuted
               playsInline
               preload="auto"
               disablePictureInPicture
