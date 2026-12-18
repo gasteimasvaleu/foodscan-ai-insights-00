@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useHealthKit } from '@/hooks/useHealthKit';
 import { cn } from '@/lib/utils';
-import { bentoBaseClasses, bentoToneClasses } from '@/components/home/BentoCard';
+import { BentoCard, BentoSupport, BentoValue } from '@/components/home/BentoCard';
 
 interface BalanceDay {
   day: string;
@@ -131,19 +131,62 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
   const totalBalance = data.reduce((sum, d) => sum + d.balance, 0);
   const isDeficit = totalBalance < 0;
 
+  if (isBento) {
+    return (
+      <BentoCard
+        size="wide"
+        title="Balanço calórico"
+        aside="7 dias"
+        onClick={() => navigate('/graficos-progresso')}
+        className="h-full"
+        aria-label="Abrir Gráficos e Progresso"
+      >
+        <div className="mt-2 flex flex-1 items-end gap-4">
+          <div className="min-w-0 shrink-0">
+            <BentoValue unit={hasAnyActivity ? 'kcal' : undefined} className="mt-0">
+              {hasAnyActivity ? `${totalBalance > 0 ? '+' : totalBalance < 0 ? '−' : ''}${Math.abs(totalBalance).toLocaleString('pt-BR')}` : '—'}
+            </BentoValue>
+            <BentoSupport>
+              {!hasAnyActivity ? 'Sem registros ainda' : totalBalance === 0 ? 'Equilibrado' : isDeficit ? 'Déficit na semana' : 'Superávit na semana'}
+            </BentoSupport>
+            <p className="mt-2 flex items-center gap-3 text-[11px] leading-4 text-muted-foreground">
+              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Consumo</span>
+              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-primary/30" />Gasto</span>
+            </p>
+          </div>
+          <div className="h-[76px] min-w-0 flex-1">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data} margin={{ top: 2, right: 0, left: 0, bottom: 0 }} barCategoryGap="22%" barGap={1}>
+                <XAxis
+                  dataKey="day"
+                  axisLine={false}
+                  tickLine={false}
+                  height={16}
+                  tickFormatter={(d: string) => d.charAt(0)}
+                  tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                  interval={0}
+                />
+                <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={[2, 2, 0, 0]} />
+                <Bar dataKey="burned" fill="hsl(var(--primary) / 0.3)" radius={[2, 2, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </BentoCard>
+    );
+  }
+
   return (
       <button
         onClick={() => navigate('/graficos-progresso')}
         className={cn(
-          isBento
-            ? cn(bentoBaseClasses, bentoToneClasses.light, 'h-[190px] w-full hover:shadow-bento-lg')
-            : 'relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl',
+          'relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl',
           'text-left active:scale-[0.98] transition-all'
         )}
       >
-        {!isBento && <div className="invisible aspect-[5/4]" />}
+        <div className="invisible aspect-[5/4]" />
 
-        <div className={cn('absolute inset-0 flex flex-col', isBento ? 'p-4' : 'p-3')}>
+        <div className={"absolute inset-0 flex flex-col p-3"}>
           <div className="flex-shrink-0">
             <p className="text-[10px] uppercase tracking-wide text-foreground/60 leading-none">
               Últimos 7 dias

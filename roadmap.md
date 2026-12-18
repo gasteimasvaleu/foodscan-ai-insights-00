@@ -1,6 +1,3 @@
 # Roadmap
 
-- [x] Criar a prévia visual da nova Home em formato bento — entregue para avaliação.
-- [x] Ajustar a prévia conforme o feedback — visual aprovado pelo usuário.
-- [x] Implementar a nova Home — concluído.
-- [x] Validar layout e ações em celular, iPad e desktop — concluído com dados simulados.
+- [x] Reformular a Home bento em cartões compactos e uniformes — concluído; aguardando retorno do usuário sobre o visual.

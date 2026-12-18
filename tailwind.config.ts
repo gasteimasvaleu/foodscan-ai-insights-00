@@ -73,8 +73,11 @@ export default {
 					dark: 'hsl(var(--bento-dark))',
 					'dark-foreground': 'hsl(var(--bento-dark-foreground))',
 					on: 'hsl(var(--bento-on-color))',
-					glass: 'hsl(var(--bento-glass))',
-					light: 'hsl(var(--bento-light))'
+					glass: 'hsl(var(--bento-glass))'
+				},
+				metric: {
+					water: 'hsl(var(--metric-water))',
+					fasting: 'hsl(var(--metric-fasting))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
@@ -91,14 +94,9 @@ export default {
 				'gradient-primary': '#F7FAFB',
 				'gradient-card': 'linear-gradient(145deg, #FFFFFF 0%, #FFF5F8 100%)',
 				'bento-dark-gradient': 'var(--gradient-bento-dark)',
-				'bento-pink-gradient': 'var(--gradient-bento-pink)',
-				'bento-hydration-gradient': 'var(--gradient-bento-hydration)',
-				'bento-fasting-gradient': 'var(--gradient-bento-fasting)',
-				'bento-light-gradient': 'var(--gradient-bento-light)',
 			},
 			boxShadow: {
 				bento: 'var(--shadow-bento)',
-				'bento-lg': 'var(--shadow-bento-lg)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
