@@ -1,5 +1,13 @@
 # Nova Home em formato bento
 
+## Etapa 1 — prévia visual antes de mexer no app
+- Criar primeiro uma imagem estática da proposta da Home em um celular, usando o visual misto e conteúdo realista do We Diet.
+- Mostrar na prévia os banners, o painel bento com Calorias, Hidratação, Jejum, Balanço, Passos e Avaliação Física, além do baralho de ações preservado.
+- Entregar a imagem para avaliação sem alterar nenhum arquivo do app.
+- Só iniciar a implementação depois que o usuário aprovar explicitamente o visual; se pedir ajustes, gerar uma nova prévia antes de mexer no app.
+
+## Etapa 2 — implementação depois da aprovação da imagem
+
 ## Direção recomendada
 Adotar o **visual misto**: manter o fundo claro #F7FAFB e o rosa #FD46A1 do We Diet, combinando cartões claros translúcidos com alguns cartões grafite. Azul continua na hidratação, violeta no jejum e rosa na avaliação física.
 
