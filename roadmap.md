@@ -1,3 +1,5 @@
 # Roadmap
 
-- [x] Reformular a Home bento em cartões compactos e uniformes — concluído; aguardando retorno do usuário sobre o visual.
+- [x] Reformular metas, refeições e ações do Controle Diário no padrão compacto da Home.
+- [x] Modernizar resumo semanal, formulário e análise sem alterar cálculos ou integrações.
+- [x] Validar em celular, iPad e desktop e entregar prints reais da página.

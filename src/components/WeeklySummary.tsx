@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, Trash2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Clock, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { DailyControlSection } from '@/components/DailyControlSection';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
@@ -43,6 +42,15 @@ const DAYS_OF_WEEK = [
   { short: 'Sex', full: 'Sexta', index: 5 },
   { short: 'Sáb', full: 'Sábado', index: 6 }
 ];
+
+const SummaryMetric = ({ value, label, accent = false }: { value: number; label: string; accent?: boolean }) => (
+  <div className="min-w-0 text-center">
+    <p className={`text-base font-semibold tabular-nums ${accent ? 'text-primary' : 'text-foreground'}`}>
+      {Math.round(value).toLocaleString('pt-BR')}
+    </p>
+    <p className="mt-0.5 truncate text-[10px] leading-4 text-muted-foreground">{label}</p>
+  </div>
+);
 
 export const WeeklySummary: React.FC<WeeklySummaryProps> = ({ className }) => {
   const { user } = useAuth();
@@ -247,203 +255,127 @@ export const WeeklySummary: React.FC<WeeklySummaryProps> = ({ className }) => {
 
   if (isLoading) {
     return (
-      <Card className={`bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl ${className}`}>
-        <CardContent className="p-6">
-          <div className="animate-pulse flex space-x-4">
-            <div className="rounded-full bg-gray-300 h-10 w-10"></div>
-            <div className="flex-1 space-y-2">
-              <div className="h-4 bg-gray-300 rounded w-3/4"></div>
-              <div className="h-4 bg-gray-300 rounded w-1/2"></div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <DailyControlSection title="Resumo semanal" className={className}>
+        <div className="mt-3 animate-pulse space-y-2 border-t border-border/70 pt-4" aria-label="Carregando resumo semanal">
+          <div className="h-8 rounded-full bg-muted" />
+          <div className="h-4 w-2/3 rounded-full bg-muted" />
+          <div className="h-4 w-1/2 rounded-full bg-muted" />
+        </div>
+      </DailyControlSection>
     );
   }
 
   return (
-    <Card className={`bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl ${className}`}>
-      <CardHeader className="pb-4">
-        <div className="text-center">
-          <CardTitle className="text-2xl font-bold text-gray-800">Resumo Semanal</CardTitle>
-          <p className="text-gray-600">Acompanhe seu progresso da semana</p>
+    <DailyControlSection
+      title="Resumo semanal"
+      className={className}
+      aside={<span className="text-[11px] text-muted-foreground">{weeklyData.length} {weeklyData.length === 1 ? 'dia registrado' : 'dias registrados'}</span>}
+    >
+      <div className="mt-3 grid grid-cols-7 gap-1 border-t border-border/70 pt-3">
+        {DAYS_OF_WEEK.map((day) => {
+          const hasData = getDataForDay(day.index) !== null;
+          const isToday = day.index === today;
+          const isSelected = day.index === selectedDay;
+
+          return (
+            <Button
+              key={day.index}
+              onClick={() => setSelectedDay(day.index)}
+              variant="ghost"
+              size="sm"
+              aria-label={day.full}
+              aria-pressed={isSelected}
+              className={`relative h-8 min-w-0 rounded-full px-0 text-[10px] font-medium transition-colors ${
+                isSelected
+                  ? 'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
+                  : hasData
+                    ? 'text-foreground hover:bg-muted'
+                    : 'text-muted-foreground/60 hover:bg-muted'
+              } ${isToday && !isSelected ? 'ring-1 ring-primary/40' : ''}`}
+            >
+              {day.short}
+              {hasData && <span className={`absolute bottom-0.5 h-0.5 w-0.5 rounded-full ${isSelected ? 'bg-primary-foreground' : 'bg-primary'}`} />}
+            </Button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 border-t border-border/70 pt-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs text-foreground">{selectedDayName.full}</h3>
+          {selectedDay === today && <span className="text-[10px] text-primary">Hoje</span>}
         </div>
-      </CardHeader>
 
-      <CardContent className="space-y-6">
-        {/* Switch de dias da semana */}
-        <div className="flex justify-center">
-          <div className="flex space-x-1 bg-gray-100 rounded-2xl p-1">
-            {DAYS_OF_WEEK.map((day) => {
-              const hasData = getDataForDay(day.index) !== null;
-              const isToday = day.index === today;
-              const isSelected = day.index === selectedDay;
-
-              return (
-                <Button
-                  key={day.index}
-                  onClick={() => setSelectedDay(day.index)}
-                  variant={isSelected ? "default" : "ghost"}
-                  size="sm"
-                  className={`
-                    relative px-3 py-2 text-xs font-medium rounded-xl transition-all duration-200
-                    ${isSelected 
-                      ? 'bg-primary-500 text-white shadow-md' 
-                      : hasData 
-                        ? 'text-gray-700 hover:bg-gray-200' 
-                        : 'text-gray-400'
-                    }
-                    ${isToday && !isSelected ? 'ring-2 ring-pink-300' : ''}
-                  `}
-                >
-                  {day.short}
-                  {hasData && (
-                    <div className={`absolute -top-1 -right-1 w-2 h-2 rounded-full ${
-                      isSelected ? 'bg-white' : 'bg-primary-500'
-                    }`} />
-                  )}
-                </Button>
-              );
-            })}
+        {selectedDayData ? (
+          <div className="mt-3 grid grid-cols-2 gap-y-3 min-[360px]:grid-cols-4">
+            <SummaryMetric value={selectedDayData.calories} label="kcal" accent />
+            <SummaryMetric value={selectedDayData.carbohydrates} label="Carb. (g)" />
+            <SummaryMetric value={selectedDayData.proteins} label="Prot. (g)" />
+            <SummaryMetric value={selectedDayData.fats} label="Gord. (g)" />
           </div>
-        </div>
+        ) : (
+          <p className="mt-3 text-xs text-muted-foreground">Nenhum dado registrado para este dia.</p>
+        )}
+      </div>
 
-        {/* Dados do dia selecionado */}
-        <div className="bg-gray-50 rounded-2xl p-6">
-          <h4 className="text-lg font-semibold text-gray-800 mb-4 text-center">
-            {selectedDayName.full}
-          </h4>
-
-          {selectedDayData ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#FD46A1]">
-                  {Math.round(selectedDayData.calories)}
-                </div>
-                <div className="text-sm text-gray-500">kcal</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#FD46A1]">
-                  {Math.round(selectedDayData.carbohydrates)}
-                </div>
-                <div className="text-sm text-gray-500">Carboidratos (g)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#FD46A1]">
-                  {Math.round(selectedDayData.proteins)}
-                </div>
-                <div className="text-sm text-gray-500">Proteínas (g)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-[#FD46A1]">
-                  {Math.round(selectedDayData.fats)}
-                </div>
-                <div className="text-sm text-gray-500">Gorduras (g)</div>
-              </div>
-            </div>
-          ) : (
-            <div className="text-center text-gray-500">
-              <Calendar className="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>Nenhum dado registrado para este dia</p>
-            </div>
-          )}
-        </div>
-
-        {/* Refeições do dia selecionado */}
-        {dayMeals.length > 0 && (
-          <div className="bg-gray-50 rounded-2xl p-4">
-            <h4 className="text-base font-semibold text-gray-800 mb-3 text-center">
-              Refeições de {selectedDayName.full}
-            </h4>
-            <div className="space-y-3">
-              {dayMeals.map((meal) => (
-                <div key={meal.id} className="bg-white rounded-xl p-4 shadow-sm">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-sm font-semibold text-gray-800 truncate flex-1">
-                      {meal.food_name}
-                    </h5>
-                    <div className="flex items-center gap-1 ml-2">
-                      <Badge variant="secondary" className="text-xs">
-                        <Clock className="w-3 h-3 mr-1" />
-                        {formatMealTime(meal.meal_time)}
-                      </Badge>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                        onClick={() => handleDeleteMeal(meal.id)}
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
-                  </div>
-                  <p className="text-xs text-gray-500 mb-2">Porção: {meal.portion}</p>
-                  <div className="grid grid-cols-4 gap-2">
-                    <div className="text-center">
-                      <div className="text-sm font-bold text-[#FD46A1]">{meal.calories}</div>
-                      <div className="text-[10px] text-gray-500">kcal</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-sm font-bold text-[#FD46A1]">{meal.carbohydrates}g</div>
-                      <div className="text-[10px] text-gray-500">Carb</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-sm font-bold text-[#FD46A1]">{meal.proteins}g</div>
-                      <div className="text-[10px] text-gray-500">Prot</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-sm font-bold text-[#FD46A1]">{meal.fats}g</div>
-                      <div className="text-[10px] text-gray-500">Gord</div>
-                    </div>
+      {dayMeals.length > 0 && (
+        <div className="mt-3 border-t border-border/70 pt-3">
+          <h3 className="text-xs text-muted-foreground">Refeições de {selectedDayName.full}</h3>
+          <div className="mt-1">
+            {dayMeals.map((meal) => (
+              <article key={meal.id} className="border-b border-border/60 py-3 last:border-b-0 last:pb-0">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="min-w-0 break-words text-sm font-medium leading-5 text-foreground">{meal.food_name}</h4>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="flex items-center gap-1 whitespace-nowrap text-[11px] tabular-nums text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {formatMealTime(meal.meal_time)}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 rounded-full text-muted-foreground hover:text-destructive"
+                      onClick={() => handleDeleteMeal(meal.id)}
+                      aria-label={`Excluir ${meal.food_name}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
                   </div>
                 </div>
-              ))}
-            </div>
+                <div className="mt-1 flex items-baseline justify-between gap-3">
+                  <p className="min-w-0 break-words text-xs leading-4 text-muted-foreground">{meal.portion}</p>
+                  <p className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-primary">
+                    {Math.round(meal.calories)} <span className="text-[11px] font-normal">kcal</span>
+                  </p>
+                </div>
+                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-4 text-muted-foreground">
+                  <span className="whitespace-nowrap">Carb. {Math.round(meal.carbohydrates)} g</span>
+                  <span className="whitespace-nowrap">Prot. {Math.round(meal.proteins)} g</span>
+                  <span className="whitespace-nowrap">Gord. {Math.round(meal.fats)} g</span>
+                </div>
+              </article>
+            ))}
           </div>
-        )}
+        </div>
+      )}
 
-        {isLoadingMeals && (
-          <div className="text-center py-4">
-            <div className="animate-pulse text-sm text-gray-500">Carregando refeições...</div>
+      {isLoadingMeals && <p className="mt-3 animate-pulse text-xs text-muted-foreground">Carregando refeições...</p>}
+
+      {weeklyData.length > 0 && (
+        <div className="mt-3 border-t border-border/70 pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs text-foreground">Médias da semana</h3>
+            <span className="text-[10px] text-muted-foreground">por dia registrado</span>
           </div>
-        )}
-
-
-        {weeklyData.length > 0 && (
-          <div className="bg-[#F9FAFB] rounded-2xl p-6">
-            <h4 className="text-lg font-semibold text-gray-800 mb-4 text-center">
-              Médias da Semana ({weeklyData.length} dias registrados)
-            </h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center">
-                <div className="text-xl font-bold text-[#FD46A1]">
-                  {weeklyAverages.calories}
-                </div>
-                <div className="text-sm text-gray-500">kcal/dia</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold text-[#FD46A1]">
-                  {weeklyAverages.carbohydrates}
-                </div>
-                <div className="text-sm text-gray-500">Carb. (g/dia)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold text-[#FD46A1]">
-                  {weeklyAverages.proteins}
-                </div>
-                <div className="text-sm text-gray-500">Prot. (g/dia)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl font-bold text-[#FD46A1]">
-                  {weeklyAverages.fats}
-                </div>
-                <div className="text-sm text-gray-500">Gord. (g/dia)</div>
-              </div>
-            </div>
+          <div className="mt-3 grid grid-cols-2 gap-y-3 min-[360px]:grid-cols-4">
+            <SummaryMetric value={weeklyAverages.calories} label="kcal/dia" accent />
+            <SummaryMetric value={weeklyAverages.carbohydrates} label="Carb. (g/dia)" />
+            <SummaryMetric value={weeklyAverages.proteins} label="Prot. (g/dia)" />
+            <SummaryMetric value={weeklyAverages.fats} label="Gord. (g/dia)" />
           </div>
-        )}
-      </CardContent>
-    </Card>
+        </div>
+      )}
+    </DailyControlSection>
   );
 };
 

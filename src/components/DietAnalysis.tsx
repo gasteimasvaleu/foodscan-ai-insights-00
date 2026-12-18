@@ -1,6 +1,6 @@
-import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DailyControlSection } from '@/components/DailyControlSection';
 
 interface DietAnalysisProps {
   analysis: string;
@@ -9,8 +9,7 @@ interface DietAnalysisProps {
   consumed?: any;
 }
 
-export const DietAnalysis: React.FC<DietAnalysisProps> = ({ analysis, isLoading }) => {
-
+export const DietAnalysis = ({ analysis, isLoading }: DietAnalysisProps) => {
   const handleWhatsAppShare = () => {
     const message = `🍎 *Análise da Minha Dieta*\n\n${analysis}`;
     const encodedMessage = encodeURIComponent(message);
@@ -20,49 +19,26 @@ export const DietAnalysis: React.FC<DietAnalysisProps> = ({ analysis, isLoading 
 
   if (isLoading) {
     return (
-      <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20">
-        <div className="text-center mb-6">
-          <h3 className="text-2xl font-bold text-gray-800">Análise do Dia</h3>
-          <p className="text-gray-600">Analisando sua dieta...</p>
+      <DailyControlSection title="Análise do dia">
+        <div className="mt-3 flex items-center gap-3 border-t border-border/70 pt-4">
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <p className="text-xs text-muted-foreground">Nossa IA está analisando seus dados nutricionais...</p>
         </div>
-
-        <div className="text-center py-8">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto mb-4"></div>
-          <p className="text-gray-600">Nossa IA está analisando seus dados nutricionais...</p>
-        </div>
-      </div>
+      </DailyControlSection>
     );
   }
 
-  if (!analysis) {
-    return null;
-  }
+  if (!analysis) return null;
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20">
-      <div className="text-center mb-6">
-        <h3 className="text-2xl font-bold text-gray-800">Análise do Dia</h3>
-        <p className="text-gray-600">Feedback sobre sua alimentação</p>
-      </div>
-
-      <div className="bg-gray-50 rounded-2xl p-6 mb-6">
-        <div className="prose prose-gray max-w-none">
-          <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-            {analysis}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex justify-center">
-        <Button
-          onClick={handleWhatsAppShare}
-          className="bg-green-500 hover:bg-green-600 text-white rounded-xl px-6 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
-          style={{ minWidth: "150px" }}
-        >
-          <MessageCircle className="w-5 h-5 mr-2" />
-          Enviar pelo Whatsapp
-        </Button>
-      </div>
-    </div>
+    <DailyControlSection title="Análise do dia" aside={<span className="text-[11px] text-muted-foreground">Feedback nutricional</span>}>
+      <p className="mt-3 whitespace-pre-wrap border-t border-border/70 pt-4 text-sm leading-6 text-foreground">
+        {analysis}
+      </p>
+      <Button onClick={handleWhatsAppShare} className="mt-4 h-10 w-full rounded-full text-xs sm:w-auto sm:px-5">
+        <MessageCircle className="h-4 w-4" />
+        Enviar pelo WhatsApp
+      </Button>
+    </DailyControlSection>
   );
 };

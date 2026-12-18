@@ -20,6 +20,7 @@ import VideoOverlay from '@/components/VideoOverlay';
 import { useWidgetSync } from '@/hooks/useWidgetSync';
 import { WidgetPromoModal } from '@/components/WidgetPromoModal';
 import { AIGoalsWizard } from '@/components/AIGoalsWizard';
+import { DailyControlSection } from '@/components/DailyControlSection';
 import { Sparkles } from 'lucide-react';
 export interface DailyGoal {
   id?: string;
@@ -328,7 +329,7 @@ const DailyControl = () => {
     return <>
         <Navbar />
         <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
+          <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500 mx-auto"></div>
               <p className="mt-4 text-gray-600">Carregando...</p>
@@ -341,7 +342,7 @@ const DailyControl = () => {
     return <>
         <Navbar />
         <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
+          <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <div className="max-w-md mx-auto space-y-8">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-gray-800 mb-4">
@@ -362,107 +363,93 @@ const DailyControl = () => {
       <VideoOverlay isVisible={isAnalyzing} message="Analisando seu dia..." subMessage="Calculando seus resultados nutricionais" />
       <Navbar />
       <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-8">
+        <div className="container max-w-4xl mx-auto px-[13px] py-4">
           
           
-          <div className="max-w-4xl mx-auto space-y-8">
-            {/* Header Card */}
-            <div className="mb-6 animate-fade-in">
-              <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-                <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                  <BarChart3 className="w-6 h-6 text-white" />
+          <div className="max-w-4xl mx-auto space-y-3">
+            <div className="animate-fade-in">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/30 bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 px-4 py-3 shadow-lg backdrop-blur-xl">
+                <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2.5 shadow-lg">
+                  <BarChart3 className="h-5 w-5 text-primary-foreground" />
                 </div>
-                <h1 className="text-xl font-bold text-[#FD46A1]">Controle Diário</h1>
+                <h1 className="text-xl font-bold text-primary">Controle Diário</h1>
               </div>
             </div>
 
             {goals ? (
-                <DailyGoals goals={goals} meals={meals} hydrationTotals={hydrationTotals} onEditGoals={handleEditGoals} onOpenAIWizard={() => setShowAIWizard(true)} />
+              <DailyGoals goals={goals} meals={meals} hydrationTotals={hydrationTotals} onEditGoals={handleEditGoals} onOpenAIWizard={() => setShowAIWizard(true)} />
             ) : (
-              <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20 text-center space-y-3">
-                <h3 className="text-xl font-semibold text-gray-800 mb-4">
-                  Configure suas Metas Diárias
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Defina seus objetivos nutricionais para começar o controle
-                </p>
-                <button 
-                  onClick={() => setShowGoalsForm(true)} 
-                  className="bg-primary-500 hover:bg-primary-600 text-white rounded-xl px-8 py-3 shadow-lg hover:shadow-xl transition-all duration-300 w-full"
-                >
-                  Configurar Metas
-                </button>
-                <Button
-                  onClick={() => setShowAIWizard(true)}
-                  className="bg-gradient-to-r from-purple-500 to-primary text-white rounded-xl px-8 py-3 shadow-lg hover:shadow-xl transition-all duration-300 w-full"
-                >
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Assistente IA de Metas
-                </Button>
-              </div>
+              <DailyControlSection title="Metas diárias" tone="dark">
+                <div className="mt-3 border-t border-bento-glass/10 pt-4">
+                  <p className="text-sm text-bento-on">Configure seus objetivos nutricionais</p>
+                  <p className="mt-1 text-xs leading-5 text-bento-on/60">Defina calorias e macronutrientes para acompanhar o seu dia.</p>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    <Button onClick={() => setShowGoalsForm(true)} className="h-10 rounded-full text-xs">
+                      Configurar metas
+                    </Button>
+                    <Button
+                      onClick={() => setShowAIWizard(true)}
+                      variant="outline"
+                      className="h-10 rounded-full border-bento-glass/20 bg-bento-glass/10 text-xs text-bento-on hover:bg-bento-glass/20 hover:text-bento-on"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      Assistente de Metas
+                    </Button>
+                  </div>
+                </div>
+              </DailyControlSection>
             )}
 
             {showGoalsForm && (
               <div ref={goalsFormRef}>
-                <GoalsForm 
-                  onSave={handleSaveGoals} 
-                  onCancel={() => setShowGoalsForm(false)} 
-                  initialGoals={goals} 
+                <GoalsForm
+                  onSave={handleSaveGoals}
+                  onCancel={() => setShowGoalsForm(false)}
+                  initialGoals={goals}
                 />
               </div>
             )}
 
-            <MealsList 
-              meals={meals} 
-              onRefresh={loadUserData} 
-              onClearMeals={handleClearMeals} 
+            <MealsList
+              meals={meals}
+              onRefresh={loadUserData}
+              onClearMeals={handleClearMeals}
+              onAddMeal={() => navigate('/foodscan')}
             />
 
-            {/* Botões de Ação */}
             {goals && (
-              <div className="flex flex-col items-center space-y-4">
-                <Button 
-                  onClick={() => navigate('/foodscan')} 
-                  className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 w-full max-w-xs"
-                >
-                  <Plus className="w-5 h-5 mr-2" />
-                  Comer Mais
+              <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
+                <Button onClick={() => navigate('/foodscan')} className="h-10 w-full rounded-full text-sm sm:max-w-xs sm:flex-1">
+                  <Plus className="h-4 w-4" />
+                  Adicionar refeição
                 </Button>
-                
+
                 {meals.length > 0 && (
-                  <Button 
-                    onClick={handleEndDay} 
-                    disabled={isAnalyzing} 
-                    className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 w-full max-w-xs"
-                  >
+                  <Button onClick={handleEndDay} disabled={isAnalyzing} variant="outline" className="h-10 w-full rounded-full text-sm sm:max-w-xs sm:flex-1">
                     {isAnalyzing ? (
-                      <div className="flex items-center">
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                      <>
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                         Analisando...
-                      </div>
+                      </>
                     ) : (
-                      <div className="flex items-center">
-                        <Calendar className="w-5 h-5 mr-2" />
-                        Encerrar Dia
-                      </div>
+                      <>
+                        <Calendar className="h-4 w-4" />
+                        Encerrar dia
+                      </>
                     )}
                   </Button>
                 )}
               </div>
             )}
 
-            {/* Resumo Semanal - posicionado após os botões de ação */}
-            {goals && (
-              <WeeklySummary key={weeklyDataUpdateKey} className="shadow-xl" />
-            )}
+            {goals && <WeeklySummary key={weeklyDataUpdateKey} />}
 
-            {/* Componente de Análise */}
             <div ref={analysisRef}>
-              <DietAnalysis 
-                analysis={analysis} 
-                isLoading={isAnalyzing} 
-                goals={analysisData?.goals} 
-                consumed={analysisData?.consumed} 
+              <DietAnalysis
+                analysis={analysis}
+                isLoading={isAnalyzing}
+                goals={analysisData?.goals}
+                consumed={analysisData?.consumed}
               />
             </div>
           </div>

@@ -1,10 +1,8 @@
-
-import React from 'react';
 import { Edit3, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { DailyGoal, MealRecord } from '@/pages/DailyControl';
-import { motion } from 'framer-motion';
-import { useCountUp } from '@/hooks/useCountUp';
+import { CountUp } from '@/components/metrics/MetricShell';
+import { DailyControlSection } from '@/components/DailyControlSection';
+import { cn } from '@/lib/utils';
 
 interface DailyGoalsProps {
   goals: DailyGoal;
@@ -17,27 +15,7 @@ interface DailyGoalsProps {
   onOpenAIWizard?: () => void;
 }
 
-const AnimatedCounter: React.FC<{ value: number; className?: string; delay?: number }> = ({ 
-  value, 
-  className,
-  delay = 0 
-}) => {
-  const animatedValue = useCountUp(value, 1500);
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, delay }}
-      className={className}
-    >
-      {Math.round(animatedValue)}
-    </motion.div>
-  );
-};
-
-export const DailyGoals: React.FC<DailyGoalsProps> = ({ goals, meals, hydrationTotals, onEditGoals, onOpenAIWizard }) => {
-  // Calcular totais consumidos
+export const DailyGoals = ({ goals, meals, hydrationTotals, onEditGoals, onOpenAIWizard }: DailyGoalsProps) => {
   const consumed = meals.reduce(
     (acc, meal) => ({
       calories: acc.calories + meal.calories,
@@ -55,120 +33,79 @@ export const DailyGoals: React.FC<DailyGoalsProps> = ({ goals, meals, hydrationT
     fats: consumed.fats,
   };
 
-  const progressItems = [
-    {
-      label: 'Calorias',
-      consumed: combinedConsumed.calories,
-      goal: goals.calories,
-      unit: 'kcal',
-      color: 'text-[#FD46A1]',
-      bgColor: 'bg-red-100',
-    },
-    {
-      label: 'Carboidratos',
-      consumed: combinedConsumed.carbohydrates,
-      goal: goals.carbohydrates,
-      unit: 'g',
-      color: 'text-[#FD46A1]',
-      bgColor: 'bg-orange-100',
-    },
-    {
-      label: 'Proteínas',
-      consumed: combinedConsumed.proteins,
-      goal: goals.proteins,
-      unit: 'g',
-      color: 'text-[#FD46A1]',
-      bgColor: 'bg-blue-100',
-    },
-    {
-      label: 'Gorduras',
-      consumed: combinedConsumed.fats,
-      goal: goals.fats,
-      unit: 'g',
-      color: 'text-[#FD46A1]',
-      bgColor: 'bg-yellow-100',
-    },
+  const remaining = Math.max(goals.calories - combinedConsumed.calories, 0);
+  const caloriePercent = goals.calories > 0 ? Math.min((combinedConsumed.calories / goals.calories) * 100, 100) : 0;
+  const macros = [
+    { label: 'Carboidratos', shortLabel: 'Carbo', consumed: combinedConsumed.carbohydrates, goal: goals.carbohydrates, color: 'bg-amber-400' },
+    { label: 'Proteínas', shortLabel: 'Proteína', consumed: combinedConsumed.proteins, goal: goals.proteins, color: 'bg-primary' },
+    { label: 'Gorduras', shortLabel: 'Gordura', consumed: combinedConsumed.fats, goal: goals.fats, color: 'bg-blue-400' },
   ];
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20">
-      <div className="flex flex-col items-center mb-6">
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-gray-800">Metas Diárias</h3>
-          <p className="text-gray-600">{goals.diet_objective}</p>
+    <DailyControlSection
+      title="Metas diárias"
+      tone="dark"
+      aside={<span className="max-w-[150px] truncate text-[11px] text-bento-on/55 sm:max-w-xs">{goals.diet_objective}</span>}
+    >
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="whitespace-nowrap text-[26px] font-semibold leading-none tracking-tight tabular-nums text-bento-on max-[359px]:text-[22px]">
+            <CountUp value={remaining} grouped />
+            <span className="ml-1 text-xs font-normal tracking-normal text-bento-on/60">kcal</span>
+          </p>
+          <p className="mt-1 text-xs text-bento-on/60">restantes hoje</p>
         </div>
-        <Button
-          onClick={onEditGoals}
-          variant="outline"
-          size="sm"
-          className="rounded-xl w-full mt-4"
-        >
-          <Edit3 className="w-4 h-4 mr-2" />
-          Editar
-        </Button>
-        {onOpenAIWizard && (
-          <Button
-            onClick={onOpenAIWizard}
-            className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl w-full mt-2"
-            size="sm"
-          >
-            <Sparkles className="w-4 h-4 mr-2" />
-            Assistente de Metas
-          </Button>
-        )}
+        <p className="shrink-0 text-right text-[11px] leading-4 text-bento-on/60 max-[359px]:text-[10px]">
+          <span className="font-semibold tabular-nums text-bento-on"><CountUp value={combinedConsumed.calories} grouped /></span> consumidas
+          <br />
+          meta {goals.calories.toLocaleString('pt-BR')} kcal
+        </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {progressItems.map((item, index) => {
-          const percentage = Math.min((item.consumed / item.goal) * 100, 100);
-          const remaining = Math.max(item.goal - item.consumed, 0);
-          const delay = index * 0.1;
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-bento-glass/15">
+        <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${caloriePercent}%` }} />
+      </div>
 
+      <div className="mt-4 grid grid-cols-3 gap-3 border-t border-bento-glass/10 pt-3 max-[359px]:gap-2">
+        {macros.map((macro) => {
+          const percentage = macro.goal > 0 ? Math.min((macro.consumed / macro.goal) * 100, 100) : 0;
           return (
-            <motion.div 
-              key={item.label} 
-              className="bg-gray-50 rounded-2xl p-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay }}
-            >
-              <div className="text-center space-y-2">
-                <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
-                  {item.label}
-                </h4>
-                <div className="space-y-1">
-                  <AnimatedCounter 
-                    value={item.consumed} 
-                    className={`text-2xl font-bold ${item.color}`}
-                    delay={delay}
-                  />
-                  <div className="text-sm text-gray-500">
-                    de {item.goal} {item.unit}
-                  </div>
-                </div>
-                
-                {/* Barra de progresso animada */}
-                <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                  <motion.div
-                    className="bg-[#FD46A1] h-2 rounded-full"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${percentage}%` }}
-                    transition={{ 
-                      duration: 1.5, 
-                      ease: "easeOut",
-                      delay: delay + 0.2 
-                    }}
-                  />
-                </div>
-                
-                <div className="text-xs text-gray-500">
-                  Restam: <AnimatedCounter value={remaining} delay={delay} /> {item.unit}
-                </div>
+            <div key={macro.label} className="min-w-0">
+              <p className="truncate text-[11px] leading-4 text-bento-on/60">
+                <span className="max-[359px]:hidden">{macro.label}</span>
+                <span className="min-[360px]:hidden">{macro.shortLabel}</span>
+              </p>
+              <p className="mt-0.5 whitespace-nowrap text-[11px] tabular-nums text-bento-on/85">
+                {Math.round(macro.consumed)}<span className="text-bento-on/50">/{macro.goal} g</span>
+              </p>
+              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-bento-glass/15">
+                <div className={cn('h-full rounded-full transition-all duration-500', macro.color)} style={{ width: `${percentage}%` }} />
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
-    </div>
+
+      <div className="mt-3 flex gap-2">
+        <button
+          type="button"
+          onClick={onEditGoals}
+          className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-bento-glass/15 px-2 text-[11px] font-semibold text-bento-on transition-transform active:scale-95"
+        >
+          <Edit3 className="h-3.5 w-3.5" />
+          Editar
+        </button>
+        {onOpenAIWizard && (
+          <button
+            type="button"
+            onClick={onOpenAIWizard}
+            className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-bento-glass/15 px-2 text-[11px] font-semibold text-bento-on transition-transform active:scale-95"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Assistente de Metas
+          </button>
+        )}
+      </div>
+    </DailyControlSection>
   );
 };
