@@ -34,6 +34,8 @@
 	<string>O We Diet usa o microfone para você gravar áudios no chat da comunidade, DMs e Tô Aqui.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string></string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>O We Diet precisa dessa permissão para salvar nas suas Fotos as imagens que você escolher baixar</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>O FoodScan precisa acessar sua galeria para selecionar fotos de alimentos para análise nutricional</string>
 	<key>UILaunchStoryboardName</key>
