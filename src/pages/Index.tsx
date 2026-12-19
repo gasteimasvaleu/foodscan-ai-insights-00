@@ -110,7 +110,6 @@ const Index = () => {
         <div className="container mx-auto py-0 px-[13px]">
           <div className="max-w-4xl mx-auto space-y-3">
             <StreakBadge />
-            <AuthCard />
             <QuickActions />
             {/* TEMP revisão Apple: <ToAquiPromoCard /> */}
             {/* TEMP revisão Apple: <NoveltyCard /> */}
