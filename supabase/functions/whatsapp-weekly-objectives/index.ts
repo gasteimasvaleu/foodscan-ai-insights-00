@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "jsr:@supabase/supabase-js@2.57.4";
 import { format, startOfWeek, endOfWeek, parseISO } from "npm:date-fns@3";
 
 const corsHeaders = {

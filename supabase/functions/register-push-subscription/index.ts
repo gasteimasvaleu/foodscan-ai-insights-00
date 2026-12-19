@@ -146,7 +146,7 @@ serve(async (req) => {
     console.error('Error in register-push-subscription function:', error)
     return new Response(
       JSON.stringify({ 
-        error: error.message 
+        error: error instanceof Error ? error.message : 'Unknown error'
       }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
