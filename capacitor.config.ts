@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'app.dietainteligente',
   appName: 'We Diet',
   webDir: 'dist',
-  backgroundColor: '#ff2d9e',
+  backgroundColor: '#202231',
   ios: {
-    backgroundColor: '#ff2d9e',
+    backgroundColor: '#202231',
     packageManager: 'cocoapods',
     // Permite que <video playsInline> toque inline no WKWebView, sem
     // forçar fullscreen com controles nativos (botão de play do iOS).
