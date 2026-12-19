@@ -57,7 +57,10 @@ export const Navbar = () => {
             className="liquid-glass my-3 mr-3 flex h-[calc(100%-1.5rem)] w-[300px] flex-col rounded-[28px] p-0 pt-[env(safe-area-inset-top)] [&>button]:top-[calc(env(safe-area-inset-top)+1rem)] [&>button]:rounded-full [&>button]:bg-white/[0.14]"
           >
             <SheetHeader className="flex-shrink-0 px-5 pb-3 pt-4">
-              <SheetTitle className="text-left text-lg">Meu Perfil</SheetTitle>
+              <SheetTitle className="flex h-7 items-center justify-center">
+                <span className="sr-only">Meu Perfil</span>
+                <img src="/brand/nome-wediet.webp" alt="" className="h-7 w-auto" />
+              </SheetTitle>
             </SheetHeader>
 
             <ScrollArea className="flex-1">
