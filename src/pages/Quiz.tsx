@@ -7,7 +7,7 @@ import { AppPageHeader } from '@/components/AppPageHeader';
 import { AppSection } from '@/components/AppSection';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Crown, Trophy, HelpCircle, Sparkles, ArrowRight, Check, Zap } from 'lucide-react';
+import { Crown, Trophy, Sparkles, ArrowRight, Check, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
 const formatDifficulty = (d: string) => {
@@ -87,7 +87,7 @@ export default function Quiz() {
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <AppPageHeader title="Quiz" icon={HelpCircle} />
+        <AppPageHeader title="Quiz" icon="quiz" />
 
         <AppSection title="Prêmio da semana" tone="dark">
           <div className="flex items-center gap-3">

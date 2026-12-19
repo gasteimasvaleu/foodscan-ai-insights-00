@@ -1,3 +1,4 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Plus, Trash2, UtensilsCrossed } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -161,9 +162,7 @@ export default function MyDiets() {
           <div className="max-w-4xl mx-auto space-y-3">
         <div className="flex flex-col gap-4">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <UtensilsCrossed className="size-[18px]" />
-            </div>
+            <PageIcon name="receitas" />
             <h1 className="text-lg font-semibold text-foreground">Minhas Dietas</h1>
           </div>
           <Button variant="outline" className="w-full" onClick={() => navigate("/profile")}>

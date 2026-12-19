@@ -1,10 +1,10 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { WhatsAppSetup } from "@/components/WhatsAppSetup";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
 
-import { MessageCircle } from "lucide-react";
 
 const WhatsAppSettings = () => {
   const navigate = useNavigate();
@@ -39,9 +39,7 @@ const WhatsAppSettings = () => {
         <div className="max-w-4xl mx-auto space-y-3">
             <div className="mb-3 animate-fade-in">
               <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-                  <MessageCircle className="size-[18px]" />
-                </div>
+                <PageIcon name="mensagens" />
                 <h1 className="text-lg font-semibold text-foreground">Configurações WhatsApp</h1>
               </div>
             </div>

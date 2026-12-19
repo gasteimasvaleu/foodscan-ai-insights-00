@@ -7,7 +7,7 @@ import { AppPageHeader } from '@/components/AppPageHeader';
 import { AppSection } from '@/components/AppSection';
 import { BentoProgress } from '@/components/home/BentoProgress';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Flame, Snowflake, Trophy, Check } from 'lucide-react';
+import { Flame, Snowflake, Check } from 'lucide-react';
 
 interface Badge {
   id: string;
@@ -79,7 +79,7 @@ export default function Conquistas() {
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <AppPageHeader title="Conquistas" icon={Trophy} />
+        <AppPageHeader title="Conquistas" icon="conquistas" />
 
         <AppSection title="Sua sequência" tone="dark" aside={freezes > 0 ? <span className="flex items-center gap-1 text-[11px] text-bento-on/60"><Snowflake className="h-3.5 w-3.5" />{freezes}</span> : undefined}>
           <div className="flex items-center gap-3">

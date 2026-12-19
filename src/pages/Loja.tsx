@@ -1,6 +1,6 @@
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { useEffect, useMemo, useState } from "react";
-import { Search, X, ShoppingBag } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { PickerButton } from "@/components/ui/picker-button";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
@@ -96,7 +96,7 @@ const Loja = () => {
       <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-3">
         {/* Card título da seção */}
         <div className="animate-fade-in">
-          <AppPageHeader title="Nossa Loja" icon={ShoppingBag} />
+          <AppPageHeader title="Nossa Loja" icon="loja" />
         </div>
 
         {/* Buscador + categorias */}

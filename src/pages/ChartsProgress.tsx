@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
-import { Utensils, Flame, Dumbbell, Calendar, Calculator, BarChart3 } from "lucide-react";
+import { Utensils, Flame, Dumbbell, Calendar, Calculator } from "lucide-react";
 import { PhysicalEvolutionChart } from "@/components/PhysicalEvolutionChart";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { useNavigate } from "react-router-dom";
@@ -302,7 +302,7 @@ export default function ChartsProgress() {
         <div className="container mx-auto px-[13px] pb-8 max-w-4xl">
           {/* Header */}
           <div className="mb-3 animate-fade-in">
-            <AppPageHeader title="Gráficos e Progresso" icon={BarChart3} />
+            <AppPageHeader title="Gráficos e Progresso" icon="graficos" />
           </div>
 
           <AppSection title="Estatísticas gerais" tone="dark" className="mb-3">

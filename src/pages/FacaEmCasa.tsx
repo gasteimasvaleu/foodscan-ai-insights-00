@@ -160,7 +160,7 @@ const FacaEmCasa = () => {
     <div className="min-h-screen bg-background pb-32">
       <Navbar />
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <div className="mb-3"><AppPageHeader title="Faça em Casa" icon={ChefHat} aside={<button type="button" onClick={() => setHistoryOpen(true)} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary" aria-label="Histórico"><History className="h-4 w-4" /></button>} /></div>
+        <div className="mb-3"><AppPageHeader title="Faça em Casa" icon="faca-em-casa" aside={<button type="button" onClick={() => setHistoryOpen(true)} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary" aria-label="Histórico"><History className="h-4 w-4" /></button>} /></div>
 
         {showUpload && (
           <>

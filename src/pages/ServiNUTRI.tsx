@@ -489,7 +489,7 @@ const ServiNUTRI = () => {
         <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
           {/* Header Card */}
           <div className="mb-3 animate-fade-in">
-            <AppPageHeader title="ServiNUTRI" icon={Stethoscope} />
+            <AppPageHeader title="ServiNUTRI" icon="servinutri" />
           </div>
 
         <details className="mb-3 rounded-3xl border border-border/60 bg-card p-4 shadow-bento">

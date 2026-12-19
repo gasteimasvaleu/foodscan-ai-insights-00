@@ -1,3 +1,4 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { Navbar } from "@/components/Navbar";
@@ -8,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer";
-import { Apple, Search, Plus, X, ListFilter } from "lucide-react";
+import { Search, Plus, X, ListFilter } from "lucide-react";
 import { PickerButton } from "@/components/ui/picker-button";
 import { useFoodCatalogSearch, FOOD_CATEGORIES, CatalogFood } from "@/hooks/useFoodCatalog";
 import { logMeal } from "@/lib/logMeal";
@@ -104,9 +105,7 @@ const Alimentos = () => {
         {/* Header */}
         <div className="mb-4">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <Apple className="size-[18px]" />
-            </div>
+            <PageIcon name="alimentos" />
             <h1 className="text-lg font-semibold text-foreground">Alimentos brasileiros</h1>
           </div>
         </div>

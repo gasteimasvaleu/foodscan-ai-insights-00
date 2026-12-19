@@ -10,7 +10,6 @@ import { useGeneratedPosts } from "@/hooks/useGeneratedPosts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Navbar } from "@/components/Navbar";
 import VideoOverlay from "@/components/VideoOverlay";
-import { Megaphone } from "lucide-react";
 
 export default function NutricionistaQueVende() {
   const [form, setForm] = useState<PostFormValues>({
@@ -146,7 +145,7 @@ export default function NutricionistaQueVende() {
       <div className="min-h-screen bg-background px-[13px] pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
         <div className="max-w-4xl mx-auto space-y-3">
           <div className="animate-fade-in">
-            <AppPageHeader title="Nutricionista que Vende" icon={Megaphone} />
+            <AppPageHeader title="Nutricionista que Vende" icon="nutricionista-que-vende" />
             <p className="mt-2 px-1 text-xs leading-5 text-muted-foreground">
               Gere posts profissionais para o Instagram. Baixe a imagem, copie a legenda e cole direto no app do Instagram.
             </p>

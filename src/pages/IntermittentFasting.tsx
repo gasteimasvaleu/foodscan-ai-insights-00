@@ -231,7 +231,7 @@ const IntermittentFasting = () => {
     <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
-        <AppPageHeader title="Jejum Intermitente" icon={Timer} />
+        <AppPageHeader title="Jejum Intermitente" icon="jejum" />
         {user && <WhatsAppNotice userId={user.id} />}
 
         <AppSection title="Timer de jejum" tone="violet" aside={activeFast ? <span className="flex items-center gap-1.5 text-[11px] text-bento-on/70"><span className={`h-1.5 w-1.5 rounded-full ${completed ? 'bg-metric-water' : 'bg-metric-fasting'}`} />{completed ? 'Meta atingida' : 'Em jejum'}</span> : undefined}>

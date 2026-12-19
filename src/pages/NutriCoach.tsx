@@ -1,7 +1,8 @@
+import { PageIcon } from '@/components/PageIcon';
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
-import { Bot, User, Loader2, MessageCircle } from 'lucide-react';
+import { Bot, User, Loader2 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import ReactMarkdown from 'react-markdown';
 import { toast } from '@/hooks/use-toast';
@@ -207,9 +208,7 @@ const NutriCoach = () => {
       <div className="flex-1 flex flex-col min-h-0 px-4 pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 max-w-3xl mx-auto w-full">
         {/* Card título */}
         <div className="shrink-0 glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-            <MessageCircle className="size-[18px]" />
-          </div>
+          <PageIcon name="nutricoach" />
           <h1 className="text-lg font-semibold text-foreground">NutriCoach</h1>
         </div>
 

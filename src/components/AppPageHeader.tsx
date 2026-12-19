@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { PageIcon, type PageIconName } from '@/components/PageIcon';
 import { cn } from '@/lib/utils';
 
 interface AppPageHeaderProps {
   title: string;
-  icon: LucideIcon;
+  /** Nome da imagem em public/icones ou, se a página não tiver uma, um ícone do lucide. */
+  icon: PageIconName | LucideIcon;
   description?: string;
   aside?: ReactNode;
   className?: string;
@@ -24,9 +26,13 @@ export const AppPageHeader = ({ title, icon: Icon, description, aside, className
         className
       )}
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-      </div>
+      {typeof Icon === 'string' ? (
+        <PageIcon name={Icon} />
+      ) : (
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+          <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+        </div>
+      )}
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-lg font-semibold leading-6 text-foreground">{title}</h1>
         {description && <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>}

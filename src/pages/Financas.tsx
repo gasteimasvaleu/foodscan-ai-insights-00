@@ -1,6 +1,7 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Wallet, TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { FinanceCalendar } from "@/components/financas/FinanceCalendar";
 import { FinanceChart } from "@/components/financas/FinanceChart";
@@ -45,9 +46,7 @@ export default function Financas() {
         {/* Header */}
         <div className="mb-2">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <Wallet className="size-[18px]" />
-            </div>
+            <PageIcon name="financas" />
             <h1 className="text-lg font-semibold text-foreground">Finanças</h1>
           </div>
         </div>

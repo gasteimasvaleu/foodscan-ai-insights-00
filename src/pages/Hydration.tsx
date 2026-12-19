@@ -2,7 +2,7 @@ import { AppSection } from '@/components/AppSection';
 import { BentoProgress } from '@/components/home/BentoProgress';
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { useEffect, useMemo, useState } from "react";
-import { Droplets, Plus, Save, Target, Trash2 } from "lucide-react";
+import { Plus, Save, Target, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { AuthCard } from "@/components/AuthCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -265,7 +265,7 @@ export default function Hydration() {
       <Navbar />
       <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
         <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
-          <AppPageHeader title="Hidratação" icon={Droplets} />
+          <AppPageHeader title="Hidratação" icon="hidratacao" />
 
           <AppSection title="Progresso de hidratação" tone="blue" aside={<span className="text-xs text-bento-on">{hydrationPercentRaw.toFixed(0)}%</span>}>
             <div className="flex items-end justify-between gap-3">

@@ -14,10 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Heart, Footprints, Flame, Scale, RefreshCw, Unlink,
-  ArrowLeft, Smartphone, Watch, Activity, HelpCircle, CheckCircle2, Settings, Trash2
-} from "lucide-react";
+import { Footprints, Flame, Scale, RefreshCw, Unlink, ArrowLeft, Smartphone, Watch, Activity, HelpCircle, CheckCircle2, Settings, Trash2 } from "lucide-react";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger
 } from "@/components/ui/accordion";
@@ -282,7 +279,7 @@ export default function AppleHealth() {
     <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
       <Navbar />
       <div className="container mx-auto px-[13px] pb-4 max-w-4xl">
-        <div className="mb-3 animate-fade-in"><AppPageHeader title={healthProviderName()} icon={Heart} aside={<Badge variant="secondary" className={`text-[11px] ${isConnected ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>{isConnected ? 'Conectado' : 'Desconectado'}</Badge>} /></div>
+        <div className="mb-3 animate-fade-in"><AppPageHeader title={healthProviderName()} icon="health" aside={<Badge variant="secondary" className={`text-[11px] ${isConnected ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>{isConnected ? 'Conectado' : 'Desconectado'}</Badge>} /></div>
 
         {/* FitTracker button */}
         <Button

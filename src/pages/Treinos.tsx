@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Navbar } from '@/components/Navbar';
 import { AuthCard } from '@/components/AuthCard';
 import { useAuth } from '@/hooks/useAuth';
-import { Play, Clock, Flame, Search, Activity, Dumbbell, RotateCcw } from 'lucide-react';
+import { Play, Clock, Flame, Search, Activity, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SectionPicker } from '@/components/maternidade/SectionPicker';
@@ -67,7 +67,7 @@ const Treinos = () => {
     <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
-        <AppPageHeader title="Central de Treinos" icon={Dumbbell} />
+        <AppPageHeader title="Central de Treinos" icon="treinos" />
 
         <AppSection title="Buscar e filtrar" contentClassName="space-y-2.5">
           <div className="relative"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input placeholder="Buscar treinos e dicas..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="h-10 rounded-full pl-9 text-base" /></div>

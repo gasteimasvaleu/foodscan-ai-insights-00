@@ -378,7 +378,7 @@ const MasterCheFIT = () => {
             
             {/* Header */}
             <div className="mb-3 animate-fade-in">
-              <AppPageHeader title="MasterCheFIT" icon={ChefHat} />
+              <AppPageHeader title="MasterCheFIT" icon="masterchefit" />
             </div>
 
             {/* Preferences Card */}

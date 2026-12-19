@@ -39,7 +39,7 @@ const ToAqui = () => {
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <AppPageHeader title="Tô Aqui" icon={MapPin} />
+        <AppPageHeader title="Tô Aqui" icon="to-aqui" />
 
         <button
           type="button"

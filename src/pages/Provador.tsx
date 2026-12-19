@@ -1,5 +1,6 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useState } from "react";
-import { Shirt, Sparkles, Download, RotateCcw, RefreshCw } from "lucide-react";
+import { Sparkles, Download, RotateCcw, RefreshCw } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { AuthCard } from "@/components/AuthCard";
 import { Button } from "@/components/ui/button";
@@ -205,9 +206,7 @@ export default function Provador() {
         {/* Header */}
         <div className="mb-5 animate-fade-in">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <Shirt className="size-[18px]" />
-            </div>
+            <PageIcon name="provador" />
             <div className="flex-1 min-w-0">
               <h1 className="text-lg font-semibold text-foreground leading-tight">Provador Virtual</h1>
             </div>

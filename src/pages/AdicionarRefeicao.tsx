@@ -85,7 +85,7 @@ const AdicionarRefeicao = () => {
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <AppPageHeader title="Registrar refeição" icon={Repeat} />
+        <AppPageHeader title="Registrar refeição" icon="registrar-refeicao" />
         {(yesterday?.length ?? 0) > 0 && <AppSection title="Repetir refeições de ontem"><p className="text-xs text-muted-foreground">{yesterday!.length} refeição{yesterday!.length === 1 ? '' : 'es'} registrada{yesterday!.length === 1 ? '' : 's'} ontem</p><Button className="mt-3 h-10 w-full rounded-full text-xs" onClick={handleLogYesterday} disabled={logging === '__all__'}><Repeat className="h-4 w-4" />{logging === '__all__' ? 'Replicando...' : 'Replicar tudo de ontem'}</Button></AppSection>}
 
         <Tabs value={tab} onValueChange={setTab} className="w-full">

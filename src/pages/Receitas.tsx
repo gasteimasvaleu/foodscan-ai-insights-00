@@ -138,7 +138,7 @@ const Receitas = () => {
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]">
         {/* Header */}
         <div className="mb-3 animate-fade-in">
-          <AppPageHeader title="Receitas" icon={UtensilsCrossed} />
+          <AppPageHeader title="Receitas" icon="receitas" />
         </div>
 
         <Tabs defaultValue="buscar" className="w-full">

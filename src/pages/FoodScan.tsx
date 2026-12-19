@@ -11,7 +11,7 @@ import { Navbar } from '@/components/Navbar';
 
 import { AuthCard } from '@/components/AuthCard';
 import { Badge } from '@/components/ui/badge';
-import { BarChart3, Scan } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from '@/hooks/use-toast';
@@ -624,7 +624,7 @@ const FoodScan = () => {
       <Navbar />
       <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)] font-inter">
         <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
-          <AppPageHeader title="FoodScan" icon={Scan} aside={isGated ? <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] text-primary">{remaining}/{FOODSCAN_DAILY_LIMIT} grátis hoje</span> : undefined} />
+          <AppPageHeader title="FoodScan" icon="foodscan" aside={isGated ? <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] text-primary">{remaining}/{FOODSCAN_DAILY_LIMIT} grátis hoje</span> : undefined} />
 
           {(isBarcodeAnalyzing || isAnalyzing || isDescribing) ? null : incompleteProductData ? (
             <AppSection title="Produto identificado" contentClassName="text-center">

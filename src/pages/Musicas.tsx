@@ -1,3 +1,4 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useEffect, useMemo, useState } from "react";
 import { Music } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -53,9 +54,7 @@ const Musicas = () => {
         {/* Header */}
         <div className="animate-fade-in">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <Music className="size-[18px]" />
-            </div>
+            <PageIcon name="musicas" />
             <div className="flex-1">
               <h1 className="text-lg font-semibold text-foreground">Músicas</h1>
               <p className="text-xs text-muted-foreground">

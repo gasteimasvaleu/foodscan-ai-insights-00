@@ -1,6 +1,7 @@
+import { PageIcon } from "@/components/PageIcon";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Store } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -127,9 +128,7 @@ const ToAquiNewVenue = () => {
       <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <div className="animate-fade-in">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-              <Store className="size-[18px]" />
-            </div>
+            <PageIcon name="to-aqui" />
             <h1 className="text-lg font-semibold text-foreground">Novo venue</h1>
             <Button
               variant="ghost"

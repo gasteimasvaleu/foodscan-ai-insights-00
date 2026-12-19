@@ -94,7 +94,7 @@ export default function FitTracker() {
         <div className="container max-w-4xl mx-auto px-[13px] pb-4">
           {/* Header Card */}
           <div className="mb-3 animate-fade-in">
-            <AppPageHeader title="FitTracker" icon={Activity} />
+            <AppPageHeader title="FitTracker" icon="fittracker" />
           </div>
 
 

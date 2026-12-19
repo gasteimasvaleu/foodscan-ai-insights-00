@@ -35,7 +35,7 @@ const Objetivos = () => {
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
       <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <AppPageHeader title="Meus Objetivos" icon={Target} />
+        <AppPageHeader title="Meus Objetivos" icon="objetivos" />
         <WhatsAppNotice userId={user.id} />
 
         {totalCount > 0 && (

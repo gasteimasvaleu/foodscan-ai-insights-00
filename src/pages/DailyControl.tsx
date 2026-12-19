@@ -1,3 +1,4 @@
+import { PageIcon } from '@/components/PageIcon';
 import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from '@/components/Navbar';
 
@@ -13,7 +14,7 @@ import { calculateHydrationNutritionTotals } from '@/data/hydrationCatalog';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import { Calendar, Plus, BarChart3 } from 'lucide-react';
+import { Calendar, Plus } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 import VideoOverlay from '@/components/VideoOverlay';
@@ -369,9 +370,7 @@ const DailyControl = () => {
           <div className="max-w-4xl mx-auto space-y-3">
             <div className="animate-fade-in">
               <div className="flex items-center gap-3 rounded-3xl glass-panel px-4 py-3">
-                <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
-                  <BarChart3 className="size-[18px]" />
-                </div>
+                <PageIcon name="controle-diario" />
                 <h1 className="text-lg font-semibold text-foreground">Controle Diário</h1>
               </div>
             </div>
