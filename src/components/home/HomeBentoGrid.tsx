@@ -5,7 +5,6 @@ import { DailyCalorieSummaryCard } from '@/components/DailyCalorieSummaryCard';
 import { DailyFastingSummaryCard } from '@/components/DailyFastingSummaryCard';
 import { DailyHydrationSummaryCard } from '@/components/DailyHydrationSummaryCard';
 import { MiniBalanceCard } from '@/components/MiniBalanceCard';
-import { TertiaryDeckRow } from '@/components/TertiaryDeckRow';
 import { StepsSummaryCard } from './StepsSummaryCard';
 
 export const HomeBentoGrid = () => (
@@ -29,7 +28,5 @@ export const HomeBentoGrid = () => (
       <StepsSummaryCard />
       <DailyAssessmentSummaryCard variant="bento" />
     </div>
-
-    <TertiaryDeckRow />
   </section>
 );
