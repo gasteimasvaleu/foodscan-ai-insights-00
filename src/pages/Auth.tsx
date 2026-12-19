@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { AuthBackground } from '@/components/AuthBackground';
 import { useAuth } from '@/hooks/useAuth';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -86,10 +87,11 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen bg-gradient-primary pb-28">
+      <AuthBackground />
 
       <div className="pt-32 pb-12 px-4">
         <div className="container mx-auto max-w-md">
-          <Card className="glass-panel rounded-3xl">
+          <Card className="liquid-glass rounded-3xl">
             <CardHeader className="text-center">
               {!registered ? (
                 <>

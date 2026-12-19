@@ -16,6 +16,7 @@ import {
 } from '@/lib/revenuecat';
 
 import { AppleSignInButton } from './AppleSignInButton';
+import { AuthBackground } from './AuthBackground';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { Separator } from '@/components/ui/separator';
 import { toast } from '@/hooks/use-toast';
@@ -211,7 +212,8 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   if (isNativeApp) {
     return (
       <div className="min-h-[calc(100vh-env(safe-area-inset-top)-2rem)] flex items-center justify-center overflow-y-auto py-6">
-      <Card className="glass-panel w-full rounded-[28px]">
+      <AuthBackground />
+      <Card className="liquid-glass w-full max-w-[min(28rem,calc(100vw-26px))] rounded-[28px]">
         <CardHeader className="pb-2">
           <div className="flex justify-center mb-2">
             <img
@@ -277,7 +279,8 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   // ─── Web Flow ───
   return (
     <div className="min-h-[calc(100vh-env(safe-area-inset-top)-2rem)] flex items-center justify-center overflow-y-auto py-6">
-    <Card className="glass-panel w-full rounded-[28px]">
+      <AuthBackground />
+    <Card className="liquid-glass w-full max-w-[min(28rem,calc(100vw-26px))] rounded-[28px]">
       <CardHeader>
         <div className="flex justify-center mb-2">
           <img

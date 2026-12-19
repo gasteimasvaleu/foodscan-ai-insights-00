@@ -290,6 +290,10 @@
    .glass-panel: cartões da página. Sem backdrop-filter de propósito: atrás
    deles só há a cor do fundo, e dezenas de blurs travam a rolagem no Android.
    .liquid-glass: barras e folhas que flutuam sobre conteúdo (blur de verdade). */
+/* AuthBackground fica atrás da página inteira: os fundos lisos por cima dele somem. */
+html:has(.auth-bg) { background: hsl(var(--background)); }
+body:has(.auth-bg), body :has(.auth-bg) { background: transparent !important; }
+
 @layer components {
   .glass-panel {
     background: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.05));
