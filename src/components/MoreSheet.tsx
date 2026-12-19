@@ -79,10 +79,13 @@ export function MoreSheet({ open, onOpenChange }: MoreSheetProps) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="bottom"
-        className="liquid-glass mx-auto max-h-[82vh] max-w-xl overflow-y-auto rounded-t-[32px] border-b-0 p-0 [&>button]:right-4 [&>button]:top-4 [&>button]:rounded-full [&>button]:bg-white/[0.14]"
+        className="liquid-glass mx-auto max-h-[82vh] max-w-xl overflow-y-auto rounded-t-[32px] border-b-0 p-0 [&>button]:right-4 [&>button]:top-[26px] [&>button]:rounded-full [&>button]:bg-white/[0.14]"
       >
         <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-white/25" aria-hidden />
-        <SheetTitle className="px-5 pt-3 text-lg">Explorar</SheetTitle>
+        <SheetTitle className="mt-3 flex h-7 items-center justify-center">
+          <span className="sr-only">Explorar</span>
+          <img src="/brand/nome-wediet.webp" alt="" className="h-7 w-auto" />
+        </SheetTitle>
         <SheetDescription className="sr-only">Todas as áreas do We Diet</SheetDescription>
 
         <div className="space-y-5 px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-4">
@@ -113,7 +116,7 @@ export function MoreSheet({ open, onOpenChange }: MoreSheetProps) {
                               </span>
                             )}
                           </span>
-                          <span className="line-clamp-2 w-full text-center text-[11px] leading-[13px] text-foreground/90">
+                          <span className="line-clamp-2 w-full text-center text-[11px] pb-0.5 leading-[14px] text-foreground/90">
                             {item.name}
                             {locked && <span className="sr-only"> (Pro)</span>}
                           </span>
