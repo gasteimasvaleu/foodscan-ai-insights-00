@@ -236,8 +236,8 @@ export default function Profile() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+3.5rem)]">
-      <div className="container mx-auto px-[13px] py-8 max-w-4xl">
+      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
+      <div className="container mx-auto px-[13px] pb-8 max-w-4xl">
         {/* Header do Perfil */}
         {profile && (
           <ProfileHeaderCard

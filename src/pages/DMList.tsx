@@ -113,8 +113,8 @@ export default function DMList() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-        <div className="max-w-4xl mx-auto px-[13px] pt-4">
+      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
+        <div className="max-w-4xl mx-auto px-[13px]">
           <div className="mb-4 animate-fade-in">
             <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">

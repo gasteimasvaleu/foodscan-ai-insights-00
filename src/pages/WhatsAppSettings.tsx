@@ -34,8 +34,8 @@ const WhatsAppSettings = () => {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+3rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-8">
+      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-8">
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="mb-6 animate-fade-in">
               <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">

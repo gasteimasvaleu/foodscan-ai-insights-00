@@ -1,4 +1,5 @@
 - Page wrappers use the Home layout: `max-w-4xl mx-auto px-[13px]` (full-screen chats, modals and paywall excepted) — keeps widths and side margins consistent on desktop/iPad.
+- Pages with the top `Navbar`/`MFHeader` start at exactly `pt-[calc(env(safe-area-inset-top)+4rem)]`, set once on the wrapper; inner containers use `pb-*`, never `py-*`/`pt-*` — keeps the first card at the same height on every page.
 
 ## Android + iOS (Capacitor)
 - Never delete, regenerate or edit android/ or ios/ unless the user asks — they are the generated native projects.

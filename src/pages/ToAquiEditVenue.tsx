@@ -148,7 +148,7 @@ const ToAquiEditVenue = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center text-muted-foreground">
+        <div className="pt-[calc(env(safe-area-inset-top)+4rem)] text-center text-muted-foreground">
           <Loader2 className="animate-spin inline" />
         </div>
       </div>
@@ -159,7 +159,7 @@ const ToAquiEditVenue = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center">
+        <div className="pt-[calc(env(safe-area-inset-top)+4rem)] text-center">
           <p className="text-muted-foreground">Você não pode editar este venue.</p>
           <Button onClick={() => navigate("/to-aqui/owner")} className="mt-3">
             Voltar

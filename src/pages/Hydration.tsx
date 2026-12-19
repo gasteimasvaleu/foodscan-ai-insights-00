@@ -232,8 +232,8 @@ export default function Hydration() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <p className="text-center text-muted-foreground">Carregando hidratação...</p>
           </div>
         </div>
@@ -245,8 +245,8 @@ export default function Hydration() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
@@ -264,7 +264,7 @@ export default function Hydration() {
     <>
       <Navbar />
       <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
-        <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+        <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
           <AppPageHeader title="Hidratação" icon={Droplets} />
 
           <AppSection title="Progresso de hidratação" tone="blue" aside={<span className="text-xs text-bento-on">{hydrationPercentRaw.toFixed(0)}%</span>}>

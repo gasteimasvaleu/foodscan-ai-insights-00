@@ -68,7 +68,7 @@ const FoodScan = () => {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28 flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mx-auto"></div>
             <p className="mt-4 text-muted-foreground">Carregando...</p>
@@ -83,8 +83,8 @@ const FoodScan = () => {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-8">
+        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-8">
             <div className="max-w-md mx-auto space-y-8">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground mb-4">
@@ -623,7 +623,7 @@ const FoodScan = () => {
       <VideoOverlay isVisible={isAnalyzing || isDescribing || isBarcodeAnalyzing} message={isBarcodeAnalyzing ? 'Consultando base de dados...' : 'Analisando seu prato...'} subMessage={isBarcodeAnalyzing ? 'Buscando informações nutricionais do produto' : 'Nossa IA está identificando os alimentos'} />
       <Navbar />
       <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)] font-inter">
-        <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+        <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
           <AppPageHeader title="FoodScan" icon={Scan} aside={isGated ? <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] text-primary">{remaining}/{FOODSCAN_DAILY_LIMIT} grátis hoje</span> : undefined} />
 
           {(isBarcodeAnalyzing || isAnalyzing || isDescribing) ? null : incompleteProductData ? (

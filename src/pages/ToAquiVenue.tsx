@@ -45,7 +45,7 @@ const ToAquiVenue = () => {
     return (
       <div className={PAGE_BG}>
         <Navbar />
-        <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center">
+        <div className="pt-[calc(env(safe-area-inset-top)+4rem)] text-center">
           <p className="text-muted-foreground">Venue não encontrado.</p>
           <Button onClick={() => navigate("/to-aqui")} className="mt-3">
             Voltar

@@ -328,8 +328,8 @@ const DailyControl = () => {
   if (authLoading || isLoading) {
     return <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500 mx-auto"></div>
               <p className="mt-4 text-muted-foreground">Carregando...</p>
@@ -341,8 +341,8 @@ const DailyControl = () => {
   if (!user) {
     return <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="max-w-md mx-auto space-y-8">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground mb-4">
@@ -362,8 +362,8 @@ const DailyControl = () => {
     <>
       <VideoOverlay isVisible={isAnalyzing} message="Analisando seu dia..." subMessage="Calculando seus resultados nutricionais" />
       <Navbar />
-      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-4">
+      <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-4">
           
           
           <div className="max-w-4xl mx-auto space-y-3">

@@ -91,7 +91,7 @@ export default function FitTracker() {
   return (
     <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-4">
           {/* Header Card */}
           <div className="mb-3 animate-fade-in">
             <AppPageHeader title="FitTracker" icon={Activity} />

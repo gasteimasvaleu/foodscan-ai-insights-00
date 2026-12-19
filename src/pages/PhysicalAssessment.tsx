@@ -173,7 +173,7 @@ export default function PhysicalAssessment() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
+        <div className="min-h-screen bg-background px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
           <div className="max-w-4xl mx-auto">Carregando...</div>
         </div>
       </>
@@ -183,7 +183,7 @@ export default function PhysicalAssessment() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
+      <div className="min-h-screen bg-background px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
         <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex flex-col gap-4">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">

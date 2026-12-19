@@ -219,7 +219,7 @@ const IntermittentFasting = () => {
     return (
       <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-4 flex justify-center">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-4 flex justify-center">
           <div className="animate-pulse text-muted-foreground">Carregando...</div>
         </div>
       </div>
@@ -229,7 +229,7 @@ const IntermittentFasting = () => {
   return (
     <div className="min-h-screen bg-background pb-40 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
-      <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+      <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
         <AppPageHeader title="Jejum Intermitente" icon={Timer} />
         {user && <WhatsAppNotice userId={user.id} />}
 

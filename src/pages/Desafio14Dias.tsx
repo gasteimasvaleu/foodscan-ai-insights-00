@@ -162,7 +162,7 @@ export default function Desafio14Dias() {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+5rem)] text-center text-muted-foreground">
+        <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] text-center text-muted-foreground">
           Carregando...
         </div>
       </div>

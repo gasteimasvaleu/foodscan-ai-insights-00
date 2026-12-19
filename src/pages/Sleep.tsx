@@ -231,7 +231,7 @@ const Sleep = () => {
     return (
       <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] py-8 flex justify-center">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-8 flex justify-center">
           <div className="animate-pulse text-muted-foreground">Carregando...</div>
         </div>
       </div>
@@ -243,7 +243,7 @@ const Sleep = () => {
   return (
     <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] py-4 space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pb-4 space-y-4">
         {/* Header */}
         <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
           <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">

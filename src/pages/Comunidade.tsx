@@ -110,8 +110,8 @@ export default function Comunidade() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background pb-44 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-        <div className="max-w-4xl mx-auto px-[13px] pt-4 space-y-3">
+      <div className="min-h-screen bg-background pb-44 pt-[calc(env(safe-area-inset-top)+4rem)]">
+        <div className="max-w-4xl mx-auto px-[13px] space-y-3">
           {/* Header */}
           <CommunityHeaderCard
             userId={user.id}

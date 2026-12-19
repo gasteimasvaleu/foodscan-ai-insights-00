@@ -66,7 +66,7 @@ const Treinos = () => {
   return (
     <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
-      <main className="mx-auto max-w-4xl space-y-3 px-[13px] py-4">
+      <main className="mx-auto max-w-4xl space-y-3 px-[13px] pb-4">
         <AppPageHeader title="Central de Treinos" icon={Dumbbell} />
 
         <AppSection title="Buscar e filtrar" contentClassName="space-y-2.5">

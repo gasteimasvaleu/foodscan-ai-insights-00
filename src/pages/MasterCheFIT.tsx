@@ -341,7 +341,7 @@ const MasterCheFIT = () => {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28 flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 flex items-center justify-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white/10"></div>
         </div>
       </>
@@ -354,7 +354,7 @@ const MasterCheFIT = () => {
       <>
         <Navbar />
         <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
-          <div className="container max-w-4xl mx-auto px-[13px] py-4">
+          <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
@@ -373,7 +373,7 @@ const MasterCheFIT = () => {
       <VideoOverlay isVisible={isGenerating} message="Criando seu cardápio..." subMessage="Preparando receitas personalizadas para você" />
       <Navbar />
       <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
-        <div className="container max-w-4xl mx-auto px-[13px] py-4">
+        <div className="container max-w-4xl mx-auto px-[13px] pb-4">
           <div className="max-w-4xl mx-auto">
             
             {/* Header */}
