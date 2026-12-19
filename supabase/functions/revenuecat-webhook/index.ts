@@ -21,10 +21,14 @@ Deno.serve(async (req) => {
 
   try {
     // Validate authorization
-    const webhookSecret = Deno.env.get("REVENUECAT_WEBHOOK_SECRET");
-    if (webhookSecret) {
+    // iPhone e Android são projetos separados no RevenueCat, cada um com a sua senha.
+    const webhookSecrets = [
+      Deno.env.get("REVENUECAT_WEBHOOK_SECRET"),
+      Deno.env.get("REVENUECAT_WEBHOOK_SECRET_GOOGLE"),
+    ].map((s) => s?.trim()).filter(Boolean);
+    if (webhookSecrets.length) {
       const authHeader = req.headers.get("authorization");
-      if (authHeader !== `Bearer ${webhookSecret}`) {
+      if (!webhookSecrets.some((s) => authHeader === `Bearer ${s}`)) {
         console.error("[RevenueCat Webhook] Invalid authorization header");
         return new Response(JSON.stringify({ error: "Unauthorized" }), {
           status: 401,
