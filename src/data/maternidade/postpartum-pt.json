@@ -187,7 +187,7 @@
               "Mudanças rápidas de humor",
               "Pensamentos ou comportamentos que colocam em risco a si ou ao bebê"
             ],
-            "important": "⚠️ EMERGÊNCIA MÉDICA: Se você ou alguém que você conhece está apresentando esses sintomas, ligue IMEDIATAMENTE para o SAMU (192) ou vá ao pronto-socorro. A psicose puerperal é tratável, mas requer intervenção médica urgente."
+            "important": "EMERGÊNCIA MÉDICA: Se você ou alguém que você conhece está apresentando esses sintomas, ligue IMEDIATAMENTE para o SAMU (192) ou vá ao pronto-socorro. A psicose puerperal é tratável, mas requer intervenção médica urgente."
           },
           {
             "id": "paternal",
@@ -533,7 +533,7 @@
       "title": "Central de Recursos e Apoio",
       "intro": "Você não precisa enfrentar isso sozinha. Existem muitas pessoas e recursos disponíveis para ajudar você nessa jornada.",
       "emergency": {
-        "title": "🆘 Emergência e Crise — Ajuda Imediata",
+        "title": "Emergência e Crise — Ajuda Imediata",
         "items": [
           {
             "name": "CVV - Centro de Valorização da Vida",
@@ -817,7 +817,7 @@
               "Rapid mood changes",
               "Thoughts or behaviors that put self or baby at risk"
             ],
-            "important": "⚠️ MEDICAL EMERGENCY: If you or someone you know is experiencing these symptoms, call 911 or go to the emergency room IMMEDIATELY. Postpartum psychosis is treatable, but requires urgent medical intervention."
+            "important": "MEDICAL EMERGENCY: If you or someone you know is experiencing these symptoms, call 911 or go to the emergency room IMMEDIATELY. Postpartum psychosis is treatable, but requires urgent medical intervention."
           },
           {
             "id": "paternal",
@@ -1163,7 +1163,7 @@
       "title": "Resource and Support Center",
       "intro": "You don't have to face this alone. There are many people and resources available to help you on this journey.",
       "emergency": {
-        "title": "🆘 Emergency and Crisis — Immediate Help",
+        "title": "Emergency and Crisis — Immediate Help",
         "items": [
           {
             "name": "988 Suicide & Crisis Lifeline",
@@ -1447,7 +1447,7 @@
               "Cambios rápidos de humor",
               "Pensamientos o comportamientos que ponen en riesgo a sí misma o al bebé"
             ],
-            "important": "⚠️ EMERGENCIA MÉDICA: Si tú o alguien que conoces está presentando estos síntomas, llama INMEDIATAMENTE al servicio de emergencias o ve a urgencias. La psicosis puerperal es tratable, pero requiere intervención médica urgente."
+            "important": "EMERGENCIA MÉDICA: Si tú o alguien que conoces está presentando estos síntomas, llama INMEDIATAMENTE al servicio de emergencias o ve a urgencias. La psicosis puerperal es tratable, pero requiere intervención médica urgente."
           },
           {
             "id": "paternal",
@@ -1793,7 +1793,7 @@
       "title": "Central de Recursos y Apoyo",
       "intro": "No tienes que enfrentar esto sola. Hay muchas personas y recursos disponibles para ayudarte en este camino.",
       "emergency": {
-        "title": "🆘 Emergencia y Crisis — Ayuda Inmediata",
+        "title": "Emergencia y Crisis — Ayuda Inmediata",
         "items": [
           {
             "name": "Teléfono de la Esperanza",

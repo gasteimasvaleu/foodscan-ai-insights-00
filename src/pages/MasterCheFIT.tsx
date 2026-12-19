@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { ChefHat, Edit2, Save, X, Clock, Users, History, Trash2, Target, Eye } from 'lucide-react';
+import { ChefHat, Edit2, Save, X, Clock, Users, History, Trash2, Target, Eye, Apple, CupSoda, Moon, Sunrise, Utensils } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -316,12 +316,12 @@ const MasterCheFIT = () => {
 
   const getMealIcon = (mealType: string) => {
     switch(mealType) {
-      case 'breakfast': return '🌅';
-      case 'morningSnack': return '🍎';
-      case 'lunch': return '🍽️';
-      case 'afternoonSnack': return '🥤';
-      case 'dinner': return '🌙';
-      default: return '🍴';
+      case 'breakfast': return Sunrise;
+      case 'morningSnack': return Apple;
+      case 'lunch': return Utensils;
+      case 'afternoonSnack': return CupSoda;
+      case 'dinner': return Moon;
+      default: return Utensils;
     }
   };
 
@@ -620,13 +620,15 @@ const MasterCheFIT = () => {
                   Seu Cardápio Personalizado
                 </h2>
                 <div className="grid gap-3">
-                  {Object.entries(menuPlan).map(([mealType, meal]: [string, Meal]) => (
+                  {Object.entries(menuPlan).map(([mealType, meal]: [string, Meal]) => {
+                    const MealIcon = getMealIcon(mealType);
+                    return (
                     <div key={mealType} className="relative group">
                       <div className="hidden" />
                       <div className="relative rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
                         <div className="flex items-center justify-between mb-4">
                           <h3 className="flex items-center gap-2 text-sm font-medium text-foreground">
-                            {getMealIcon(mealType)}
+                            <MealIcon className="size-4 text-primary" />
                             {getMealName(mealType)}
                           </h3>
                           <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
@@ -656,7 +658,8 @@ const MasterCheFIT = () => {
                         </div>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}

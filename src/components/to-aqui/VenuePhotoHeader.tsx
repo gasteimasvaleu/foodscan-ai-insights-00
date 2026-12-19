@@ -1,9 +1,10 @@
+import { GlassIcon, type GlassIconName } from "@/components/GlassIcon";
 import { useRef } from "react";
 import { Camera, Loader2, X } from "lucide-react";
 
 interface Props {
   photoUrl?: string | null;
-  categoryEmoji?: string;
+  categoryIcon?: GlassIconName;
   name?: string;
   uploading?: boolean;
   onPickFile: (file: File) => void;
@@ -12,7 +13,7 @@ interface Props {
 
 export function VenuePhotoHeader({
   photoUrl,
-  categoryEmoji,
+  categoryIcon,
   name,
   uploading,
   onPickFile,
@@ -62,7 +63,7 @@ export function VenuePhotoHeader({
               {photoUrl ? (
                 <img src={photoUrl} alt="" className="w-full h-full object-cover" />
               ) : (
-                categoryEmoji ?? initial ?? "📍"
+                !categoryIcon && initial ? initial : <GlassIcon name={categoryIcon ?? "to-aqui"} className="size-12" />
               )}
             </div>
             <button

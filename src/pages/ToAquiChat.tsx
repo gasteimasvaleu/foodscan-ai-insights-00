@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -53,10 +54,10 @@ const PAGE_SIZE = 50;
 const PRESENCE_INTERVAL_MS = 60_000;
 
 const INTERACTIONS = [
-  { type: "flirt", emoji: "💘", label: "Paquera" },
-  { type: "drink", emoji: "🍹", label: "Oferecer drink" },
-  { type: "sit_table", emoji: "🪑", label: "Convidar pra mesa" },
-  { type: "pay_bill", emoji: "💸", label: "Pagar sua conta" },
+  { type: "flirt", icon: "health", label: "Paquera" },
+  { type: "drink", icon: "suco", label: "Oferecer drink" },
+  { type: "sit_table", icon: "cadeira", label: "Convidar pra mesa" },
+  { type: "pay_bill", icon: "financas", label: "Pagar sua conta" },
 ] as const;
 
 type InteractionType = (typeof INTERACTIONS)[number]["type"];
@@ -253,7 +254,7 @@ export default function ToAquiChat() {
           if (!meta) return;
           setNewInteractionsCount((c) => c + 1);
           toast({
-            title: `${meta.emoji} Alguém te mandou: ${meta.label}!`,
+            title: `Alguém te mandou: ${meta.label}!`,
             description: "Retribua o sinal — se rolar match, abre a conversa.",
           });
         }
@@ -270,7 +271,7 @@ export default function ToAquiChat() {
           const it = payload.new as { dm_conversation_id: string | null; venue_id: string };
           if (it.venue_id !== venueId || !it.dm_conversation_id) return;
           toast({
-            title: "🎉 Vocês deram match!",
+            title: "Vocês deram match!",
             description: "Abrir conversa privada?",
             action: (
               <button
@@ -322,7 +323,7 @@ export default function ToAquiChat() {
           if (g.status === "correct") {
             const dmId = g.dm_conversation_id;
             toast({
-              title: "🎉 Você acertou!",
+              title: "Você acertou!",
               description: "Conversa privada aberta.",
               action: dmId ? (
                 <ToastAction altText="Abrir conversa" onClick={() => navigate(`/comunidade/dm/${dmId}`)}>
@@ -332,7 +333,7 @@ export default function ToAquiChat() {
             });
           } else if (g.status === "wrong") {
             toast({
-              title: "😅 Errou!",
+              title: "Errou!",
               description: "Tente outra vez daqui a 5 minutos.",
             });
           }
@@ -474,10 +475,9 @@ export default function ToAquiChat() {
       toast({ title: "Erro", description: friendly, variant: "destructive" });
       return;
     }
-    const meta = INTERACTIONS.find((i) => i.type === type)!;
     toast({
-      title: `${meta.emoji} Sinal enviado!`,
-      description: "É anônimo. Se a pessoa retribuir, vocês dão match 💞",
+      title: "Sinal enviado!",
+      description: "É anônimo. Se a pessoa retribuir, vocês dão match",
     });
     setInteractionTarget(null);
   };
@@ -506,7 +506,7 @@ export default function ToAquiChat() {
   };
 
   const pickHint = async (hint: string) => {
-    const prefixed = `🔮 Dica misteriosa: ${hint}`;
+    const prefixed = `Dica misteriosa: ${hint}`;
     setHintOpen(false);
     setHintInput("");
     setHintSuggestions([]);
@@ -597,7 +597,7 @@ export default function ToAquiChat() {
               <div className="text-left">
                 <DrawerTitle className="text-[#FD46A1]">{targetName}</DrawerTitle>
                 <DrawerDescription className="text-xs">
-                  Sinal anônimo. Se retribuído, vira match 💞
+                  Sinal anônimo. Se retribuído, vira match
                 </DrawerDescription>
               </div>
             </div>
@@ -610,11 +610,11 @@ export default function ToAquiChat() {
                 onClick={() => sendInteraction(it.type)}
                 className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-primary/15 active:scale-95 transition disabled:opacity-50"
               >
-                <span className="text-2xl">
+                <span className="flex size-12 items-center justify-center">
                   {sendingInteraction === it.type ? (
                     <Loader2 className="w-5 h-5 animate-spin text-[#FD46A1]" />
                   ) : (
-                    it.emoji
+                    <GlassIcon name={it.icon} className="size-12" />
                   )}
                 </span>
                 <span className="text-sm text-foreground">{it.label}</span>
@@ -631,7 +631,7 @@ export default function ToAquiChat() {
             >
               <Search className="w-5 h-5 text-[#FD46A1]" />
               <span className="text-sm text-foreground">Já sei quem é você</span>
-              <span className="text-[10px] text-muted-foreground">Acertou? Vira match revelado 🎉</span>
+              <span className="text-[10px] text-muted-foreground">Acertou? Vira match revelado</span>
             </button>
           </div>
         </DrawerContent>
@@ -698,7 +698,7 @@ export default function ToAquiChat() {
                     onClick={() => pickHint(h)}
                     className="w-full text-left p-3 rounded-2xl border-2 border-white/10 hover:border-[#FD46A1] bg-card transition"
                   >
-                    <span className="text-sm text-foreground">🔮 {h}</span>
+                    <span className="text-sm text-foreground">{h}</span>
                   </button>
                 ))}
               </div>

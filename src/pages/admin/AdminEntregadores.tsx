@@ -161,7 +161,7 @@ const AdminEntregadores = () => {
                         <p className="text-xs text-foreground/60">Doc: {e.documento}</p>
                       )}
                       <p className="text-xs text-foreground/60">
-                        Raio {e.raio_atendimento_km} km · {e.total_entregas} entregas · ⭐ {Number(e.avaliacao_media).toFixed(1)}
+                        Raio {e.raio_atendimento_km} km · {e.total_entregas} entregas · nota {Number(e.avaliacao_media).toFixed(1)}
                       </p>
                     </div>
                   </div>

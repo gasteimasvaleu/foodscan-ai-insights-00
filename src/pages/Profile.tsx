@@ -382,7 +382,7 @@ export default function Profile() {
                           if (res.error) throw res.error;
 
                           await supabase.auth.signOut();
-                          toast({ title: '✅ Conta excluída com sucesso.' });
+                          toast({ title: 'Conta excluída com sucesso.' });
                           navigate('/');
                         } catch (err: any) {
                           console.error('Delete account error:', err);

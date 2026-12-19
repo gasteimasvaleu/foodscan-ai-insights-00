@@ -47,7 +47,7 @@ const WhatsAppSettings = () => {
             {userId && <WhatsAppSetup userId={userId} />}
 
             <div className="bg-card border rounded-lg p-4 space-y-4">
-              <h3 className="font-semibold text-base">📋 Comandos Disponíveis</h3>
+              <h3 className="font-semibold text-base">Comandos Disponíveis</h3>
               <div className="grid gap-3 text-sm">
                 <div className="flex items-start gap-2">
                   <span className="font-mono bg-muted px-2 py-1 rounded">oi</span>
@@ -70,7 +70,7 @@ const WhatsAppSettings = () => {
                   <span className="text-muted-foreground">Ver lista de comandos</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="font-mono bg-muted px-2 py-1 rounded">📸 foto</span>
+                  <span className="font-mono bg-muted px-2 py-1 rounded">foto</span>
                   <span className="text-muted-foreground">Envie foto para análise automática</span>
                 </div>
               </div>

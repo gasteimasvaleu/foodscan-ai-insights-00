@@ -27,7 +27,7 @@ export const KickCounter = () => {
     setEntries(next);
     matSet(user?.id, 'gestacao:kicks', next);
     if (todayCount + 1 === 10) {
-      toast({ title: '🎉 Meta atingida!', description: '10 movimentos registrados hoje.' });
+      toast({ title: 'Meta atingida!', description: '10 movimentos registrados hoje.' });
     }
   };
 

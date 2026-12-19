@@ -38,7 +38,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
     const error = await onAdd(selectedKey, targetValue, OBJECTIVE_CATALOG[selectedKey].defaultUnit);
     setSaving(false);
     if (!error) {
-      toast({ title: 'Objetivo adicionado! 🎯' });
+      toast({ title: 'Objetivo adicionado!' });
       setSelectedKey(null);
       onOpenChange(false);
     } else {
@@ -56,13 +56,13 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle className="text-base">Adicionar Objetivo 🎯</DialogTitle>
+          <DialogTitle className="text-base">Adicionar Objetivo</DialogTitle>
           <DialogDescription>Escolha um objetivo e configure sua meta semanal</DialogDescription>
         </DialogHeader>
 
         <div className="overflow-y-auto flex-1 space-y-3">
           {availableKeys.length === 0 ? (
-            <p className="text-center text-muted-foreground py-6">Todos os objetivos já foram adicionados! 🎉</p>
+            <p className="text-center text-muted-foreground py-6">Todos os objetivos já foram adicionados!</p>
           ) : (
             <>
               <div className="grid grid-cols-1 gap-2">

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Copy, Download, Share2, RefreshCw, Save, ImageIcon, Loader2, ChefHat, Plus } from "lucide-react";
+import { Copy, Download, Share2, RefreshCw, Save, ImageIcon, Loader2, ChefHat, Plus, BarChart3, Lightbulb } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { copyToClipboard, downloadImage, shareNative } from "@/lib/socialShare";
 import { supabase } from "@/integrations/supabase/client";
@@ -210,10 +210,11 @@ export const PostResultCard = ({
                   {recipe.steps.map((s, idx) => <li key={idx}>{s}</li>)}
                 </ol>
               </div>
-              {recipe.tips && <p className="text-sm text-muted-foreground">💡 {recipe.tips}</p>}
+              {recipe.tips && <p className="flex gap-1.5 text-sm text-muted-foreground"><Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" /><span>{recipe.tips}</span></p>}
               {recipe.macros && (
-                <p className="text-xs text-muted-foreground">
-                  📊 Por porção: {Math.round(recipe.macros.kcal)} kcal • P {Math.round(recipe.macros.protein_g)}g • C {Math.round(recipe.macros.carbs_g)}g • G {Math.round(recipe.macros.fat_g)}g
+                <p className="flex gap-1.5 text-xs text-muted-foreground">
+                  <BarChart3 className="size-4 shrink-0 text-primary" />
+                  <span>Por porção: {Math.round(recipe.macros.kcal)} kcal • P {Math.round(recipe.macros.protein_g)}g • C {Math.round(recipe.macros.carbs_g)}g • G {Math.round(recipe.macros.fat_g)}g</span>
                 </p>
               )}
               <div className="grid grid-cols-2 gap-2 pt-1">

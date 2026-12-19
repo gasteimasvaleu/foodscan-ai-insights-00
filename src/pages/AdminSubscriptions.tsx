@@ -95,12 +95,12 @@ const AdminSubscriptions = () => {
             },
           });
           if (whatsAppError) throw whatsAppError;
-          toast({ title: '✅ Convite enviado!', description: `Email e WhatsApp enviados com sucesso` });
+          toast({ title: 'Convite enviado!', description: `Email e WhatsApp enviados com sucesso` });
         } catch (whatsErr: any) {
-          toast({ title: '⚠️ Email enviado, WhatsApp falhou', description: whatsErr.message, variant: 'destructive' });
+          toast({ title: 'Email enviado, WhatsApp falhou', description: whatsErr.message, variant: 'destructive' });
         }
       } else {
-        toast({ title: '✅ Convite enviado!', description: `Email enviado para ${email}` });
+        toast({ title: 'Convite enviado!', description: `Email enviado para ${email}` });
       }
 
       setName('');

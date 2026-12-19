@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { MessageCircle, Loader2 } from "lucide-react";
+import { MessageCircle, Loader2, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -113,7 +113,7 @@ export default function MatchRevealBanner({
           <div className="w-9 h-9 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-semibold text-base">
             {senderAlias.slice(0, 1).toUpperCase()}
           </div>
-          <span className="text-xl">💞</span>
+          <Heart className="size-5 fill-current" />
           <div className="w-9 h-9 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-semibold text-base">
             {receiverAlias.slice(0, 1).toUpperCase()}
           </div>
@@ -121,7 +121,7 @@ export default function MatchRevealBanner({
         <p className="text-sm font-medium">
           <strong>{senderAlias}</strong> descobriu <strong>{receiverAlias}</strong>!
         </p>
-        <p className="text-xs opacity-90 mt-1 mb-3">Uma conversa privada foi aberta entre vocês ✨</p>
+        <p className="text-xs opacity-90 mt-1 mb-3">Uma conversa privada foi aberta entre vocês</p>
         {isParticipant && (
           <button
             onClick={openDM}

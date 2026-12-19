@@ -1,3 +1,5 @@
+import { GlassIcon } from "@/components/GlassIcon";
+import { Heart, MessageCircle, UserRound } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -14,17 +16,18 @@ interface Props {
 
 const STEPS = [
   {
-    emoji: "👤",
+    icon: UserRound,
     title: "Toque no avatar",
     desc: "Clique no avatar ou nome de qualquer pessoa do chat pra abrir as ações disponíveis.",
   },
   {
-    emoji: "💘🍹🪑💸",
+    icon: Heart,
+    glass: ["health", "suco", "cadeira", "financas"] as const,
     title: "Envie uma interação discreta",
     desc: "Mande uma paquera, ofereça um drink, convide pra mesa ou pague a conta — sem precisar escrever nada.",
   },
   {
-    emoji: "✨",
+    icon: MessageCircle,
     title: "Match abre uma conversa",
     desc: "Quando a outra pessoa retribuir a mesma ação, vocês dão match e uma DM privada é criada automaticamente.",
   },
@@ -49,10 +52,17 @@ export default function VenueChatOnboardingModal({ open, onClose }: Props) {
               key={i}
               className="flex gap-3 items-start bg-primary/10 rounded-2xl p-3"
             >
-              <div className="text-xl shrink-0">{s.emoji}</div>
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+                <s.icon className="size-4" />
+              </div>
               <div className="min-w-0">
                 <p className="text-base text-foreground">{s.title}</p>
                 <p className="text-sm text-muted-foreground leading-snug">{s.desc}</p>
+                {s.glass && (
+                  <div className="mt-2 flex gap-3">
+                    {s.glass.map((name) => <GlassIcon key={name} name={name} className="size-9" />)}
+                  </div>
+                )}
               </div>
             </div>
           ))}

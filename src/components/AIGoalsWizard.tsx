@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowLeft, ArrowRight, Check, User, Ruler, Weight, Activity, Target, CalendarHeart, ShieldAlert, Briefcase, History, Loader2, X, CalendarDays } from 'lucide-react';
+import { Sparkles, ArrowLeft, ArrowRight, Check, User, Ruler, Weight, Activity, Target, CalendarHeart, ShieldAlert, Briefcase, History, Loader2, X, CalendarDays, Ban, BicepsFlexed, Bike, Calculator, CupSoda, Drumstick, Dumbbell, EggFried, Fish, Footprints, Gem, GraduationCap, Palmtree, Salad, Scale, Sofa, Sprout, Timer, TrendingDown, Trophy, WheatOff, Zap } from 'lucide-react';
 import { PickerButton } from '@/components/ui/picker-button';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -185,7 +185,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
               Vou te fazer algumas perguntas para calcular suas metas nutricionais personalizadas com inteligência artificial.
             </p>
             <Button onClick={goNext} className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl px-5 py-3 text-base font-semibold shadow-lg w-full">
-              Começar ✨
+              Começar
             </Button>
           </div>
         );
@@ -295,15 +295,15 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
               <h3 className="text-base font-semibold text-foreground">Nível de atividade</h3>
             </div>
             {[
-              { key: 'sedentario', label: 'Sedentário', desc: 'Pouco ou nenhum exercício', emoji: '🛋️' },
-              { key: 'leve', label: 'Leve', desc: 'Exercício 1-3x/semana', emoji: '🚶' },
-              { key: 'moderado', label: 'Moderado', desc: 'Exercício 3-5x/semana', emoji: '🏃' },
-              { key: 'intenso', label: 'Intenso', desc: 'Exercício 6-7x/semana', emoji: '🏋️' },
-              { key: 'muito_intenso', label: 'Muito Intenso', desc: 'Atleta / 2x por dia', emoji: '⚡' },
+              { key: 'sedentario', label: 'Sedentário', desc: 'Pouco ou nenhum exercício', icon: Sofa },
+              { key: 'leve', label: 'Leve', desc: 'Exercício 1-3x/semana', icon: Footprints },
+              { key: 'moderado', label: 'Moderado', desc: 'Exercício 3-5x/semana', icon: Bike },
+              { key: 'intenso', label: 'Intenso', desc: 'Exercício 6-7x/semana', icon: Dumbbell },
+              { key: 'muito_intenso', label: 'Muito Intenso', desc: 'Atleta / 2x por dia', icon: Zap },
             ].map(item => (
               <SelectCard key={item.key} selected={data.activityLevel === item.key} onClick={() => setData(d => ({ ...d, activityLevel: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{item.emoji}</span>
+                  <item.icon className="size-5 shrink-0 text-primary" />
                   <div>
                     <div className="font-semibold text-foreground">{item.label}</div>
                     <div className="text-xs text-muted-foreground">{item.desc}</div>
@@ -322,13 +322,13 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
               <h3 className="text-base font-semibold text-foreground">Objetivo principal</h3>
             </div>
             {[
-              { key: 'perder', label: 'Perder Peso', desc: 'Reduzir gordura corporal', emoji: '⬇️' },
-              { key: 'manter', label: 'Manter Peso', desc: 'Manter composição atual', emoji: '⚖️' },
-              { key: 'ganhar', label: 'Ganhar Massa', desc: 'Aumentar massa muscular', emoji: '💪' },
+              { key: 'perder', label: 'Perder Peso', desc: 'Reduzir gordura corporal', icon: TrendingDown },
+              { key: 'manter', label: 'Manter Peso', desc: 'Manter composição atual', icon: Scale },
+              { key: 'ganhar', label: 'Ganhar Massa', desc: 'Aumentar massa muscular', icon: BicepsFlexed },
             ].map(item => (
               <SelectCard key={item.key} selected={data.goal === item.key} onClick={() => setData(d => ({ ...d, goal: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{item.emoji}</span>
+                  <item.icon className="size-5 shrink-0 text-primary" />
                   <div>
                     <div className="font-semibold text-foreground text-base">{item.label}</div>
                     <div className="text-sm text-muted-foreground">{item.desc}</div>
@@ -348,15 +348,15 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
               <p className="text-sm text-muted-foreground">Tem alguma motivação especial?</p>
             </div>
             {[
-              { key: 'casamento', label: 'Casamento', emoji: '💒' },
-              { key: 'ferias', label: 'Férias', emoji: '🏖️' },
-              { key: 'formatura', label: 'Formatura', emoji: '🎓' },
-              { key: 'competicao', label: 'Competição', emoji: '🏆' },
-              { key: 'nenhum', label: 'Nenhum', emoji: '➡️' },
+              { key: 'casamento', label: 'Casamento', icon: Gem },
+              { key: 'ferias', label: 'Férias', icon: Palmtree },
+              { key: 'formatura', label: 'Formatura', icon: GraduationCap },
+              { key: 'competicao', label: 'Competição', icon: Trophy },
+              { key: 'nenhum', label: 'Nenhum', icon: Ban },
             ].map(item => (
               <SelectCard key={item.key} selected={data.event === item.key} onClick={() => setData(d => ({ ...d, event: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{item.emoji}</span>
+                  <item.icon className="size-5 shrink-0 text-primary" />
                   <span className="font-semibold text-foreground">{item.label}</span>
                 </div>
               </SelectCard>
@@ -489,16 +489,16 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                   <Label>Quais tipos de dieta? (selecione todas que já fez)</Label>
                   <div className="grid grid-cols-2 gap-3">
                     {[
-                      { label: 'Low Carb', icon: '🥑' },
-                      { label: 'Cetogênica', icon: '🥓' },
-                      { label: 'Jejum Intermitente', icon: '⏱️' },
-                      { label: 'Mediterrânea', icon: '🫒' },
-                      { label: 'Vegetariana', icon: '🥦' },
-                      { label: 'Vegana', icon: '🌱' },
-                      { label: 'Paleo', icon: '🍖' },
-                      { label: 'Contagem de Calorias', icon: '🔢' },
-                      { label: 'Shakes', icon: '🥤' },
-                      { label: 'Outra', icon: '✨' },
+                      { label: 'Low Carb', icon: WheatOff },
+                      { label: 'Cetogênica', icon: EggFried },
+                      { label: 'Jejum Intermitente', icon: Timer },
+                      { label: 'Mediterrânea', icon: Fish },
+                      { label: 'Vegetariana', icon: Salad },
+                      { label: 'Vegana', icon: Sprout },
+                      { label: 'Paleo', icon: Drumstick },
+                      { label: 'Contagem de Calorias', icon: Calculator },
+                      { label: 'Shakes', icon: CupSoda },
+                      { label: 'Outra', icon: Sparkles },
                     ].map(opt => {
                       const selectedSet = new Set(
                         data.dietTypes ? data.dietTypes.split(',').map(s => s.trim()).filter(Boolean) : []
@@ -516,7 +516,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                           }}
                         >
                           <div className="text-center py-2">
-                            <div className="text-xl mb-1">{opt.icon}</div>
+                            <opt.icon className="mx-auto mb-1.5 size-5 text-primary" />
                             <span className="text-sm font-semibold text-foreground">{opt.label}</span>
                           </div>
                         </SelectCard>

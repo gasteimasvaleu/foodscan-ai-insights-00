@@ -1,9 +1,10 @@
+import type { GlassIconName } from "@/components/GlassIcon";
 import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from "react";
 import { CelebrationOverlay } from "@/components/celebration/CelebrationOverlay";
 
 export type CelebrationPayload = {
   type: "badge" | "streak";
-  icon: string;
+  icon: GlassIconName;
   title: string;
   description: string;
 };

@@ -6,7 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { MessageCircle, CheckCircle, XCircle, Bell, Moon, Target, Sparkles } from "lucide-react";
+import { MessageCircle, CheckCircle, XCircle, Bell, Moon, Target, Sparkles, Smartphone } from "lucide-react";
 
 const PREF_ITEMS = [
   { key: "reminders", label: "Lembretes agendados", desc: "Refeições, sono, exercício, etc.", icon: Bell },
@@ -169,7 +169,7 @@ export const WhatsAppSetup = ({ userId }: { userId: string }) => {
         </div>
 
         <div className="bg-muted p-4 rounded-lg space-y-2 text-sm">
-          <h4 className="font-medium">📱 Como usar:</h4>
+          <h4 className="flex items-center gap-2 font-medium"><Smartphone className="size-4 text-primary" />Como usar:</h4>
           <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
             <li>Conecte seu número acima</li>
             <li>Envie "oi" para +1 555 886 8273 no WhatsApp</li>

@@ -1,3 +1,4 @@
+import type { GlassIconName } from "@/components/GlassIcon";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -20,11 +21,11 @@ export interface Venue {
   online_count?: number;
 }
 
-export const VENUE_CATEGORIES: { value: VenueCategory; label: string; emoji: string }[] = [
-  { value: "bar", label: "Bar", emoji: "🍻" },
-  { value: "restaurante", label: "Restaurante", emoji: "🍽️" },
-  { value: "festa", label: "Festa", emoji: "🎉" },
-  { value: "balada", label: "Balada", emoji: "💃" },
+export const VENUE_CATEGORIES: { value: VenueCategory; label: string; icon: GlassIconName }[] = [
+  { value: "bar", label: "Bar", icon: "cerveja" },
+  { value: "restaurante", label: "Restaurante", icon: "registrar-refeicao" },
+  { value: "festa", label: "Festa", icon: "festa" },
+  { value: "balada", label: "Balada", icon: "balada" },
 ];
 
 interface UseVenuesParams {

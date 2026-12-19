@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import type { CelebrationPayload } from "@/contexts/CelebrationContext";
@@ -98,8 +99,8 @@ export function CelebrationOverlay({ payload, onClose }: Props) {
               filter: "blur(8px)",
             }}
           />
-          <div className="absolute inset-2 rounded-full bg-white flex items-center justify-center text-6xl">
-            {payload.icon || "🏆"}
+          <div className="absolute inset-2 rounded-full bg-background flex items-center justify-center">
+            <GlassIcon name={payload.icon} className="size-20" />
           </div>
         </div>
 

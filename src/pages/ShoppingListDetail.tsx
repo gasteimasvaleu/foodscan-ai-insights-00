@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Plus, Share2, Eraser, Pencil, ShoppingCart } from 'lucide-react';
@@ -68,7 +69,7 @@ const ShoppingListDetailPage = () => {
           <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center shadow-bento"><ShoppingCart className="mx-auto h-7 w-7 text-primary/40" /><p className="mt-3 text-sm text-foreground">Lista vazia</p><p className="mt-1 text-xs text-muted-foreground">Toque em “Adicionar item” para começar.</p></div>
         ) : <div className="space-y-2.5">{grouped.map(({ category, items: catItems }) => (
           <section key={category.key} className="rounded-3xl border border-border/60 bg-card px-4 py-3 shadow-bento" aria-labelledby={`category-${category.key}`}>
-            <div className="flex items-center gap-2 border-b border-border/60 pb-2.5"><span aria-hidden="true">{category.emoji}</span><h2 id={`category-${category.key}`} className="text-[13px] font-normal text-primary">{category.label}</h2><span className="ml-auto text-[11px] text-muted-foreground">{catItems.filter(i => i.is_purchased).length}/{catItems.length}</span></div>
+            <div className="flex items-center gap-2 border-b border-border/60 pb-2.5"><GlassIcon name={category.icon} className="-my-1 size-8" /><h2 id={`category-${category.key}`} className="text-[13px] font-normal text-primary">{category.label}</h2><span className="ml-auto text-[11px] text-muted-foreground">{catItems.filter(i => i.is_purchased).length}/{catItems.length}</span></div>
             <div className="divide-y divide-border/60">{catItems.map(item => <ShoppingItemRow key={item.id} item={item} onToggle={v => togglePurchased(item.id, v)} onDelete={() => deleteItem(item.id)} />)}</div>
           </section>
         ))}</div>}

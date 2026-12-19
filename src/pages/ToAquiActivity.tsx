@@ -1,3 +1,4 @@
+import { GlassIcon, type GlassIconName } from "@/components/GlassIcon";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,11 +18,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useVenue } from "@/hooks/useVenues";
 
-const INTERACTIONS: Record<string, { emoji: string; label: string }> = {
-  flirt: { emoji: "💘", label: "Paquera" },
-  drink: { emoji: "🍹", label: "Oferecer drink" },
-  sit_table: { emoji: "🪑", label: "Convidar pra mesa" },
-  pay_bill: { emoji: "💸", label: "Pagar a conta" },
+const INTERACTIONS: Record<string, { icon: GlassIconName; label: string }> = {
+  flirt: { icon: "health", label: "Paquera" },
+  drink: { icon: "suco", label: "Oferecer drink" },
+  sit_table: { icon: "cadeira", label: "Convidar pra mesa" },
+  pay_bill: { icon: "financas", label: "Pagar a conta" },
 };
 
 interface Row {
@@ -185,9 +186,8 @@ export default function ToAquiActivity() {
       toast({ title: "Erro", description: friendly, variant: "destructive" });
       return;
     }
-    const meta = INTERACTIONS[r.type];
     toast({
-      title: `${meta?.emoji ?? "✨"} Retribuído!`,
+      title: "Retribuído!",
       description: "Se rolar match, a conversa privada abre automaticamente.",
     });
   };
@@ -228,7 +228,7 @@ export default function ToAquiActivity() {
           { k: "all", l: "Tudo" },
           { k: "received", l: "Recebidas" },
           { k: "sent", l: "Enviadas" },
-          { k: "matches", l: "Matches 💞" },
+          { k: "matches", l: "Matches" },
         ] as { k: Filter; l: string }[]).map((f) => (
           <button
             key={f.k}
@@ -253,7 +253,7 @@ export default function ToAquiActivity() {
           <div className="text-center text-muted-foreground py-16 px-6">
             <Activity size={40} className="mx-auto mb-2 opacity-40" />
             <p className="text-sm">Nenhuma interação por aqui ainda.</p>
-            <p className="text-xs mt-1">Mande um sinal no chat para começar 💘</p>
+            <p className="text-xs mt-1">Mande um sinal no chat para começar</p>
           </div>
         ) : (
           filtered.map((r) => {
@@ -264,7 +264,7 @@ export default function ToAquiActivity() {
             const name = isAnon
               ? info?.display_alias || "Anônimo"
               : info?.profile_name || "Usuário";
-            const meta = INTERACTIONS[r.type] ?? { emoji: "✨", label: r.type };
+            const meta = INTERACTIONS[r.type] ?? { icon: "to-aqui" as const, label: r.type };
             const matched = !!r.dm_conversation_id;
             return (
               <div
@@ -281,8 +281,9 @@ export default function ToAquiActivity() {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-foreground truncate">
-                    <span className="font-medium">{meta.emoji} {meta.label}</span>
+                  <p className="flex items-center gap-1.5 text-sm text-foreground">
+                    <GlassIcon name={meta.icon} className="size-7" />
+                    <span className="font-medium leading-tight">{meta.label}</span>
                   </p>
                   <p className="text-xs text-muted-foreground truncate">
                     {isSent ? `Você → ${name}` : `${name} → você`} · {timeAgo(r.created_at)}

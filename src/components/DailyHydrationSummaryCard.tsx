@@ -127,7 +127,7 @@ export const DailyHydrationSummaryCard = ({ variant = 'slide' }: DailyHydrationS
       });
       toast.error('Erro ao registrar');
     } else {
-      toast.success(`+${ml}ml registrados 💧`);
+      toast.success(`+${ml}ml registrados`);
     }
   };
 

@@ -244,7 +244,7 @@ export default function WorkoutPlan() {
 
                         {exercise.notes && (
                           <p className="text-xs text-muted-foreground italic">
-                            📝 {exercise.notes}
+                            {exercise.notes}
                           </p>
                         )}
                       </div>

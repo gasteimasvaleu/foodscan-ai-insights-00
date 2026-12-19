@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { PageIcon } from "@/components/PageIcon";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -193,7 +194,7 @@ const ToAquiEditVenue = () => {
         <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-4 shadow-sm border border-[#FD46A1]/30">
           <VenuePhotoHeader
             photoUrl={form.photo_url || null}
-            categoryEmoji={VENUE_CATEGORIES.find((c) => c.value === form.category)?.emoji}
+            categoryIcon={VENUE_CATEGORIES.find((c) => c.value === form.category)?.icon}
             name={form.name}
             uploading={uploading}
             onPickFile={onPickPhoto}
@@ -217,13 +218,14 @@ const ToAquiEditVenue = () => {
                   key={c.value}
                   type="button"
                   onClick={() => setForm({ ...form, category: c.value })}
-                  className={`px-3 py-2 rounded-2xl text-sm transition ${
+                  className={`flex items-center gap-2 px-2 py-1.5 rounded-2xl text-sm transition ${
                     form.category === c.value
                       ? "bg-[#FD46A1] text-white"
                       : "bg-primary/10 text-foreground/85"
                   }`}
                 >
-                  {c.emoji} {c.label}
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background/80"><GlassIcon name={c.icon} className="size-7" /></span>
+                  {c.label}
                 </button>
               ))}
             </div>

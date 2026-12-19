@@ -138,8 +138,9 @@ export function OverviewSection({ content }: OverviewSectionProps) {
                             ))}
                           </ul>
                         </div>
-                        <div className={`p-2 rounded-md border text-xs ${c.color === 'red' ? 'bg-red-500/15 border-red-400/25 text-red-300' : 'bg-amber-500/15 border-amber-400/25 text-amber-300'}`}>
-                          {c.important}
+                        <div className={`flex gap-2 p-2 rounded-md border text-xs ${c.color === 'red' ? 'bg-red-500/15 border-red-400/25 text-red-300' : 'bg-amber-500/15 border-amber-400/25 text-amber-300'}`}>
+                          <AlertTriangle className="size-4 shrink-0" />
+                          <span>{c.important}</span>
                         </div>
                       </div>
                     </AccordionContent>

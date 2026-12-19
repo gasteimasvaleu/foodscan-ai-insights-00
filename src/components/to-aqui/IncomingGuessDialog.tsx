@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Loader2, MessageCircle } from "lucide-react";
+import { Loader2, MessageCircle, Check, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -45,7 +45,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
     if (status === "correct") {
       const dmId = data?.dm_conversation_id;
       toast({
-        title: "🎉 Vocês se descobriram!",
+        title: "Vocês se descobriram!",
         description: "Uma conversa privada foi aberta.",
         action: dmId ? (
           <ToastAction altText="Abrir conversa" onClick={() => navigate(`/comunidade/dm/${dmId}`)}>
@@ -56,7 +56,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
       if (dmId) navigate(`/comunidade/dm/${dmId}`);
 
     } else {
-      toast({ title: "😅 Você marcou como errado", description: "Ninguém saberá o quê foi chutado." });
+      toast({ title: "Você marcou como errado", description: "Ninguém saberá o quê foi chutado." });
     }
     onClose();
   };
@@ -68,7 +68,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
         onPointerDownOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle className="text-[#FD46A1]">🕵️ Alguém acha que sabe quem é você</DialogTitle>
+          <DialogTitle className="text-[#FD46A1]">Alguém acha que sabe quem é você</DialogTitle>
           <DialogDescription>
             <strong>{guess?.senderDisplayName}</strong> chutou:
           </DialogDescription>
@@ -88,14 +88,14 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
             disabled={!!resolving}
             className="flex-1 rounded-full border-white/10"
           >
-            {resolving === "wrong" ? <Loader2 className="w-4 h-4 animate-spin" /> : "😅 Errou"}
+            {resolving === "wrong" ? <Loader2 className="w-4 h-4 animate-spin" /> : <><X className="mr-1.5 size-4" />Errou</>}
           </Button>
           <Button
             onClick={() => resolve("correct")}
             disabled={!!resolving}
             className="flex-1 rounded-full bg-[#FD46A1] hover:bg-[#FD46A1]/90"
           >
-            {resolving === "correct" ? <Loader2 className="w-4 h-4 animate-spin" /> : "✅ Acertou!"}
+            {resolving === "correct" ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Check className="mr-1.5 size-4" />Acertou!</>}
           </Button>
         </div>
       </DialogContent>

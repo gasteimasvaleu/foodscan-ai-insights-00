@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Apple, Coffee, CupSoda, Moon, MoonStar, Utensils } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -39,12 +39,12 @@ const DAYS = [
 ];
 
 const MEAL_TYPES = [
-  { value: "cafe_manha", label: "☕ Café da Manhã" },
-  { value: "lanche_manha", label: "🍎 Lanche da Manhã" },
-  { value: "almoco", label: "🍽️ Almoço" },
-  { value: "lanche_tarde", label: "🥤 Lanche da Tarde" },
-  { value: "jantar", label: "🌙 Jantar" },
-  { value: "ceia", label: "🌜 Ceia" },
+  { value: "cafe_manha", label: "Café da Manhã", icon: Coffee },
+  { value: "lanche_manha", label: "Lanche da Manhã", icon: Apple },
+  { value: "almoco", label: "Almoço", icon: Utensils },
+  { value: "lanche_tarde", label: "Lanche da Tarde", icon: CupSoda },
+  { value: "jantar", label: "Jantar", icon: Moon },
+  { value: "ceia", label: "Ceia", icon: MoonStar },
 ];
 
 export default function MyDiets() {
@@ -186,7 +186,7 @@ export default function MyDiets() {
                   <Card key={group.value} className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
                     <CardHeader className="pl-5">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-base">{group.label}</CardTitle>
+                        <CardTitle className="flex items-center gap-2 text-base"><group.icon className="size-4 text-primary" />{group.label}</CardTitle>
                         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                           <DialogTrigger asChild>
                             <Button

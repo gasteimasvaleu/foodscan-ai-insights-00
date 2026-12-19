@@ -135,7 +135,7 @@ export function CreatePostModal({ open, onOpenChange, userId, onCreated }: Props
         });
         if (error) throw error;
       }
-      toast({ title: "Publicado! 🎉" });
+      toast({ title: "Publicado!" });
       reset();
       onOpenChange(false);
       onCreated();

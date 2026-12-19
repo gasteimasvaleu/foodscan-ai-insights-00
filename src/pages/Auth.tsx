@@ -54,7 +54,7 @@ const Auth = () => {
           if (vipError) {
             console.error('❌ Erro ao ativar VIP:', vipError);
             toast({
-              title: "⚠️ Cadastro feito, mas houve um erro ao ativar o acesso VIP",
+              title: "Cadastro feito, mas houve um erro ao ativar o acesso VIP",
               description: "Entre em contato com o suporte.",
               variant: "destructive",
             });
@@ -65,7 +65,7 @@ const Auth = () => {
       }
 
       toast({
-        title: "✅ Cadastro realizado com sucesso!",
+        title: "Cadastro realizado com sucesso!",
         description: token ? "Seu acesso VIP foi ativado! Baixe o app." : "Agora baixe o app para começar sua jornada.",
       });
 
@@ -162,7 +162,7 @@ const Auth = () => {
               ) : (
                 <div className="flex flex-col items-center gap-5 py-4">
                   <p className="text-center text-muted-foreground">
-                    Agora baixe o app na App Store para começar sua jornada fitness! 💪
+                    Agora baixe o app na App Store para começar sua jornada fitness! 
                   </p>
                   <Button
                     onClick={handleOpenAppStore}

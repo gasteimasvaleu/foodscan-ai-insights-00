@@ -16,7 +16,7 @@ export const NoveltyCard = () => {
       <div className="absolute bottom-0 left-0 right-0 bg-black/55 backdrop-blur-sm px-4 py-3">
         <p className="text-[#FFD1E7] text-xs font-bold uppercase tracking-wider">Prêmio de R$100</p>
         <p className="text-white text-sm leading-snug">
-          Fique em 1º no ranking do Quiz e leve R$100. Bora jogar agora! 🏆
+          Fique em 1º no ranking do Quiz e leve R$100. Bora jogar agora!
         </p>
       </div>
     </Link>

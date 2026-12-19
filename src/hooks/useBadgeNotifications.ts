@@ -1,3 +1,4 @@
+import { badgeIcon } from "@/components/GlassIcon";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCelebration } from "@/contexts/CelebrationContext";
@@ -23,7 +24,7 @@ export function useBadgeNotifications(userId: string | undefined) {
           if (data) {
             triggerCelebration({
               type: "badge",
-              icon: data.icon || "🏆",
+              icon: badgeIcon(data.icon),
               title: data.name,
               description: data.description ?? "",
             });

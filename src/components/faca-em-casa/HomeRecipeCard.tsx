@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Recipe } from "@/types/recipe";
-import { Clock, Users, ChefHat, Flame, Sparkles, Lightbulb, Shuffle, Plus, Loader2 } from "lucide-react";
+import { Clock, Users, ChefHat, Flame, Sparkles, Lightbulb, Shuffle, Plus, Loader2, Beef, Check, Droplet, PiggyBank, Wheat, type LucideIcon } from "lucide-react";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { MealTypeSelector } from "@/components/MealTypeSelector";
@@ -21,6 +21,14 @@ const Section = ({ title, children, icon }: { title: string; children: React.Rea
     </h4>
     {children}
   </div>
+);
+
+const Nutrient = ({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: React.ReactNode }) => (
+  <p className="flex items-center gap-1.5 py-0.5">
+    <Icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+    <span className="sr-only">{label}:</span>
+    {value}
+  </p>
 );
 
 const parseNum = (s?: string): number => {
@@ -174,17 +182,17 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="bg-destructive/10 rounded-lg p-2">
               <p className="font-bold text-destructive mb-1">Original</p>
-              <p>🔥 {comp!.original?.calorias ?? "—"}</p>
-              <p>💪 {comp!.original?.proteinas ?? "—"}</p>
-              <p>🍞 {comp!.original?.carboidratos ?? "—"}</p>
-              {comp!.original?.gorduras && <p>🧈 {comp!.original.gorduras}</p>}
+              <Nutrient icon={Flame} label="Calorias" value={comp!.original?.calorias ?? "—"} />
+              <Nutrient icon={Beef} label="Proteínas" value={comp!.original?.proteinas ?? "—"} />
+              <Nutrient icon={Wheat} label="Carboidratos" value={comp!.original?.carboidratos ?? "—"} />
+              {comp!.original?.gorduras && <Nutrient icon={Droplet} label="Gorduras" value={comp!.original.gorduras} />}
             </div>
             <div className="bg-emerald-500/10 rounded-lg p-2">
               <p className="font-bold text-volt mb-1">Caseiro</p>
-              <p>🔥 {comp!.caseiro?.calorias ?? "—"}</p>
-              <p>💪 {comp!.caseiro?.proteinas ?? "—"}</p>
-              <p>🍞 {comp!.caseiro?.carboidratos ?? "—"}</p>
-              {comp!.caseiro?.gorduras && <p>🧈 {comp!.caseiro.gorduras}</p>}
+              <Nutrient icon={Flame} label="Calorias" value={comp!.caseiro?.calorias ?? "—"} />
+              <Nutrient icon={Beef} label="Proteínas" value={comp!.caseiro?.proteinas ?? "—"} />
+              <Nutrient icon={Wheat} label="Carboidratos" value={comp!.caseiro?.carboidratos ?? "—"} />
+              {comp!.caseiro?.gorduras && <Nutrient icon={Droplet} label="Gorduras" value={comp!.caseiro.gorduras} />}
             </div>
           </div>
         </Section>
@@ -195,14 +203,15 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
           <ul className="space-y-1 mb-2">
             {versaoBeneficios.map((b, i) => (
               <li key={i} className="text-sm flex gap-2">
-                <span className="text-primary">✓</span>
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                 <span>{b}</span>
               </li>
             ))}
           </ul>
           {versao?.economiaEstimada && (
-            <p className="text-xs text-volt bg-volt/15 rounded-lg p-2 font-medium">
-              💰 {versao.economiaEstimada}
+            <p className="flex items-center gap-1.5 text-xs text-volt bg-volt/15 rounded-lg p-2 font-medium">
+              <PiggyBank className="size-4 shrink-0" />
+              {versao.economiaEstimada}
             </p>
           )}
         </Section>

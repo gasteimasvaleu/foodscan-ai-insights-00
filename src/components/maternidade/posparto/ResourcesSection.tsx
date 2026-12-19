@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Phone, ExternalLink } from 'lucide-react';
+import { Phone, ExternalLink, Siren } from 'lucide-react';
 
 interface ResourcesSectionProps {
   content: {
@@ -26,7 +26,7 @@ export function ResourcesSection({ content }: ResourcesSectionProps) {
 
       <Card className="border-2 border-red-400/25 bg-red-500/15">
         <CardHeader>
-          <CardTitle className="text-base text-red-300 font-semibold">{content.emergency.title}</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base text-red-300 font-semibold"><Siren className="size-5 shrink-0" />{content.emergency.title}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">

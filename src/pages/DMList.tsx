@@ -73,7 +73,7 @@ export default function DMList() {
           user_b: c.user_b,
           last_message_at: c.last_message_at,
           other: profMap.get(otherId) || null,
-          lastMessage: lastMsg?.content || (lastMsg?.image_url ? "📷 Foto" : ""),
+          lastMessage: lastMsg?.content || (lastMsg?.image_url ? "Foto" : ""),
           unreadCount: unread || 0,
         };
       })

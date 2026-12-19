@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, MessageCircle, Utensils, ShieldCheck, Check } from "lucide-react";
@@ -83,7 +84,6 @@ const ToAquiVenue = () => {
               </button>
               {cat && (
                 <span className="absolute top-3 right-3 text-xs px-3 py-1 rounded-full bg-white/80 backdrop-blur-md text-[#FD46A1] font-medium flex items-center gap-1">
-                  <span>{cat.emoji}</span>
                   {cat.label}
                 </span>
               )}
@@ -95,7 +95,7 @@ const ToAquiVenue = () => {
                   {venue.photo_url ? (
                     <img src={venue.photo_url} alt={venue.name} className="w-full h-full object-cover" />
                   ) : (
-                    cat?.emoji ?? venue.name?.[0]?.toUpperCase() ?? "📍"
+                    <GlassIcon name={cat?.icon ?? "to-aqui"} className="size-12" />
                   )}
                 </div>
                 <Button
@@ -125,7 +125,7 @@ const ToAquiVenue = () => {
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Local</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl p-3 text-center">
-                  <div className="text-base leading-none mb-1">{cat?.emoji ?? "📍"}</div>
+                  <GlassIcon name={cat?.icon ?? "to-aqui"} className="mx-auto -mt-1 mb-0.5 size-7" />
                   <p className="text-xs font-semibold text-foreground truncate">{cat?.label ?? "—"}</p>
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Tipo</p>
                 </div>

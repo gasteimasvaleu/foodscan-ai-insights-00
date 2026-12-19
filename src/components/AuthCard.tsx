@@ -114,7 +114,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
         ? await upsertSubscriptionFromCustomerInfo(user.id, user.email || '', customerInfo)
         : { success: false, subscription_end: null };
       if (res.success) {
-        toast({ title: '✅ Compra restaurada!', description: 'Sua assinatura está ativa.' });
+        toast({ title: 'Compra restaurada!', description: 'Sua assinatura está ativa.' });
         forceSubscriptionActive(res.subscription_end ?? null);
       } else {
         toast({

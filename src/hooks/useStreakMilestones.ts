@@ -26,7 +26,7 @@ export function useStreakMilestones(userId: string | undefined) {
       if (newStreak > prev && MILESTONES.includes(newStreak)) {
         triggerCelebration({
           type: "streak",
-          icon: "🔥",
+          icon: "chama",
           title: `Sequência de ${newStreak} dias!`,
           description: "Continue assim, você está pegando fogo!",
         });

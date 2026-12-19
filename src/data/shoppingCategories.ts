@@ -1,21 +1,25 @@
+import type { GlassIconName } from "@/components/GlassIcon";
+
 export interface ShoppingCategory {
   key: string;
   label: string;
+  /** Só para o texto compartilhado; na tela usa-se `icon`. */
   emoji: string;
+  icon: GlassIconName;
   order: number;
 }
 
 export const SHOPPING_CATEGORIES: ShoppingCategory[] = [
-  { key: "hortifruti", label: "Hortifrúti", emoji: "🥦", order: 1 },
-  { key: "carnes", label: "Carnes e Aves", emoji: "🥩", order: 2 },
-  { key: "laticinios", label: "Laticínios e Ovos", emoji: "🥛", order: 3 },
-  { key: "padaria", label: "Padaria", emoji: "🥖", order: 4 },
-  { key: "mercearia", label: "Mercearia", emoji: "🍝", order: 5 },
-  { key: "congelados", label: "Congelados", emoji: "🧊", order: 6 },
-  { key: "bebidas", label: "Bebidas", emoji: "🥤", order: 7 },
-  { key: "limpeza", label: "Limpeza", emoji: "🧽", order: 8 },
-  { key: "higiene", label: "Higiene", emoji: "🧴", order: 9 },
-  { key: "outros", label: "Outros", emoji: "🛒", order: 99 },
+  { key: "hortifruti", label: "Hortifrúti", emoji: "🥦", icon: "alimentos", order: 1 },
+  { key: "carnes", label: "Carnes e Aves", emoji: "🥩", icon: "carne", order: 2 },
+  { key: "laticinios", label: "Laticínios e Ovos", emoji: "🥛", icon: "leite", order: 3 },
+  { key: "padaria", label: "Padaria", emoji: "🥖", icon: "pao", order: 4 },
+  { key: "mercearia", label: "Mercearia", emoji: "🍝", icon: "macarrao", order: 5 },
+  { key: "congelados", label: "Congelados", emoji: "🧊", icon: "congelados", order: 6 },
+  { key: "bebidas", label: "Bebidas", emoji: "🥤", icon: "lata", order: 7 },
+  { key: "limpeza", label: "Limpeza", emoji: "🧽", icon: "limpeza", order: 8 },
+  { key: "higiene", label: "Higiene", emoji: "🧴", icon: "higiene", order: 9 },
+  { key: "outros", label: "Outros", emoji: "🛒", icon: "lista-compras", order: 99 },
 ];
 
 export const SHOPPING_UNITS = [

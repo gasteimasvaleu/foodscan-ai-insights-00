@@ -1,3 +1,4 @@
+import { GlassIcon, badgeIcon } from "@/components/GlassIcon";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -112,7 +113,7 @@ export default function Conquistas() {
                 return (
                   <article key={b.id} className={`rounded-3xl border bg-card p-3.5 text-left shadow-bento ${isUnlocked ? 'border-primary/30' : 'border-border/60'}`}>
                     <div className="flex items-start justify-between gap-2">
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-2xl ${isUnlocked ? 'bg-primary/10' : 'bg-muted grayscale opacity-50'}`}>{b.icon}</div>
+                      <div className={`flex size-12 items-center justify-center rounded-xl ${isUnlocked ? 'bg-primary/10' : 'bg-muted grayscale opacity-50'}`}><GlassIcon name={badgeIcon(b.icon)} className="size-10" /></div>
                       {isUnlocked && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-3 w-3" /></span>}
                     </div>
                     <h3 className="mt-3 line-clamp-1 text-[13px] font-medium text-foreground">{b.name}</h3>

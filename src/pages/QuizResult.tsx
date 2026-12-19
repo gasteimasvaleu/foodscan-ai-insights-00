@@ -170,7 +170,7 @@ export default function QuizResult() {
             <div className="pt-4 mt-4 border-t border-white/10">
               <p className="text-[13px] leading-relaxed text-muted-foreground font-medium">
                 {attempt.is_perfect
-                  ? <>Pontuação perfeita! Você dominou o tema 🏆</>
+                  ? <>Pontuação perfeita! Você dominou o tema</>
                   : progress >= 70
                     ? <>Ótimo desempenho — continue jogando para subir no <span className="text-[#FD46A1] font-bold">ranking</span>!</>
                     : <>Bom começo! Tente outro quiz para somar mais pontos.</>}

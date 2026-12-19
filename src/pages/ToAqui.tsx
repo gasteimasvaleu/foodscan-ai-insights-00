@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, MapPin, Users, Crown, ChevronRight, ListFilter } from 'lucide-react';
@@ -33,7 +34,7 @@ const ToAqui = () => {
 
   const canManage = isPro || isAdmin;
   const currentCat = VENUE_CATEGORIES.find(c => c.value === category);
-  const currentLabel = currentCat ? `${currentCat.emoji} ${currentCat.label}` : 'Todas as categorias';
+  const currentLabel = currentCat ? currentCat.label : 'Todas as categorias';
 
   return (
     <div className="min-h-screen bg-background pb-28">
@@ -67,7 +68,7 @@ const ToAqui = () => {
         <Drawer open={isCategoryDrawerOpen} onOpenChange={setIsCategoryDrawerOpen}>
           <DrawerContent className="mx-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-md rounded-t-2xl border-2 border-primary bg-popover px-4 pb-4 shadow-xl backdrop-blur-md">
             <DrawerHeader className="px-0 pb-2 pt-3 text-center"><DrawerTitle className="text-base font-semibold">Selecionar categoria</DrawerTitle></DrawerHeader>
-            <WheelPicker value={pendingCategory} onChange={setPendingCategory} options={[{ value: ALL_VALUE, label: 'Todas as categorias' }, ...VENUE_CATEGORIES.map(c => ({ value: c.value, label: `${c.emoji} ${c.label}` }))]} visibleItems={5} itemHeight={44} />
+            <WheelPicker value={pendingCategory} onChange={setPendingCategory} options={[{ value: ALL_VALUE, label: 'Todas as categorias' }, ...VENUE_CATEGORIES.map(c => ({ value: c.value, label: c.label }))]} visibleItems={5} itemHeight={44} />
             <DrawerFooter className="flex-row gap-2 px-0 pt-4 sm:flex-row">
               <Button type="button" variant="outline" className="h-10 flex-1 rounded-full" onClick={() => setIsCategoryDrawerOpen(false)}>Cancelar</Button>
               <Button type="button" className="h-10 flex-1 rounded-full" onClick={() => { setCategory(pendingCategory === ALL_VALUE ? null : pendingCategory as VenueCategory); setIsCategoryDrawerOpen(false); }}>Confirmar</Button>
@@ -92,7 +93,7 @@ const ToAqui = () => {
                 <li key={v.id}>
                   <Link to={`/to-aqui/venue/${v.id}`} className="flex items-center gap-3 rounded-3xl border border-border/60 bg-card p-3 shadow-bento transition-transform duration-200 active:scale-[0.99]">
                     <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 text-2xl">
-                      {v.photo_url ? <img src={v.photo_url} alt={v.name} className="h-full w-full object-cover" loading="lazy" /> : cat?.emoji ?? '📍'}
+                      {v.photo_url ? <img src={v.photo_url} alt={v.name} className="h-full w-full object-cover" loading="lazy" /> : <GlassIcon name={cat?.icon ?? 'to-aqui'} className="size-14" />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">

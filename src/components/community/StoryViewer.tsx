@@ -133,7 +133,7 @@ export function StoryViewer({ groups, startIndex, currentUserId, onClose }: Prop
       await supabase.from("dm_messages").insert({
         conversation_id: convId as string,
         sender_id: currentUserId,
-        content: `↩️ Resposta ao story: ${reply.trim()}`,
+        content: `Resposta ao story: ${reply.trim()}`,
       });
       setReply("");
       onClose();

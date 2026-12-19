@@ -23,7 +23,7 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "2 ovos cozidos (apenas as claras) + folhas à vontade",
       dinner: "Salada de alface, pepino e salsão à vontade"
     },
-    motivationalMessage: "O primeiro passo é sempre o mais difícil. Você está aqui! 💪"
+    motivationalMessage: "O primeiro passo é sempre o mais difícil. Você está aqui!"
   },
   {
     summary: "Segundo dia. Seu corpo está se adaptando.",
@@ -32,7 +32,7 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "1 bife grande (sem gordura) + salada de frutas (sem banana, manga e abacate)",
       dinner: "Presunto à vontade"
     },
-    motivationalMessage: "Seu corpo está se adaptando. Mantenha o foco! 🌟"
+    motivationalMessage: "Seu corpo está se adaptando. Mantenha o foco!"
   },
   {
     summary: "Terceiro dia de força. Continue firme!",
@@ -41,7 +41,7 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "2 ovos cozidos (apenas as claras) + salada de vagem + 2 torradas",
       dinner: "Presunto + salada de alface, pepino e salsão à vontade"
     },
-    motivationalMessage: "Três dias de força! A disciplina está crescendo. ✨"
+    motivationalMessage: "Três dias de força! A disciplina está crescendo."
   },
   {
     summary: "Quarto dia. Novos hábitos sendo criados.",
@@ -50,7 +50,7 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "1 ovo cozido (sem a gema) + 1 cenoura + queijo minas à vontade",
       dinner: "Salada de frutas (sem creme de leite ou leite condensado) + iogurte natural"
     },
-    motivationalMessage: "Você está criando novos hábitos. Continue firme! 💫"
+    motivationalMessage: "Você está criando novos hábitos. Continue firme!"
   },
   {
     summary: "Metade da primeira semana!",
@@ -59,7 +59,7 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "Frango grelhado à vontade",
       dinner: "2 ovos cozidos (apenas a clara) + 1 cenoura"
     },
-    motivationalMessage: "Metade da semana! Olha o quanto você já caminhou! 🎯"
+    motivationalMessage: "Metade da semana! Olha o quanto você já caminhou!"
   },
   {
     summary: "Sexto dia. Você é mais forte do que pensa!",
@@ -68,16 +68,16 @@ const baseDays: Omit<DayData, 'day' | 'title'>[] = [
       lunch: "Filé de peixe + tomate à vontade",
       dinner: "2 ovos cozidos (apenas a clara) + 1 cenoura"
     },
-    motivationalMessage: "Quase uma semana completa. Você é mais forte do que pensa! ⭐"
+    motivationalMessage: "Quase uma semana completa. Você é mais forte do que pensa!"
   },
   {
-    summary: "UMA SEMANA COMPLETA! Parabéns! 🎉",
+    summary: "UMA SEMANA COMPLETA! Parabéns!",
     menu: {
       breakfast: "Café com limão",
       lunch: "Bife grelhado + frutas à vontade",
       dinner: "Livre (exceto bebidas alcoólicas e doces)"
     },
-    motivationalMessage: "UMA SEMANA! Parabéns pela primeira conquista! 🏆"
+    motivationalMessage: "UMA SEMANA! Parabéns pela primeira conquista!"
   }
 ];
 
@@ -95,17 +95,17 @@ const dayTitles = [
   "Força Interior",
   "Quase Lá",
   "Véspera da Vitória",
-  "VOCÊ CONSEGUIU! 🎉"
+  "VOCÊ CONSEGUIU!"
 ];
 
 const week2Messages = [
-  "Segunda semana começando! Você está arrasando! 💪",
-  "A persistência é a chave. Continue! 🌈",
-  "Reta final à vista! Faltam só 4 dias! 🎯",
-  "Sua determinação é inspiradora! ⭐",
-  "Faltam 2 dias! Você consegue! 🔥",
-  "Amanhã é o grande dia! Força total! 💫",
-  "VOCÊ CONSEGUIU! 14 DIAS DE DEDICAÇÃO! 🏆🎉✨"
+  "Segunda semana começando! Você está arrasando!",
+  "A persistência é a chave. Continue!",
+  "Reta final à vista! Faltam só 4 dias!",
+  "Sua determinação é inspiradora!",
+  "Faltam 2 dias! Você consegue!",
+  "Amanhã é o grande dia! Força total!",
+  "VOCÊ CONSEGUIU! 14 DIAS DE DEDICAÇÃO!"
 ];
 
 export const challengeData: DayData[] = Array.from({ length: 14 }, (_, i) => {
@@ -131,20 +131,20 @@ export const achievements = [
     name: 'Primeiro Passo',
     description: 'Completou o Dia 1',
     dayRequired: 1,
-    icon: '🌱'
+    icon: 'broto' as const
   },
   {
     id: 'day7',
     name: 'Uma Semana Forte',
     description: 'Completou 7 dias',
     dayRequired: 7,
-    icon: '🏅'
+    icon: 'medalha' as const
   },
   {
     id: 'day14',
     name: 'Campeã do Desafio',
     description: 'Completou todos os 14 dias',
     dayRequired: 14,
-    icon: '🏆'
+    icon: 'conquistas' as const
   }
 ];

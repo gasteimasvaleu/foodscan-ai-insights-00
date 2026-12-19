@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -126,7 +127,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
               <SelectContent>
                 {SHOPPING_CATEGORIES.map((c) => (
                   <SelectItem key={c.key} value={c.key}>
-                    {c.emoji} {c.label}
+                    <span className="flex items-center gap-2"><GlassIcon name={c.icon} className="size-7" />{c.label}</span>
                   </SelectItem>
                 ))}
               </SelectContent>

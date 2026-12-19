@@ -49,8 +49,8 @@ export const BabyChecklist = () => {
         </div>
         <Progress value={progress} className="h-2.5" />
         <div className="flex justify-between text-[10px] text-muted-foreground">
-          <span>✓ {tool.purchased}: {done}</span>
-          <span>○ {tool.remaining}: {total - done}</span>
+          <span>{tool.purchased}: {done}</span>
+          <span>{tool.remaining}: {total - done}</span>
         </div>
       </div>
 

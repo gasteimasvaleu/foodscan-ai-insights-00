@@ -91,7 +91,7 @@ const AdminBanners = () => {
 
       if (insertError) throw insertError;
 
-      toast({ title: '✅ Banner adicionado!' });
+      toast({ title: 'Banner adicionado!' });
       fetchBanners();
     } catch (err: any) {
       toast({ title: 'Erro ao enviar', description: err.message, variant: 'destructive' });

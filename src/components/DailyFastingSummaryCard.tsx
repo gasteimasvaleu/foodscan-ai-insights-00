@@ -114,7 +114,7 @@ export const DailyFastingSummaryCard = ({ variant = 'slide' }: DailyFastingSumma
     setTargetHours(p.hours);
     setProtocol(p.label);
     setElapsedHours(0);
-    toast.success(`Jejum ${p.label} iniciado 🔥`);
+    toast.success(`Jejum ${p.label} iniciado`);
   };
 
   const stopFast = async (e: React.MouseEvent) => {
@@ -133,7 +133,7 @@ export const DailyFastingSummaryCard = ({ variant = 'slide' }: DailyFastingSumma
     setIsFasting(false);
     setActiveId(null);
     setElapsedHours(0);
-    toast.success('Jejum encerrado ✨');
+    toast.success('Jejum encerrado');
   };
 
   if (isBento) {

@@ -103,7 +103,7 @@ export const MealsList = ({ meals, onRefresh, onClearMeals, onAddMeal }: MealsLi
       ) : (
         <div className="mt-2">
           {sortedTypes.map((type) => {
-            const info = MEAL_TYPE_MAP[type] || { emoji: '🍴', label: 'Outro' };
+            const info = MEAL_TYPE_MAP[type] || { label: 'Outro' };
             const typeMeals = groupedMeals[type];
             return (
               <div key={type} className="mt-3 first:mt-2">

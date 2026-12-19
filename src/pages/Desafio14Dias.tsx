@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { PrivateImage } from "@/components/PrivateImage";
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -86,7 +87,7 @@ export default function Desafio14Dias() {
       setSelectedDay(null);
       setInitWeight("");
       setMotivation("");
-      toast.success("Desafio resetado! Comece de novo 💪");
+      toast.success("Desafio resetado! Comece de novo");
     } catch (e) {
       toast.error("Erro ao resetar");
     } finally {
@@ -150,7 +151,7 @@ export default function Desafio14Dias() {
       { user_id: user!.id, current_day: 1, start_date: new Date().toISOString() },
       { onConflict: "user_id" },
     );
-    toast.success("Bora começar! 💪");
+    toast.success("Bora começar!");
     void loadAll();
   }
 
@@ -338,7 +339,7 @@ export default function Desafio14Dias() {
           </div>
           <Progress value={percent} className="h-2 bg-white/[0.07]" />
           <p className="text-sm text-foreground/70 mt-3">
-            {completedCount === 14 ? "Você concluiu o desafio! 🏆" : `Faltam ${14 - completedCount} dias`}
+            {completedCount === 14 ? "Você concluiu o desafio!" : `Faltam ${14 - completedCount} dias`}
           </p>
         </Card>
 
@@ -351,19 +352,19 @@ export default function Desafio14Dias() {
 
               <div className="flex items-center justify-between mb-4 relative">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center">
-                    <Scale size={16} className="text-[#FD46A1]" />
+                  <div className="w-8 h-8 rounded-full bg-black/25 flex items-center justify-center">
+                    <Scale size={16} className="text-white" />
                   </div>
-                  <p className="text-base text-foreground/80">Peso atual</p>
+                  <p className="text-base text-white">Peso atual</p>
                 </div>
                 {(() => {
                   const Icon = delta < 0 ? TrendingDown : delta > 0 ? TrendingUp : Minus;
                   const color =
                     delta < 0
-                      ? "bg-volt/15 text-volt"
+                      ? "bg-black/40 text-volt"
                       : delta > 0
-                      ? "bg-orange-500/15 text-orange-300"
-                      : "bg-muted text-muted-foreground";
+                      ? "bg-black/40 text-orange-300"
+                      : "bg-black/40 text-white";
                   return (
                     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${color}`}>
                       <Icon size={12} />
@@ -375,18 +376,18 @@ export default function Desafio14Dias() {
               </div>
 
               <div className="flex items-baseline gap-1.5 relative">
-                <span className="text-3xl font-semibold text-[#FD46A1] leading-none tracking-tight">
+                <span className="text-3xl font-semibold text-white leading-none tracking-tight">
                   {lastWeight?.toFixed(1)}
                 </span>
-                <span className="text-base font-semibold text-[#FD46A1]/70">kg</span>
+                <span className="text-base font-semibold text-white/85">kg</span>
               </div>
 
               <div className="mt-3 flex items-center justify-between text-xs relative">
-                <span className="text-muted-foreground">
-                  Inicial <span className="font-medium text-foreground/70">{profile.initial_weight.toFixed(1)} kg</span>
+                <span className="text-white/85">
+                  Inicial <span className="font-medium text-white">{profile.initial_weight.toFixed(1)} kg</span>
                 </span>
                 {weights.length > 0 && (
-                  <span className="text-muted-foreground">
+                  <span className="text-white/85">
                     {weights.length} {weights.length === 1 ? "registro" : "registros"}
                   </span>
                 )}
@@ -406,7 +407,7 @@ export default function Desafio14Dias() {
                   key={a.id}
                   className={`rounded-2xl p-3 text-center ${earned ? "bg-primary/15" : "bg-muted opacity-50"}`}
                 >
-                  <div className="text-2xl">{a.icon}</div>
+                  <GlassIcon name={a.icon} className={`mx-auto size-12 ${earned ? "" : "grayscale"}`} />
                   <p className="text-xs mt-1 font-medium">{a.name}</p>
                 </div>
               );
@@ -570,7 +571,7 @@ function DayView({
           { user_id: userId, current_day: Math.min(day + 1, 14), is_completed: day === 14 },
           { onConflict: "user_id" },
         );
-        toast.success(day === 14 ? "Você concluiu o desafio! 🏆" : `Dia ${day} concluído! Próximo desbloqueado 🎉`);
+        toast.success(day === 14 ? "Você concluiu o desafio!" : `Dia ${day} concluído! Próximo desbloqueado`);
       } else {
         toast.success("Salvo");
       }

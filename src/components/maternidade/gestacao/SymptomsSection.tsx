@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Check } from 'lucide-react';
 import pregnancy from '@/data/maternidade/pregnancy-pt.json';
 
 export const SymptomsSection = () => {
@@ -24,7 +24,7 @@ export const SymptomsSection = () => {
                     key={ti}
                     className="text-xs text-foreground/85 bg-white/[0.07] backdrop-blur-md rounded-xl p-2 flex gap-2"
                   >
-                    <span className="text-volt font-bold">✓</span>
+                    <Check className="size-4 shrink-0 text-volt" />
                     <span>{t}</span>
                   </li>
                 ))}

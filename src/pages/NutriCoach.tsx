@@ -24,7 +24,7 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/nutri-coach-
 
 const WELCOME_MESSAGE: Message = {
   role: 'assistant',
-  content: 'Olá! 👋 Eu sou o **NutriCoach**, seu assistente de nutrição e treinos! 💪🥗\n\nPosso te ajudar com:\n- 🍽️ Dicas de alimentação e dietas\n- 🏋️‍♂️ Planejamento de treinos\n- 📊 Contagem de macros e calorias\n- 💊 Orientações sobre suplementação\n\nComo posso te ajudar hoje?',
+  content: 'Olá! Eu sou o **NutriCoach**, seu assistente de nutrição e treinos! \n\nPosso te ajudar com:\n- Dicas de alimentação e dietas\n- Planejamento de treinos\n- Contagem de macros e calorias\n- Orientações sobre suplementação\n\nComo posso te ajudar hoje?',
 };
 
 async function streamChat({

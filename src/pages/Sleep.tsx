@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Moon, Star, TrendingUp, Flame, Clock, Plus, Trash2, MessageCircle } from 'lucide-react';
+import { Thermometer, Smartphone, Wind, Coffee, BedDouble, CloudMoon, Activity, Brain, Sparkles, RefreshCw, Banana, Pizza, Wine, Droplets, Zap, PersonStanding, BatteryCharging, Frown, Footprints, Stethoscope, Baby, Backpack, GraduationCap, User, Glasses, Ban, Repeat, type LucideIcon } from 'lucide-react';
 import { format, subDays, startOfDay, differenceInMinutes } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Navbar } from '@/components/Navbar';
@@ -38,6 +39,13 @@ const TAG_OPTIONS = [
   { label: 'Dormiu rápido', value: 'dormiu_rapido' },
 ];
 
+const SleepTip = ({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) => (
+  <div className="flex gap-2">
+    <Icon className="mt-px size-4 shrink-0 text-primary" aria-hidden />
+    <p><strong className="text-foreground">{title}:</strong> {children}</p>
+  </div>
+);
+
 const Sleep = () => {
   const { user } = useAuth();
   const [records, setRecords] = useState<any[]>([]);
@@ -60,11 +68,11 @@ const Sleep = () => {
   const [hasWhatsApp, setHasWhatsApp] = useState<boolean | null>(null);
 
   const MOTIVATIONAL_CATEGORIES = [
-    { key: 'gratidao', label: 'Gratidão', emoji: '🙏' },
-    { key: 'energia', label: 'Energia', emoji: '⚡' },
-    { key: 'saude', label: 'Saúde', emoji: '💚' },
-    { key: 'foco', label: 'Foco', emoji: '🎯' },
-    { key: 'superacao', label: 'Superação', emoji: '🔥' },
+    { key: 'gratidao', label: 'Gratidão' },
+    { key: 'energia', label: 'Energia' },
+    { key: 'saude', label: 'Saúde' },
+    { key: 'foco', label: 'Foco' },
+    { key: 'superacao', label: 'Superação' },
   ];
 
   const fetchData = useCallback(async () => {
@@ -151,7 +159,7 @@ const Sleep = () => {
       return;
     }
     setMotivationalCategory(category);
-    toast.success(category ? 'Mensagem motivacional ativada! 🌅' : 'Mensagem motivacional desativada');
+    toast.success(category ? 'Mensagem motivacional ativada!' : 'Mensagem motivacional desativada');
   };
 
   const handleSave = async () => {
@@ -429,12 +437,12 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><Lightbulb className="h-4 w-4 text-yellow-400" /> Dicas para Dormir Melhor</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">🌙 Rotina consistente:</strong> Durma e acorde nos mesmos horários, inclusive nos finais de semana. Isso regula seu relógio biológico.</p>
-                  <p><strong className="text-foreground">🌡️ Ambiente ideal:</strong> Quarto escuro, silencioso e fresco (18-22°C). Use cortinas blackout e tampões de ouvido se necessário.</p>
-                  <p><strong className="text-foreground">📱 Luz azul:</strong> Evite telas pelo menos 1h antes de dormir. A luz azul suprime a melatonina e atrasa o sono.</p>
-                  <p><strong className="text-foreground">🧘 Relaxamento:</strong> Técnicas como respiração 4-7-8 (inspire 4s, segure 7s, expire 8s) ajudam a desacelerar o corpo.</p>
-                  <p><strong className="text-foreground">☕ Cafeína:</strong> Evite café, chá preto e energéticos pelo menos 6h antes de dormir. A meia-vida da cafeína é de ~5 horas.</p>
-                  <p><strong className="text-foreground">🛏️ Cama = sono:</strong> Use a cama apenas para dormir. Evite trabalhar, comer ou assistir TV nela.</p>
+                  <SleepTip icon={Moon} title="Rotina consistente">Durma e acorde nos mesmos horários, inclusive nos finais de semana. Isso regula seu relógio biológico.</SleepTip>
+                  <SleepTip icon={Thermometer} title="Ambiente ideal">Quarto escuro, silencioso e fresco (18-22°C). Use cortinas blackout e tampões de ouvido se necessário.</SleepTip>
+                  <SleepTip icon={Smartphone} title="Luz azul">Evite telas pelo menos 1h antes de dormir. A luz azul suprime a melatonina e atrasa o sono.</SleepTip>
+                  <SleepTip icon={Wind} title="Relaxamento">Técnicas como respiração 4-7-8 (inspire 4s, segure 7s, expire 8s) ajudam a desacelerar o corpo.</SleepTip>
+                  <SleepTip icon={Coffee} title="Cafeína">Evite café, chá preto e energéticos pelo menos 6h antes de dormir. A meia-vida da cafeína é de ~5 horas.</SleepTip>
+                  <SleepTip icon={BedDouble} title="Cama = sono">Use a cama apenas para dormir. Evite trabalhar, comer ou assistir TV nela.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 
@@ -444,11 +452,11 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><Moon className="h-4 w-4 text-indigo-400" /> Fases do Sono</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">💤 N1 — Sono Leve:</strong> Transição entre vigília e sono. Dura 5-10 min. Fácil de acordar.</p>
-                  <p><strong className="text-foreground">😴 N2 — Sono Moderado:</strong> Frequência cardíaca e temperatura caem. Representa ~50% do sono total. Consolida memórias motoras.</p>
-                  <p><strong className="text-foreground">🧠 N3 — Sono Profundo:</strong> Fase mais restauradora. O corpo libera hormônio do crescimento (GH), repara tecidos e fortalece o sistema imunológico. Difícil de acordar.</p>
-                  <p><strong className="text-foreground">🌈 REM — Sono dos Sonhos:</strong> O cérebro está muito ativo (quase como acordado). Consolida memórias emocionais e aprendizado. Ocorre em ciclos cada vez mais longos durante a noite.</p>
-                  <p><strong className="text-foreground">🔄 Ciclos de 90 min:</strong> Uma noite completa tem 4-6 ciclos. Acordar entre ciclos (e não no meio) faz você se sentir mais descansado.</p>
+                  <SleepTip icon={CloudMoon} title="N1 — Sono Leve">Transição entre vigília e sono. Dura 5-10 min. Fácil de acordar.</SleepTip>
+                  <SleepTip icon={Activity} title="N2 — Sono Moderado">Frequência cardíaca e temperatura caem. Representa ~50% do sono total. Consolida memórias motoras.</SleepTip>
+                  <SleepTip icon={Brain} title="N3 — Sono Profundo">Fase mais restauradora. O corpo libera hormônio do crescimento (GH), repara tecidos e fortalece o sistema imunológico. Difícil de acordar.</SleepTip>
+                  <SleepTip icon={Sparkles} title="REM — Sono dos Sonhos">O cérebro está muito ativo (quase como acordado). Consolida memórias emocionais e aprendizado. Ocorre em ciclos cada vez mais longos durante a noite.</SleepTip>
+                  <SleepTip icon={RefreshCw} title="Ciclos de 90 min">Uma noite completa tem 4-6 ciclos. Acordar entre ciclos (e não no meio) faz você se sentir mais descansado.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 
@@ -458,12 +466,12 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><Apple className="h-4 w-4 text-volt" /> Sono e Dieta</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">🍌 Alimentos que ajudam:</strong> Banana, kiwi, cereja, leite morno, aveia e castanhas contêm triptofano e magnésio, precursores da melatonina.</p>
-                  <p><strong className="text-foreground">🍕 Alimentos que atrapalham:</strong> Comidas gordurosas, picantes ou muito açucaradas antes de dormir podem causar refluxo e dificultar o sono profundo.</p>
-                  <p><strong className="text-foreground">⏰ Última refeição:</strong> Ideal jantar 2-3h antes de deitar. Refeições pesadas próximas ao sono sobrecarregam a digestão.</p>
-                  <p><strong className="text-foreground">🍷 Álcool:</strong> Embora dê sonolência, o álcool fragmenta o sono REM e reduz a qualidade geral. Você pode "dormir" mas não descansa.</p>
-                  <p><strong className="text-foreground">💧 Hidratação:</strong> Evite beber muita água antes de dormir para não acordar para ir ao banheiro. Hidrate-se bem durante o dia.</p>
-                  <p><strong className="text-foreground">⚡ Sono ruim engorda:</strong> Dormir menos de 6h aumenta a grelina (fome) e reduz a leptina (saciedade), levando a excessos alimentares no dia seguinte.</p>
+                  <SleepTip icon={Banana} title="Alimentos que ajudam">Banana, kiwi, cereja, leite morno, aveia e castanhas contêm triptofano e magnésio, precursores da melatonina.</SleepTip>
+                  <SleepTip icon={Pizza} title="Alimentos que atrapalham">Comidas gordurosas, picantes ou muito açucaradas antes de dormir podem causar refluxo e dificultar o sono profundo.</SleepTip>
+                  <SleepTip icon={Clock} title="Última refeição">Ideal jantar 2-3h antes de deitar. Refeições pesadas próximas ao sono sobrecarregam a digestão.</SleepTip>
+                  <SleepTip icon={Wine} title="Álcool">Embora dê sonolência, o álcool fragmenta o sono REM e reduz a qualidade geral. Você pode "dormir" mas não descansa.</SleepTip>
+                  <SleepTip icon={Droplets} title="Hidratação">Evite beber muita água antes de dormir para não acordar para ir ao banheiro. Hidrate-se bem durante o dia.</SleepTip>
+                  <SleepTip icon={Zap} title="Sono ruim engorda">Dormir menos de 6h aumenta a grelina (fome) e reduz a leptina (saciedade), levando a excessos alimentares no dia seguinte.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 
@@ -473,11 +481,11 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><Dumbbell className="h-4 w-4 text-orange-400" /> Sono e Exercício Físico</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">💪 Exercício melhora o sono:</strong> Atividade física regular aumenta o tempo de sono profundo (N3) e reduz o tempo para pegar no sono.</p>
-                  <p><strong className="text-foreground">🕐 Melhor horário:</strong> Exercícios de manhã ou à tarde são ideais. Treinos intensos até 2-3h antes de dormir podem dificultar o sono por elevar cortisol e adrenalina.</p>
-                  <p><strong className="text-foreground">🧘‍♀️ Exceção:</strong> Yoga, alongamento e caminhada leve à noite podem até ajudar a relaxar.</p>
-                  <p><strong className="text-foreground">⚠️ Overtraining:</strong> Treinar demais sem descanso adequado causa insônia, irritabilidade e queda de desempenho. O sono é quando o músculo cresce!</p>
-                  <p><strong className="text-foreground">🔋 Recuperação:</strong> Durante o sono profundo, o corpo libera GH e testosterona — essenciais para recuperação muscular e queima de gordura.</p>
+                  <SleepTip icon={Dumbbell} title="Exercício melhora o sono">Atividade física regular aumenta o tempo de sono profundo (N3) e reduz o tempo para pegar no sono.</SleepTip>
+                  <SleepTip icon={Clock} title="Melhor horário">Exercícios de manhã ou à tarde são ideais. Treinos intensos até 2-3h antes de dormir podem dificultar o sono por elevar cortisol e adrenalina.</SleepTip>
+                  <SleepTip icon={PersonStanding} title="Exceção">Yoga, alongamento e caminhada leve à noite podem até ajudar a relaxar.</SleepTip>
+                  <SleepTip icon={AlertTriangle} title="Overtraining">Treinar demais sem descanso adequado causa insônia, irritabilidade e queda de desempenho. O sono é quando o músculo cresce!</SleepTip>
+                  <SleepTip icon={BatteryCharging} title="Recuperação">Durante o sono profundo, o corpo libera GH e testosterona — essenciais para recuperação muscular e queima de gordura.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 
@@ -487,11 +495,11 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-red-400" /> Sinais de Alerta</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">😤 Apneia do sono:</strong> Roncos altos, pausas na respiração e sonolência diurna excessiva. Afeta ~30% dos adultos e aumenta risco cardiovascular.</p>
-                  <p><strong className="text-foreground">🌀 Insônia crônica:</strong> Dificuldade para dormir ou manter o sono por mais de 3 noites/semana durante 3+ meses. Procure ajuda médica.</p>
-                  <p><strong className="text-foreground">😵 Sonolência excessiva:</strong> Se você dorme 7-8h e ainda se sente exausto, pode haver um distúrbio subjacente.</p>
-                  <p><strong className="text-foreground">🦵 Pernas inquietas:</strong> Sensação de formigamento ou necessidade de mover as pernas ao deitar. Pode ser deficiência de ferro.</p>
-                  <p><strong className="text-foreground">🏥 Quando procurar um médico:</strong> Se problemas de sono persistem por semanas, afetam seu humor, concentração ou desempenho no trabalho.</p>
+                  <SleepTip icon={Wind} title="Apneia do sono">Roncos altos, pausas na respiração e sonolência diurna excessiva. Afeta ~30% dos adultos e aumenta risco cardiovascular.</SleepTip>
+                  <SleepTip icon={RefreshCw} title="Insônia crônica">Dificuldade para dormir ou manter o sono por mais de 3 noites/semana durante 3+ meses. Procure ajuda médica.</SleepTip>
+                  <SleepTip icon={Frown} title="Sonolência excessiva">Se você dorme 7-8h e ainda se sente exausto, pode haver um distúrbio subjacente.</SleepTip>
+                  <SleepTip icon={Footprints} title="Pernas inquietas">Sensação de formigamento ou necessidade de mover as pernas ao deitar. Pode ser deficiência de ferro.</SleepTip>
+                  <SleepTip icon={Stethoscope} title="Quando procurar um médico">Se problemas de sono persistem por semanas, afetam seu humor, concentração ou desempenho no trabalho.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 
@@ -501,13 +509,13 @@ const Sleep = () => {
                   <span className="flex items-center gap-2"><Info className="h-4 w-4 text-blue-400" /> Quanto Tempo Devo Dormir?</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
-                  <p><strong className="text-foreground">👶 Bebês (0-1 ano):</strong> 12-17 horas</p>
-                  <p><strong className="text-foreground">🧒 Crianças (1-13 anos):</strong> 9-14 horas</p>
-                  <p><strong className="text-foreground">🧑‍🎓 Adolescentes (14-17):</strong> 8-10 horas</p>
-                  <p><strong className="text-foreground">🧑 Adultos (18-64):</strong> 7-9 horas</p>
-                  <p><strong className="text-foreground">👴 Idosos (65+):</strong> 7-8 horas</p>
-                  <p className="mt-2"><strong className="text-foreground">🚫 Mito:</strong> "Eu consigo funcionar com 5h de sono." Apenas ~1% da população tem o gene DEC2 que permite sono curto sem prejuízos. Para os outros 99%, dormir pouco acumula <strong>débito de sono</strong> que prejudica memória, imunidade e metabolismo.</p>
-                  <p><strong className="text-foreground">🔄 Débito de sono:</strong> Não dá para "compensar" no fim de semana. A melhor estratégia é manter consistência ao longo da semana.</p>
+                  <SleepTip icon={Baby} title="Bebês (0-1 ano)">12-17 horas</SleepTip>
+                  <SleepTip icon={Backpack} title="Crianças (1-13 anos)">9-14 horas</SleepTip>
+                  <SleepTip icon={GraduationCap} title="Adolescentes (14-17)">8-10 horas</SleepTip>
+                  <SleepTip icon={User} title="Adultos (18-64)">7-9 horas</SleepTip>
+                  <SleepTip icon={Glasses} title="Idosos (65+)">7-8 horas</SleepTip>
+                  <SleepTip icon={Ban} title="Mito">"Eu consigo funcionar com 5h de sono." Apenas ~1% da população tem o gene DEC2 que permite sono curto sem prejuízos. Para os outros 99%, dormir pouco acumula <strong>débito de sono</strong> que prejudica memória, imunidade e metabolismo.</SleepTip>
+                  <SleepTip icon={Repeat} title="Débito de sono">Não dá para "compensar" no fim de semana. A melhor estratégia é manter consistência ao longo da semana.</SleepTip>
                 </AccordionContent>
               </AccordionItem>
 

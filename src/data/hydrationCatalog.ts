@@ -1,3 +1,5 @@
+import type { GlassIconName } from "@/components/GlassIcon";
+
 export interface HydrationBeverage {
   key: string;
   name: string;
@@ -5,7 +7,7 @@ export interface HydrationBeverage {
   defaultCaloriesPer100ml: number;
   defaultCarbohydratesPer100ml?: number;
   defaultVolumeOptions: number[];
-  icon: string;
+  icon: GlassIconName;
 }
 
 export interface HydrationNutritionInput {
@@ -21,7 +23,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 100,
     defaultCaloriesPer100ml: 0,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "💧",
+    icon: "hidratacao",
   },
   {
     key: "bottle_water",
@@ -29,7 +31,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 100,
     defaultCaloriesPer100ml: 0,
     defaultVolumeOptions: [500, 1000, 2000],
-    icon: "🧴",
+    icon: "hidratacao",
   },
   {
     key: "sparkling_water",
@@ -37,7 +39,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 95,
     defaultCaloriesPer100ml: 0,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🫧",
+    icon: "hidratacao",
   },
   {
     key: "coconut_water",
@@ -45,7 +47,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 80,
     defaultCaloriesPer100ml: 19,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🥥",
+    icon: "coco",
   },
   {
     key: "tea",
@@ -53,7 +55,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 2,
     defaultVolumeOptions: [200, 300, 400],
-    icon: "🍵",
+    icon: "xicara",
   },
   {
     key: "black_tea",
@@ -61,7 +63,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🫖",
+    icon: "xicara",
   },
   {
     key: "green_tea",
@@ -69,7 +71,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🍃",
+    icon: "xicara",
   },
   {
     key: "fruit_tea",
@@ -77,7 +79,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 12,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🍓",
+    icon: "xicara",
   },
   {
     key: "herbal_tea",
@@ -85,7 +87,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🌿",
+    icon: "chimarrao",
   },
   {
     key: "decaf_tea",
@@ -93,7 +95,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🍵",
+    icon: "xicara",
   },
   {
     key: "matcha",
@@ -101,7 +103,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 6,
     defaultVolumeOptions: [150, 250, 350],
-    icon: "🍵",
+    icon: "xicara",
   },
   {
     key: "coffee",
@@ -109,7 +111,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 60,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [100, 200, 300],
-    icon: "☕",
+    icon: "xicara",
   },
   {
     key: "espresso",
@@ -117,7 +119,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 60,
     defaultCaloriesPer100ml: 7,
     defaultVolumeOptions: [30, 60, 100],
-    icon: "☕",
+    icon: "xicara",
   },
   {
     key: "decaf_coffee",
@@ -125,7 +127,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [100, 200, 300],
-    icon: "☕",
+    icon: "xicara",
   },
   {
     key: "coffee_with_milk",
@@ -133,7 +135,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 60,
     defaultCaloriesPer100ml: 30,
     defaultVolumeOptions: [150, 250, 350],
-    icon: "🥛",
+    icon: "xicara",
   },
   {
     key: "cappuccino",
@@ -141,7 +143,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 60,
     defaultCaloriesPer100ml: 40,
     defaultVolumeOptions: [150, 250, 350],
-    icon: "☕",
+    icon: "xicara",
   },
   {
     key: "chocolate_drink",
@@ -149,7 +151,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 85,
     defaultCaloriesPer100ml: 78,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🍫",
+    icon: "xicara",
   },
   {
     key: "hot_chocolate",
@@ -157,7 +159,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 80,
     defaultCaloriesPer100ml: 85,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "☕",
+    icon: "xicara",
   },
   {
     key: "juice",
@@ -165,7 +167,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 60,
     defaultCaloriesPer100ml: 45,
     defaultVolumeOptions: [200, 300, 400],
-    icon: "🧃",
+    icon: "suco",
   },
   {
     key: "syrup_drink",
@@ -173,7 +175,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 40,
     defaultVolumeOptions: [100, 200, 300],
-    icon: "🍯",
+    icon: "suco",
   },
   {
     key: "lemonade",
@@ -181,7 +183,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 30,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🍋",
+    icon: "suco",
   },
   {
     key: "smoothie",
@@ -189,7 +191,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 70,
     defaultCaloriesPer100ml: 60,
     defaultVolumeOptions: [250, 350, 500],
-    icon: "🥤",
+    icon: "suco",
   },
   {
     key: "milkshake",
@@ -197,7 +199,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 80,
     defaultCaloriesPer100ml: 110,
     defaultVolumeOptions: [250, 350, 500],
-    icon: "🥤",
+    icon: "suco",
   },
   {
     key: "milk",
@@ -205,7 +207,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 100,
     defaultCaloriesPer100ml: 61,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🥛",
+    icon: "leite",
   },
   {
     key: "vegan_milk",
@@ -213,7 +215,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 50,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🥛",
+    icon: "leite",
   },
   {
     key: "skim_milk",
@@ -221,7 +223,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 91,
     defaultCaloriesPer100ml: 35,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🥛",
+    icon: "leite",
   },
   {
     key: "almond_milk",
@@ -229,7 +231,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 15,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🌰",
+    icon: "leite",
   },
   {
     key: "oat_milk",
@@ -237,7 +239,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 89,
     defaultCaloriesPer100ml: 45,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🌾",
+    icon: "leite",
   },
   {
     key: "soy_milk",
@@ -245,7 +247,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 45,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🫘",
+    icon: "leite",
   },
   {
     key: "coconut_milk",
@@ -253,7 +255,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 20,
     defaultVolumeOptions: [200, 300, 1000],
-    icon: "🥥",
+    icon: "coco",
   },
   {
     key: "protein_shake",
@@ -261,7 +263,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 80,
     defaultCaloriesPer100ml: 70,
     defaultVolumeOptions: [300, 500, 800],
-    icon: "💪",
+    icon: "coqueteleira",
   },
   {
     key: "sports_drink",
@@ -269,7 +271,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 96,
     defaultCaloriesPer100ml: 24,
     defaultVolumeOptions: [300, 500, 1000],
-    icon: "⚡",
+    icon: "coqueteleira",
   },
   {
     key: "soda",
@@ -277,7 +279,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -50,
     defaultCaloriesPer100ml: 42,
     defaultVolumeOptions: [200, 350, 500],
-    icon: "🥤",
+    icon: "lata",
   },
   {
     key: "diet_soda",
@@ -285,7 +287,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 83,
     defaultCaloriesPer100ml: 1,
     defaultVolumeOptions: [200, 350, 500],
-    icon: "🥤",
+    icon: "lata",
   },
   {
     key: "energy_drink",
@@ -293,7 +295,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 55,
     defaultCaloriesPer100ml: 45,
     defaultVolumeOptions: [250, 350, 500],
-    icon: "⚡",
+    icon: "lata",
   },
   {
     key: "kombucha",
@@ -301,7 +303,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 70,
     defaultCaloriesPer100ml: 20,
     defaultVolumeOptions: [200, 300, 500],
-    icon: "🧉",
+    icon: "chimarrao",
   },
   {
     key: "beer",
@@ -309,7 +311,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -120,
     defaultCaloriesPer100ml: 43,
     defaultVolumeOptions: [269, 350, 473],
-    icon: "🍺",
+    icon: "cerveja",
   },
   {
     key: "alcohol_free_beer",
@@ -317,7 +319,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: 90,
     defaultCaloriesPer100ml: 26,
     defaultVolumeOptions: [269, 350, 473],
-    icon: "🍺",
+    icon: "cerveja",
   },
   {
     key: "wine",
@@ -325,7 +327,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 83,
     defaultVolumeOptions: [150, 250, 750],
-    icon: "🍷",
+    icon: "vinho",
   },
   {
     key: "red_wine",
@@ -333,7 +335,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 85,
     defaultVolumeOptions: [150, 250, 750],
-    icon: "🍷",
+    icon: "vinho",
   },
   {
     key: "white_wine",
@@ -341,7 +343,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 82,
     defaultVolumeOptions: [150, 250, 750],
-    icon: "🥂",
+    icon: "vinho",
   },
   {
     key: "rose_wine",
@@ -349,7 +351,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 83,
     defaultVolumeOptions: [150, 250, 750],
-    icon: "🌹",
+    icon: "vinho",
   },
   {
     key: "cider",
@@ -357,7 +359,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -40,
     defaultCaloriesPer100ml: 50,
     defaultVolumeOptions: [300, 500, 1000],
-    icon: "🍎",
+    icon: "vinho",
   },
   {
     key: "strong_liqueur",
@@ -365,7 +367,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 300,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🍸",
+    icon: "vinho",
   },
   {
     key: "cocktail",
@@ -373,7 +375,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -150,
     defaultCaloriesPer100ml: 170,
     defaultVolumeOptions: [100, 200, 300],
-    icon: "🍹",
+    icon: "suco",
   },
   {
     key: "vermouth",
@@ -381,7 +383,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 140,
     defaultVolumeOptions: [50, 100, 150],
-    icon: "🍷",
+    icon: "vinho",
   },
   {
     key: "champagne",
@@ -389,7 +391,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 75,
     defaultVolumeOptions: [100, 150, 200],
-    icon: "🍾",
+    icon: "vinho",
   },
   {
     key: "whiskey",
@@ -397,7 +399,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 250,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "brandy",
@@ -405,7 +407,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 239,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "tequila",
@@ -413,7 +415,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 231,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "gin",
@@ -421,7 +423,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 263,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "rum",
@@ -429,7 +431,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 231,
     defaultVolumeOptions: [50, 100, 150],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "vodka",
@@ -437,7 +439,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -300,
     defaultCaloriesPer100ml: 231,
     defaultVolumeOptions: [30, 50, 100],
-    icon: "🥃",
+    icon: "vinho",
   },
   {
     key: "sake",
@@ -445,7 +447,7 @@ const baseHydrationCatalog: HydrationBeverage[] = [
     hydrationFactor: -95,
     defaultCaloriesPer100ml: 134,
     defaultVolumeOptions: [50, 100, 180],
-    icon: "🍶",
+    icon: "vinho",
   },
 ];
 

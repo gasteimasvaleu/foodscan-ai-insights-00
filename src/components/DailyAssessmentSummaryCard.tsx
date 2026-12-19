@@ -94,7 +94,7 @@ export const DailyAssessmentSummaryCard = ({ variant = 'slide' }: DailyAssessmen
       toast.error('Erro ao registrar peso');
       return;
     }
-    toast.success('Peso registrado ✨');
+    toast.success('Peso registrado');
     setOpen(false);
     fetchData();
   };

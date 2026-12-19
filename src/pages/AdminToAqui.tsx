@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -150,7 +151,7 @@ const AdminToAqui = () => {
                           {v.photo_url ? (
                             <img src={v.photo_url} alt={v.name} className="w-full h-full object-cover" loading="lazy" />
                           ) : (
-                            <span>{cat?.emoji ?? "📍"}</span>
+                            <GlassIcon name={cat?.icon ?? "to-aqui"} className="size-14" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">

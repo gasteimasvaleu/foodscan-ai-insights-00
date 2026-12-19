@@ -41,7 +41,7 @@ export const WidgetPromoModal = ({ shouldTrigger }: WidgetPromoModalProps) => {
           <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2">
             <Smartphone className="h-6 w-6 text-primary" />
           </div>
-          <DialogTitle className="text-base">Widget disponível! 🎉</DialogTitle>
+          <DialogTitle className="text-base">Widget disponível!</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
             Agora você pode acompanhar suas calorias, macros e hidratação direto na tela inicial do celular, sem abrir o app!
           </DialogDescription>

@@ -1,3 +1,4 @@
+import { GlassIcon } from "@/components/GlassIcon";
 import { PrivateImage } from "@/components/PrivateImage";
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { AppSection } from '@/components/AppSection';
@@ -70,7 +71,7 @@ const AdicionarRefeicao = () => {
     return (
       <article key={m.id} className="rounded-3xl border border-border/60 bg-card p-3 shadow-bento">
         <div className="flex items-center gap-3">
-          {m.image_url ? <PrivateImage src={m.image_url} alt={m.food_name} className="h-12 w-12 shrink-0 rounded-xl object-cover" /> : <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg">🍽️</div>}
+          {m.image_url ? <PrivateImage src={m.image_url} alt={m.food_name} className="h-12 w-12 shrink-0 rounded-xl object-cover" /> : <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10"><GlassIcon name="registrar-refeicao" className="size-9" /></div>}
           <div className="min-w-0 flex-1"><h2 className="line-clamp-2 text-sm font-medium leading-5 text-foreground">{m.food_name}</h2><p className="mt-0.5 truncate text-xs text-muted-foreground">{m.portion} · {m.calories} kcal</p></div>
           <Button size="icon" variant="ghost" className="h-10 w-10 shrink-0 rounded-full text-primary" onClick={() => isFavorite ? removeFav.mutate(favId!) : toggleFavorite(m as RecentMeal)} aria-label={isFavorite || isFav ? 'Remover dos favoritos' : 'Favoritar'}>{isFavorite ? <Trash2 className="h-4 w-4" /> : <Star className={`h-4 w-4 ${isFav ? 'fill-primary' : ''}`} />}</Button>
         </div>

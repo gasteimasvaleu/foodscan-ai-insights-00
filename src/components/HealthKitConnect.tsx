@@ -51,7 +51,7 @@ export const HealthKitConnect: React.FC<HealthKitConnectProps> = ({
       if (result) {
         setLocalStatus(null);
         toast({
-          title: `✅ ${healthProviderName()} conectado!`,
+          title: `${healthProviderName()} conectado!`,
           description: 'Seus dados de saúde serão sincronizados automaticamente.',
         });
       } else {

@@ -61,7 +61,7 @@ export default function GuessIdentityDialog({
       return;
     }
     toast({
-      title: "🕵️ Palpite enviado!",
+      title: "Palpite enviado!",
       description: "Se a pessoa confirmar, vocês se descobrem e vira match.",
     });
     setGuess("");
