@@ -1,6 +1,7 @@
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { useEffect, useMemo, useState } from "react";
-import { Search, X, ShoppingBag, ChevronDown } from "lucide-react";
+import { Search, X, ShoppingBag } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
@@ -120,42 +121,36 @@ const Loja = () => {
 
           {/* Seletores Categoria / Subcategoria */}
           <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1 h-10 justify-between rounded-full text-sm font-normal"
+            <PickerButton
+              className="flex-1"
+              empty={!activeCategory}
+              open={isCategoryDrawerOpen}
               onClick={() => {
                 setPendingCategory(activeCategory ?? ALL_VALUE);
                 setIsCategoryDrawerOpen(true);
               }}
             >
-              <span className="truncate">
                 {activeCategory
                   ? getCategory(activeCategory)?.label ?? "Categoria"
                   : "Categoria"}
-              </span>
-              <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-            </Button>
+            </PickerButton>
 
             {showSubcategories && (
-              <Button
-                type="button"
-                variant="outline"
-                className="flex-1 h-10 justify-between rounded-full text-sm font-normal"
+              <PickerButton
+                className="flex-1"
+                empty={!activeSubcategory}
+                open={isSubcategoryDrawerOpen}
                 onClick={() => {
                   setPendingSubcategory(activeSubcategory ?? ALL_VALUE);
                   setIsSubcategoryDrawerOpen(true);
                 }}
               >
-                <span className="truncate">
                   {activeSubcategory
                     ? currentCategory!.subcategories.find(
                         (s) => s.key === activeSubcategory
                       )?.label ?? "Subcategoria"
                     : "Subcategoria"}
-                </span>
-                <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              </Button>
+              </PickerButton>
             )}
           </div>
         </div>

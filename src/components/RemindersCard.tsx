@@ -11,6 +11,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "@/hooks/use-toast";
 import { Bell, Plus, Eye, CalendarIcon, Trash2, Droplets, Pill, UtensilsCrossed, Dumbbell, StretchHorizontal, Brain, Scale, Edit2 } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
@@ -201,18 +202,11 @@ export function RemindersCard({ userId }: RemindersCardProps) {
                   <Label>Data</Label>
                   <Popover>
                     <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !selectedDate && "text-muted-foreground"
-                        )}
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
+                      <PickerButton icon={CalendarIcon} empty={!selectedDate}>
                         {selectedDate
                           ? format(selectedDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })
                           : "Selecione a data"}
-                      </Button>
+                      </PickerButton>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
                       <Calendar

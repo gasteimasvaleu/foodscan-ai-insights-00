@@ -8,7 +8,8 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer";
-import { Apple, Search, Plus, X, ChevronDown } from "lucide-react";
+import { Apple, Search, Plus, X, ListFilter } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 import { useFoodCatalogSearch, FOOD_CATEGORIES, CatalogFood } from "@/hooks/useFoodCatalog";
 import { logMeal } from "@/lib/logMeal";
 import { toast } from "sonner";
@@ -122,16 +123,9 @@ const Alimentos = () => {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsCategoryDrawerOpen(true)}
-            className="w-full bg-primary/15 rounded-full px-4 py-2.5 flex items-center justify-between text-sm text-foreground"
-          >
-            <span className="truncate">
-              Categoria: {FOOD_CATEGORIES.find(c => c.value === category)?.label ?? "Todas"}
-            </span>
-            <ChevronDown className="w-4 h-4 text-[#FD46A1] flex-shrink-0 ml-2" />
-          </button>
+          <PickerButton icon={ListFilter} open={isCategoryDrawerOpen} onClick={() => setIsCategoryDrawerOpen(true)}>
+            Categoria: {FOOD_CATEGORIES.find(c => c.value === category)?.label ?? "Todas"}
+          </PickerButton>
         </div>
 
         {/* Lista */}

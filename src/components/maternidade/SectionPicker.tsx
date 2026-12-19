@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { PickerButton } from '@/components/ui/picker-button';
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
 
 export type SectionOption = { id: string; label: string };
@@ -21,16 +22,9 @@ export function SectionPicker({ options, value, onChange, title = 'Selecionar se
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={`w-full h-12 px-4 rounded-xl bg-white/[0.07] backdrop-blur-md flex items-center justify-between text-base ${className ?? ''}`}
-      >
-        <span className={active ? 'text-[#FD46A1] font-medium' : 'text-muted-foreground'}>
-          {active ? activeLabel : placeholder}
-        </span>
-        <ChevronDown className="h-4 w-4 text-[#FD46A1]" />
-      </button>
+      <PickerButton open={open} empty={!active} onClick={() => setOpen(true)} className={className}>
+        {active ? activeLabel : placeholder}
+      </PickerButton>
 
 
       <Drawer open={open} onOpenChange={setOpen}>

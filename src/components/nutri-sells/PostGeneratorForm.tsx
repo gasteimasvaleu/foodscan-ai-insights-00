@@ -4,7 +4,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { WheelPicker } from "@/components/ui/wheel-picker";
-import { ChevronDown, Sparkles, Loader2 } from "lucide-react";
+import { Sparkles, Loader2 } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 
 export interface PostFormValues {
   post_type: string;
@@ -67,23 +68,18 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
     return (
       <div className="min-w-0 space-y-2">
         <Label htmlFor={`post-${field}`} className="text-sm">{config.label}</Label>
-        <Button
+        <PickerButton
           id={`post-${field}`}
-          type="button"
-          variant="outline"
           aria-label={config.label}
-          aria-haspopup="dialog"
-          aria-expanded={activePicker === field}
-          className="h-10 w-full justify-between gap-2 bg-card px-3 text-sm font-normal"
+          open={activePicker === field}
           onClick={(event) => {
             triggerRef.current = event.currentTarget;
             setPendingValue(values[field]);
             setActivePicker(field);
           }}
         >
-          <span className="truncate">{config.options.find(option => option.value === values[field])?.label}</span>
-          <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
-        </Button>
+          {config.options.find(option => option.value === values[field])?.label}
+        </PickerButton>
       </div>
     );
   };
@@ -105,7 +101,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
         {renderPicker("tone")}
         {renderPicker("audience")}
       </div>

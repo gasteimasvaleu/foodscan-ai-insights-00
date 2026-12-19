@@ -103,7 +103,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
             <div className="flex flex-col gap-2">
               <label className="text-sm text-foreground/70">Unidade</label>
               <Select value={unit} onValueChange={setUnit}>
-                <SelectTrigger className="text-base bg-card">
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -120,7 +120,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
           <div className="flex flex-col gap-2">
             <label className="text-sm text-foreground/70">Categoria</label>
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger className="text-base bg-card">
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

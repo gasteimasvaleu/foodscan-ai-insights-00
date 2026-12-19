@@ -154,7 +154,7 @@ const EntregadorCadastro = () => {
             <div>
               <Label>UF</Label>
               <Select value={estado} onValueChange={(v) => setEstado(v)}>
-                <SelectTrigger className="text-base uppercase"><SelectValue placeholder="UF" /></SelectTrigger>
+                <SelectTrigger className="uppercase"><SelectValue placeholder="UF" /></SelectTrigger>
                 <SelectContent>
                   {["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].map((uf) => (
                     <SelectItem key={uf} value={uf}>{uf}</SelectItem>
@@ -171,7 +171,7 @@ const EntregadorCadastro = () => {
             <div>
               <Label>Veículo</Label>
               <Select value={veiculo} onValueChange={(v) => setVeiculo(v as MFVeiculo)}>
-                <SelectTrigger className="text-base"><SelectValue /></SelectTrigger>
+                <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="moto">Moto</SelectItem>
                   <SelectItem value="carro">Carro</SelectItem>

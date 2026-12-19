@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Search, MapPin } from "lucide-react";
+import { PickerIndicator, pickerSurface } from "@/components/ui/picker-button";
 import { supabase } from "@/integrations/supabase/client";
 import { MFHeader } from "@/components/mercado-facil/MFHeader";
 import { MFProductCard } from "@/components/mercado-facil/MFProductCard";
@@ -101,13 +102,14 @@ const Categoria = () => {
               value={cidadeAtiva}
               onChange={(e) => setCidade(e.target.value)}
               disabled={cidadesDisponiveis.length === 0}
-              className="w-full h-10 pl-9 pr-8 rounded-full bg-white/[0.07] backdrop-blur-md border border-[#FD46A1]/40 text-base outline-none focus:ring-2 focus:ring-primary/30 appearance-none disabled:opacity-60"
+              className={`${pickerSurface} appearance-none pl-9 pr-10`}
             >
               <option value="">Todas as cidades</option>
               {cidadesDisponiveis.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"><PickerIndicator /></span>
           </div>
         </div>
         {loading ? (

@@ -136,7 +136,7 @@ export function BabyProfileCard({
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Sexo (opcional)</Label>
               <Select value={form.sex} onValueChange={(v) => setForm({ ...form, sex: v })}>
-                <SelectTrigger className="text-base h-10 rounded-xl">
+                <SelectTrigger>
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>

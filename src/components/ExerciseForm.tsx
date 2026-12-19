@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { WheelPicker } from "@/components/ui/wheel-picker";
-import { Calculator, ChevronDown } from "lucide-react";
+import { Calculator, Activity, Timer, Weight, Cake, Flame } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -254,94 +255,72 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="activityType" className="font-medium">Tipo de Atividade</Label>
-              <Button
+              <PickerButton
                 id="activityType"
-                type="button"
-                variant="outline"
+                icon={Activity}
+                empty={!formData.activityType}
+                open={isActivityDrawerOpen}
                 onClick={() => handleActivityDrawerOpenChange(true)}
-                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
-                aria-haspopup="dialog"
-                aria-expanded={isActivityDrawerOpen}
                 aria-label="Selecionar tipo de atividade"
               >
-                <span className={formData.activityType ? "text-foreground" : "text-muted-foreground"}>
-                  {formData.activityType || "Selecione a atividade"}
-                </span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              </Button>
+                {formData.activityType || "Selecione a atividade"}
+              </PickerButton>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="duration" className="font-medium">Duração (minutos)</Label>
-              <Button
+              <PickerButton
                 id="duration"
-                type="button"
-                variant="outline"
+                icon={Timer}
+                empty={!formData.durationMinutes}
+                open={isDurationDrawerOpen}
                 onClick={() => handleDurationDrawerOpenChange(true)}
-                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
-                aria-haspopup="dialog"
-                aria-expanded={isDurationDrawerOpen}
                 aria-label="Selecionar duração"
               >
-                <span className={formData.durationMinutes ? "text-foreground" : "text-muted-foreground"}>
-                  {formData.durationMinutes ? `${formData.durationMinutes} min` : "Selecionar duração"}
-                </span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              </Button>
+                {formData.durationMinutes ? `${formData.durationMinutes} min` : "Selecionar duração"}
+              </PickerButton>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="weight" className="font-medium">Peso (kg)</Label>
-              <Button
+              <PickerButton
                 id="weight"
-                type="button"
-                variant="outline"
+                icon={Weight}
+                empty={!formData.weight}
+                open={isWeightDrawerOpen}
                 onClick={() => handleWeightDrawerOpenChange(true)}
-                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
-                aria-haspopup="dialog"
-                aria-expanded={isWeightDrawerOpen}
                 aria-label="Selecionar peso"
               >
-                <span className={formData.weight ? "text-foreground" : "text-muted-foreground"}>
-                  {formData.weight ? `${formData.weight} kg` : "Selecionar peso"}
-                </span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              </Button>
+                {formData.weight ? `${formData.weight} kg` : "Selecionar peso"}
+              </PickerButton>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="age" className="font-medium">Idade</Label>
-              <Button
+              <PickerButton
                 id="age"
-                type="button"
-                variant="outline"
+                icon={Cake}
+                empty={!formData.age}
+                open={isAgeDrawerOpen}
                 onClick={() => handleAgeDrawerOpenChange(true)}
-                className="h-10 w-full justify-between rounded-full text-sm hover:bg-accent/50"
-                aria-haspopup="dialog"
-                aria-expanded={isAgeDrawerOpen}
                 aria-label="Selecionar idade"
               >
-                <span className={formData.age ? "text-foreground" : "text-muted-foreground"}>
-                  {formData.age ? `${formData.age} anos` : "Selecionar idade"}
-                </span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              </Button>
+                {formData.age ? `${formData.age} anos` : "Selecionar idade"}
+              </PickerButton>
             </div>
           </div>
 
           <div className="space-y-2 border-y border-border/60 py-3">
             <Label className="block text-sm font-normal">Intensidade do Exercício</Label>
-            <Button
-              type="button"
+            <PickerButton
+              icon={Flame}
+              empty={!formData.intensity}
+              open={isIntensityDrawerOpen}
               onClick={() => handleIntensityDrawerOpenChange(true)}
-              className="h-10 w-full justify-between rounded-full border border-input bg-background text-foreground hover:bg-accent"
-              aria-haspopup="dialog"
-              aria-expanded={isIntensityDrawerOpen}
               aria-label="Selecionar intensidade"
             >
-              <span>{formData.intensity || "Selecionar Intensidade"}</span>
-              <ChevronDown className="h-4 w-4" />
-            </Button>
+              {formData.intensity || "Selecionar Intensidade"}
+            </PickerButton>
           </div>
 
           <Button 

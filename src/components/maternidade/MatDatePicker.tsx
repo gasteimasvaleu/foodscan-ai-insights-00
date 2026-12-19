@@ -1,8 +1,8 @@
 import { CalendarIcon } from 'lucide-react';
+import { PickerButton } from '@/components/ui/picker-button';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -31,20 +31,9 @@ export function MatDatePicker({ value, onChange, placeholder = 'Selecionar data'
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className={cn(
-            'w-full h-10 rounded-xl bg-card text-base font-normal justify-between px-4 text-left border border-input',
-            !date && 'text-muted-foreground',
-            className,
-          )}
-        >
-          <span className="truncate">
-            {date ? format(date, "dd 'de' MMM 'de' yyyy", { locale: ptBR }) : placeholder}
-          </span>
-          <CalendarIcon className="h-4 w-4 opacity-60 shrink-0 ml-2" />
-        </Button>
+        <PickerButton indicator={CalendarIcon} empty={!date} className={className}>
+          {date ? format(date, "dd 'de' MMM 'de' yyyy", { locale: ptBR }) : placeholder}
+        </PickerButton>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0 bg-popover z-50" align="start">
         <Calendar

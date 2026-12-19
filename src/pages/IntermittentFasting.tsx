@@ -7,7 +7,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Timer, Play, Square, Flame, TrendingUp, Calendar, ChevronDown } from 'lucide-react';
+import { Timer, Play, Square, Flame, TrendingUp } from 'lucide-react';
+import { PickerButton } from '@/components/ui/picker-button';
 import { format, differenceInSeconds, differenceInHours, subDays, startOfDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Navbar } from '@/components/Navbar';
@@ -234,7 +235,7 @@ const IntermittentFasting = () => {
         {user && <WhatsAppNotice userId={user.id} />}
 
         <AppSection title="Timer de jejum" tone="violet" aside={activeFast ? <span className="flex items-center gap-1.5 text-[11px] text-bento-on/70"><span className={`h-1.5 w-1.5 rounded-full ${completed ? 'bg-metric-water' : 'bg-metric-fasting'}`} />{completed ? 'Meta atingida' : 'Em jejum'}</span> : undefined}>
-          {!activeFast && <button type="button" onClick={() => { setPendingProtocol(selectedProtocol.label); setIsProtocolDrawerOpen(true); }} className="flex h-10 w-full items-center justify-between rounded-full border border-bento-glass/15 bg-bento-glass/10 px-4 text-xs text-bento-on"><span>Protocolo {selectedProtocol.label}</span><ChevronDown className="h-4 w-4" /></button>}
+          {!activeFast && <PickerButton icon={Timer} open={isProtocolDrawerOpen} onClick={() => { setPendingProtocol(selectedProtocol.label); setIsProtocolDrawerOpen(true); }}>Protocolo {selectedProtocol.label}</PickerButton>}
           {activeFast && <p className="text-center text-xs text-bento-on/60">Protocolo {activeFast.protocol}</p>}
           <div className="relative mx-auto mt-2 flex h-40 w-40 items-center justify-center">
             <svg width="160" height="160" className="rotate-[-90deg]"><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--bento-glass) / 0.1)" strokeWidth="7" /><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--metric-fasting))" strokeWidth="7" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} className="transition-all duration-500" /></svg>

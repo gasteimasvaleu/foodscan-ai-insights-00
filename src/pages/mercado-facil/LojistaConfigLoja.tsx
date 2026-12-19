@@ -172,7 +172,7 @@ const LojistaConfigLoja = () => {
             <div className="space-y-2">
               <Label>UF</Label>
               <Select value={uf} onValueChange={setUf}>
-                <SelectTrigger className="text-base">
+                <SelectTrigger>
                   <SelectValue placeholder="--" />
                 </SelectTrigger>
                 <SelectContent>

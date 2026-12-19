@@ -122,7 +122,7 @@ export const MultipleElementsPortionSelector: React.FC<MultipleElementsPortionSe
                   value={elementPortions[index]?.portion && 
                     portionOptions.find(opt => opt.label === elementPortions[index].portion)?.value || ''}
                 >
-                  <SelectTrigger className="w-full bg-card border-white/20 focus:border-white/20">
+                  <SelectTrigger>
                     <SelectValue placeholder="Escolha uma porção" />
                   </SelectTrigger>
                   <SelectContent>

@@ -182,7 +182,7 @@ export function SleepDiaryAdvanced() {
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Tipo</Label>
               <Select value={form.kind} onValueChange={(v) => setForm({ ...form, kind: v })}>
-                <SelectTrigger className="text-base h-10 rounded-xl"><SelectValue /></SelectTrigger>
+                <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="soneca">Soneca</SelectItem>
                   <SelectItem value="noturno">Noturno</SelectItem>

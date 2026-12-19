@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowLeft, ArrowRight, Check, User, Ruler, Weight, Activity, Target, CalendarHeart, ShieldAlert, Briefcase, History, Loader2, X } from 'lucide-react';
+import { Sparkles, ArrowLeft, ArrowRight, Check, User, Ruler, Weight, Activity, Target, CalendarHeart, ShieldAlert, Briefcase, History, Loader2, X, CalendarDays } from 'lucide-react';
+import { PickerButton } from '@/components/ui/picker-button';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
@@ -365,9 +366,9 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                 <Label>Data do evento (opcional)</Label>
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full rounded-xl justify-start">
+                    <PickerButton icon={CalendarDays} empty={!data.eventDate}>
                       {data.eventDate ? format(data.eventDate, 'PPP', { locale: ptBR }) : 'Selecionar data'}
-                    </Button>
+                    </PickerButton>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar

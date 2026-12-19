@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { WheelPicker } from "@/components/ui/wheel-picker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { UtensilsCrossed, Search, X, ChevronDown, BookMarked } from "lucide-react";
+import { UtensilsCrossed, Search, X, BookMarked } from "lucide-react";
+import { PickerButton } from "@/components/ui/picker-button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MyRecipesTab } from "@/components/MyRecipesTab";
@@ -175,25 +176,13 @@ const Receitas = () => {
               </div>
 
               <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 flex-1 justify-between rounded-full text-xs font-normal"
-                  onClick={openDietDrawer}
-                >
-                  <span>{getSelectedLabel(DIETS, diet, "Dieta")}</span>
-                  <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                </Button>
+                <PickerButton className="flex-1" open={isDietDrawerOpen} onClick={openDietDrawer}>
+                  {getSelectedLabel(DIETS, diet, "Dieta")}
+                </PickerButton>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 flex-1 justify-between rounded-full text-xs font-normal"
-                  onClick={openCuisineDrawer}
-                >
-                  <span>{getSelectedLabel(CUISINES, cuisine, "Culinária")}</span>
-                  <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                </Button>
+                <PickerButton className="flex-1" open={isCuisineDrawerOpen} onClick={openCuisineDrawer}>
+                  {getSelectedLabel(CUISINES, cuisine, "Culinária")}
+                </PickerButton>
               </div>
             </div>
 

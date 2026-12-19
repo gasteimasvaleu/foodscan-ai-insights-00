@@ -100,7 +100,7 @@ export const PortionSelector: React.FC<PortionSelectorProps> = ({
         <div className="flex items-center gap-3">
           <div className="flex-1">
             <Select onValueChange={handlePortionChange} value={selectedPortion}>
-              <SelectTrigger className="w-full bg-card border-white/20 focus:border-white/20">
+              <SelectTrigger>
                 <SelectValue placeholder="Escolha uma porção" />
               </SelectTrigger>
               <SelectContent>

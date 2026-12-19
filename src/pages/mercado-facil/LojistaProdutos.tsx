@@ -209,7 +209,7 @@ const LojistaProdutos = () => {
                 <div className="space-y-1.5">
                   <Label>Unidade</Label>
                   <Select value={editing.unidade} onValueChange={(v) => setEditing({ ...editing, unidade: v })}>
-                    <SelectTrigger className="text-base"><SelectValue /></SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="un">un</SelectItem>
                       <SelectItem value="kg">kg</SelectItem>
@@ -238,7 +238,7 @@ const LojistaProdutos = () => {
                   value={editing.categoria_id || "__none__"}
                   onValueChange={(v) => setEditing({ ...editing, categoria_id: v === "__none__" ? "" : v })}
                 >
-                  <SelectTrigger className="text-base"><SelectValue /></SelectTrigger>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__none__">— sem categoria —</SelectItem>
                     {categorias.map((c) => (

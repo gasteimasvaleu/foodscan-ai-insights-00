@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, Shield, Check, X, RotateCcw, Pencil } from "lucide-react";
+import { pickerSurface } from "@/components/ui/picker-button";
 import { toast } from "sonner";
 import { FOOD_CATEGORIES } from "@/hooks/useFoodCatalog";
 
@@ -219,7 +220,7 @@ const AdminAlimentosComunidade = () => {
                       <select
                         value={editCategory}
                         onChange={e => setEditCategory(e.target.value)}
-                        className="w-full rounded-lg bg-card px-3 py-2 text-sm"
+                        className={pickerSurface}
                       >
                         {FOOD_CATEGORIES.filter(c => c.value).map(c => (
                           <option key={c.value} value={c.value}>{c.label}</option>

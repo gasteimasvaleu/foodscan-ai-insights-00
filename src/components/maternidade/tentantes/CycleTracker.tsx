@@ -259,7 +259,7 @@ export function CycleTracker() {
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Fluxo</Label>
               <Select value={form.flow} onValueChange={(v) => setForm({ ...form, flow: v })}>
-                <SelectTrigger className="text-base h-10 rounded-xl">
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

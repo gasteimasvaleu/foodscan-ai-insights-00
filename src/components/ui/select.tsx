@@ -4,6 +4,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { PickerIndicator, pickerSurface } from "@/components/ui/picker-button"
 
 const Select = SelectPrimitive.Root
 
@@ -18,14 +19,15 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.06] px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/70 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      pickerSurface,
+      "data-[placeholder]:font-normal data-[placeholder]:text-muted-foreground [&>span:first-child]:line-clamp-1",
       className
     )}
     {...props}
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
+      <PickerIndicator />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))

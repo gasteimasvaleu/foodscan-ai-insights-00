@@ -279,7 +279,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
           <div className="space-y-1.5">
             <Label className="text-xs text-muted-foreground">Categoria</Label>
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger className="text-base h-10 rounded-xl">
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover">

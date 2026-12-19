@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, MapPin, Users, Crown, ChevronRight, ChevronDown } from 'lucide-react';
+import { Search, MapPin, Users, Crown, ChevronRight, ListFilter } from 'lucide-react';
+import { PickerButton } from '@/components/ui/picker-button';
 import { Navbar } from '@/components/Navbar';
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { AppSection } from '@/components/AppSection';
@@ -58,10 +59,9 @@ const ToAqui = () => {
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar por nome ou cidade…" className="h-10 rounded-full pl-9 text-base" />
           </div>
-          <Button type="button" variant="outline" className="h-10 w-full justify-between rounded-full text-sm font-normal" onClick={() => { setPendingCategory(category ?? ALL_VALUE); setIsCategoryDrawerOpen(true); }}>
-            <span className="truncate">{currentLabel}</span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-          </Button>
+          <PickerButton icon={ListFilter} open={isCategoryDrawerOpen} onClick={() => { setPendingCategory(category ?? ALL_VALUE); setIsCategoryDrawerOpen(true); }}>
+            {currentLabel}
+          </PickerButton>
         </AppSection>
 
         <Drawer open={isCategoryDrawerOpen} onOpenChange={setIsCategoryDrawerOpen}>
