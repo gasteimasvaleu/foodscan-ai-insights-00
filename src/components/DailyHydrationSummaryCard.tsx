@@ -58,7 +58,7 @@ export const DailyHydrationSummaryCard = ({ variant = 'slide' }: DailyHydrationS
     const todayISO = formatDateOnly(today);
 
     const [profileRes, hydrationRes] = await Promise.all([
-      supabase.from('profiles').select('hydration_goal_ml').eq('id', user.id).single(),
+      supabase.rpc('get_my_profile').single(),
       supabase
         .from('hydration_records')
         .select('hydration_impact_ml, consumption_date')

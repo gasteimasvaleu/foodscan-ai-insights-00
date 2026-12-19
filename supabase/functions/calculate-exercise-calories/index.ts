@@ -1,3 +1,4 @@
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
@@ -37,6 +38,9 @@ serve(async (req) => {
   }
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const { activityType, weight, age, durationMinutes, intensity } = await req.json();
 
     console.log('Calculating calories for:', { activityType, weight, age, durationMinutes, intensity });

@@ -1,3 +1,4 @@
+import { downloadImage } from "@/lib/socialShare";
 import { useState } from "react";
 import { Download, Trash2, Loader2 } from "lucide-react";
 import {
@@ -20,22 +21,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
   const [selected, setSelected] = useState<ProvadorGeneration | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const handleDownload = async (url: string) => {
-    try {
-      const resp = await fetch(url);
-      const blob = await resp.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objectUrl;
-      a.download = `wediet-provador-${Date.now()}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(objectUrl);
-    } catch {
-      toast.error("Não foi possível baixar a imagem.");
-    }
-  };
+  const handleDownload = (url: string) => downloadImage(url, `wediet-provador-${Date.now()}.png`);
 
   const handleDelete = async () => {
     if (!selected) return;

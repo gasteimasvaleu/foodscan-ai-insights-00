@@ -1,4 +1,9 @@
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-app-platform, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -6,6 +11,9 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const apiKey = Deno.env.get("ELEVENLABS_API_KEY");
     if (!apiKey) {
       return new Response(JSON.stringify({ error: "ELEVENLABS_API_KEY not configured" }), {

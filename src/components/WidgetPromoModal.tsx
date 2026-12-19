@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { Smartphone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useNativePlatform } from '@/hooks/useNativePlatform';
+import { widgetAvailable } from '@/plugins/SharedDataPlugin';
 
 const STORAGE_KEY = 'widget_promo_shown';
 
@@ -14,15 +14,14 @@ interface WidgetPromoModalProps {
 export const WidgetPromoModal = ({ shouldTrigger }: WidgetPromoModalProps) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const { isIOS, isNative } = useNativePlatform();
 
   useEffect(() => {
-    if (!shouldTrigger || !isNative || !isIOS) return;
+    if (!shouldTrigger || !widgetAvailable()) return;
     if (localStorage.getItem(STORAGE_KEY)) return;
     
     const timer = setTimeout(() => setOpen(true), 1000);
     return () => clearTimeout(timer);
-  }, [shouldTrigger, isNative, isIOS]);
+  }, [shouldTrigger]);
 
   const handleDismiss = () => {
     localStorage.setItem(STORAGE_KEY, 'true');
@@ -44,7 +43,7 @@ export const WidgetPromoModal = ({ shouldTrigger }: WidgetPromoModalProps) => {
           </div>
           <DialogTitle className="text-base">Widget disponível! 🎉</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
-            Agora você pode acompanhar suas calorias, macros e hidratação direto na tela inicial do iPhone — sem abrir o app!
+            Agora você pode acompanhar suas calorias, macros e hidratação direto na tela inicial do celular, sem abrir o app!
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-3 pt-2">

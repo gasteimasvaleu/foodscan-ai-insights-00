@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dumbbell, Tag, ArrowLeft, Shield, ImageIcon, ShoppingBag, MessageCircle, Apple, HelpCircle, MapPin, Truck, Store } from 'lucide-react';
+import { Bug, Dumbbell, Tag, ArrowLeft, Shield, ImageIcon, ShoppingBag, MessageCircle, Apple, HelpCircle, MapPin, Truck, Store } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const AdminDashboard = () => {
@@ -54,6 +54,12 @@ const AdminDashboard = () => {
   }
 
   const adminPages = [
+    {
+      title: 'Falhas do app',
+      description: 'Ver o que quebrou para alguém e marcar como resolvido',
+      icon: Bug,
+      path: '/admin/falhas',
+    },
     {
       title: 'Banners',
       description: 'Gerenciar banners da página principal',

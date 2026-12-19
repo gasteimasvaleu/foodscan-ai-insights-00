@@ -1,3 +1,4 @@
+import { downloadImage } from '@/lib/socialShare';
 import { useRef, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -49,10 +50,7 @@ export function BabyGenerator() {
 
   const download = () => {
     if (!result) return;
-    const a = document.createElement('a');
-    a.href = result;
-    a.download = `bebe-${Date.now()}.png`;
-    a.click();
+    downloadImage(result, `bebe-${Date.now()}.png`);
   };
 
   return (

@@ -1,3 +1,4 @@
+import { PrivateImage } from "@/components/PrivateImage";
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Card } from "@/components/ui/card";
@@ -821,7 +822,7 @@ function DayView({
             ) : photoUrl ? (
               <div className="space-y-2">
                 <div className="relative rounded-2xl overflow-hidden bg-muted">
-                  <img src={photoUrl} alt={`Progresso dia ${day}`} className="w-full max-h-72 object-cover" />
+                  <PrivateImage src={photoUrl} alt={`Progresso dia ${day}`} className="w-full max-h-72 object-cover" />
                 </div>
                 <div className="flex gap-2">
                   <label className="flex-1 flex items-center justify-center gap-2 h-11 rounded-2xl bg-primary/15 text-[#FD46A1] text-sm font-medium cursor-pointer">

@@ -12,12 +12,13 @@ import confetti from "canvas-confetti";
 export default function QuizResult() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [attempt, setAttempt] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) { navigate("/auth"); return; }
     (async () => {
       const { data } = await supabase
@@ -29,7 +30,7 @@ export default function QuizResult() {
       setAttempt(data);
       setLoading(false);
     })();
-  }, [user, id]);
+  }, [user, authLoading, id]);
 
   const score = attempt?.score ?? 0;
   const animatedScore = useCountUp(score, 1500);

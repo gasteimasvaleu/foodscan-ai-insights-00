@@ -54,7 +54,7 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
 
         const [{ data: profileData }, { data: mealsData }, { data: hydrationData }, { data: exercisesData }] =
           await Promise.all([
-            supabase.from('profiles').select('basal_metabolic_rate').eq('id', user.id).maybeSingle(),
+            supabase.rpc('get_my_profile').maybeSingle(),
             supabase
               .from('meal_records')
               .select('calories, created_at')

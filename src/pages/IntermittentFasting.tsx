@@ -1,3 +1,4 @@
+import { scheduleFastingEnd } from '@/lib/localReminders';
 import { AppSection } from '@/components/AppSection';
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { toast } from "@/hooks/use-toast";
@@ -129,6 +130,14 @@ const IntermittentFasting = () => {
     const interval = setInterval(() => setElapsedSeconds(calc()), 1000);
     return () => clearInterval(interval);
   }, [activeFast]);
+
+  // Aviso no celular quando o jejum completar (também cancela se o jejum acabou)
+  const fastStart = activeFast?.started_at as string | undefined;
+  const fastHours = activeFast?.target_hours as number | undefined;
+  useEffect(() => {
+    if (loading) return;
+    scheduleFastingEnd(fastStart && fastHours ? { startedAt: fastStart, hours: fastHours } : null);
+  }, [loading, fastStart, fastHours]);
 
   // Send WhatsApp notification when fasting goal is reached
   useEffect(() => {

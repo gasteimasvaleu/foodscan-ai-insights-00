@@ -1,9 +1,13 @@
+import SharedData, { widgetAvailable } from '@/plugins/SharedDataPlugin';
+import { useNativePlatform } from '@/hooks/useNativePlatform';
+import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { PageIcon } from '@/components/PageIcon';
 import { Navbar } from '@/components/Navbar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Smartphone, Plus, LayoutGrid, Flame, Droplets, Apple } from 'lucide-react';
 
-const steps = [
+const IOS_STEPS = [
   {
     icon: Smartphone,
     title: 'Toque e segure',
@@ -11,17 +15,44 @@ const steps = [
   },
   {
     icon: Plus,
-    title: 'Adicionar Widget',
-    description: 'Toque no botão "+" no canto superior esquerdo e busque por "WeDiet" ou "Dieta Inteligente".',
+    title: 'Adicionar widget',
+    description: 'Toque no botão "+" no canto superior esquerdo e busque por "We Diet".',
   },
   {
     icon: LayoutGrid,
     title: 'Escolha o tamanho',
-    description: 'Selecione o tamanho do widget (pequeno, médio ou grande) e toque em "Adicionar Widget".',
+    description: 'Selecione o tamanho do widget (pequeno ou médio) e toque em "Adicionar Widget".',
+  },
+];
+
+const ANDROID_STEPS = [
+  {
+    icon: Smartphone,
+    title: 'Toque e segure',
+    description: 'Na tela inicial do celular, toque e segure em uma área vazia e escolha "Widgets".',
+  },
+  {
+    icon: Plus,
+    title: 'Procure We Diet',
+    description: 'Encontre o We Diet na lista e arraste o widget para a tela inicial.',
+  },
+  {
+    icon: LayoutGrid,
+    title: 'Ajuste o tamanho',
+    description: 'Toque e segure no widget para aumentar ou diminuir. No menor, aparecem só as calorias e a água.',
   },
 ];
 
 export default function WidgetGuide() {
+  const { isAndroid } = useNativePlatform();
+  const steps = isAndroid ? ANDROID_STEPS : IOS_STEPS;
+  const canPin = isAndroid && widgetAvailable();
+
+  const pinWidget = async () => {
+    const { success } = await SharedData.pinWidget().catch(() => ({ success: false }));
+    if (!success) toast.info('Seu celular pede para adicionar manualmente', { description: 'Siga os passos abaixo.' });
+  };
+
   return (
     <>
       <Navbar />
@@ -31,9 +62,15 @@ export default function WidgetGuide() {
           <div className="mb-3 animate-fade-in">
             <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
               <PageIcon name="widget-ios" />
-              <h1 className="text-lg font-semibold text-foreground">Widget iOS</h1>
+              <h1 className="text-lg font-semibold text-foreground">Widget</h1>
             </div>
           </div>
+
+          {canPin && (
+            <Button onClick={pinWidget} className="h-10 w-full rounded-full text-sm">
+              <Plus className="h-4 w-4" /> Adicionar à tela inicial
+            </Button>
+          )}
 
           {/* Steps */}
           <div className="space-y-4">

@@ -1,3 +1,4 @@
+import { PrivateImage } from "@/components/PrivateImage";
 import { PageIcon } from "@/components/PageIcon";
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -92,12 +93,12 @@ export default function PhysicalAssessment() {
       let afterPhotoUrl = null;
 
       if (beforePhoto) {
-        const result = await uploadToSupabase(beforePhoto, `${user.user.id}/before`);
+        const result = await uploadToSupabase(beforePhoto, `${user.user.id}/before`, undefined, "assessments");
         beforePhotoUrl = result.url;
       }
 
       if (afterPhoto) {
-        const result = await uploadToSupabase(afterPhoto, `${user.user.id}/after`);
+        const result = await uploadToSupabase(afterPhoto, `${user.user.id}/after`, undefined, "assessments");
         afterPhotoUrl = result.url;
       }
 
@@ -447,7 +448,7 @@ export default function PhysicalAssessment() {
                       {assessment.before_photo_url && (
                         <div>
                           <p className="text-sm font-medium mb-2">Antes</p>
-                          <img
+                          <PrivateImage
                             src={assessment.before_photo_url}
                             alt="Antes"
                             className="rounded-lg w-full h-48 object-cover"
@@ -457,7 +458,7 @@ export default function PhysicalAssessment() {
                       {assessment.after_photo_url && (
                         <div>
                           <p className="text-sm font-medium mb-2">Depois</p>
-                          <img
+                          <PrivateImage
                             src={assessment.after_photo_url}
                             alt="Depois"
                             className="rounded-lg w-full h-48 object-cover"

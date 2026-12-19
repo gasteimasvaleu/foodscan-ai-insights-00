@@ -129,7 +129,7 @@ const Sleep = () => {
     if (!user?.id) return;
     const loadMotivational = async () => {
       const [{ data: profile }, { data: whatsapp }] = await Promise.all([
-        supabase.from('profiles').select('motivational_category').eq('id', user.id).single(),
+        supabase.rpc('get_my_profile').single(),
         supabase.from('whatsapp_subscriptions').select('id').eq('user_id', user.id).eq('verified', true).limit(1).maybeSingle(),
       ]);
       setMotivationalCategory(profile?.motivational_category || null);

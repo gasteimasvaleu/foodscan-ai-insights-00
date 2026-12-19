@@ -20,3 +20,10 @@
 - Rosa choque (`primary`) é ação; verde-limão (`volt`) é progresso, item ativo e conquista. Texto sobre `bg-volt` usa `text-volt-foreground`.
 - Menu inferior: `src/components/BottomNav.tsx` (5 posições, câmera no centro); as demais áreas ficam em `src/components/MoreSheet.tsx` — toda rota nova do app entra lá.
 - Escala de tamanhos = Home, em todas as páginas: título da página `text-lg` (`AppPageHeader`), seções com `AppSection` (título de 11px) ou título `text-base`, texto `text-sm`/`text-xs`, ícones de 16 a 20px (em círculo `size-9`), cartões com `p-4` e `space-y-3` entre eles, botões até `h-10`. Campos de digitação ficam em `text-base`: abaixo de 16px o iOS dá zoom ao focar.
+
+## Dados privados, telas e plugins
+- Fotos pessoais (avaliação, comprovantes, mensagens, desafio) são mostradas com `PrivateImage` ou `resolveFileUrl`, nunca com o link direto — esses arquivos só abrem com link temporário.
+- O próprio perfil é lido com `supabase.rpc("get_my_profile")`; `profiles` direto serve só para nome, foto e bio de outras pessoas.
+- Função de IA nova chama `rejectIfNotSignedIn` (`supabase/functions/_shared/auth.ts`) antes de gastar créditos.
+- Toda tela nova entra em `App.tsx` com `lazyPage(() => import(...))`, para não pesar a abertura.
+- Nunca devolver um plugin do Capacitor de uma função `async`: ele parece uma Promise e nunca resolve. Devolver o módulo e usar `const { Plugin } = await ...`.

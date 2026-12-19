@@ -61,10 +61,7 @@ export default function ChartsProgress() {
   }, [user]);
 
   const loadBMR = async () => {
-    const { data } = await supabase
-      .from("profiles")
-      .select("basal_metabolic_rate")
-      .eq("id", user?.id)
+    const { data } = await supabase.rpc("get_my_profile")
       .single();
     setEditBMR(data?.basal_metabolic_rate || 0);
     const [{ data: pa }, { data: ex }] = await Promise.all([
@@ -145,10 +142,7 @@ export default function ChartsProgress() {
 
   const loadCalorieBalance = async () => {
     try {
-      const { data: profileData } = await supabase
-        .from("profiles")
-        .select("basal_metabolic_rate")
-        .eq("id", user?.id)
+      const { data: profileData } = await supabase.rpc("get_my_profile")
         .single();
       const basalMetabolicRate = profileData?.basal_metabolic_rate || 0;
       const today = new Date();

@@ -1,16 +1,26 @@
 PODS:
-  - Capacitor (8.2.0):
+  - Capacitor (8.7.1):
     - CapacitorCordova
   - CapacitorApp (8.1.2):
     - Capacitor
   - CapacitorBrowser (8.0.5):
     - Capacitor
-  - CapacitorCordova (8.2.0)
+  - CapacitorCordova (8.7.1)
+  - CapacitorFilesystem (8.1.6):
+    - Capacitor
+    - IONFilesystemLib (= 2.0.1)
+  - CapacitorKeyboard (8.0.6):
+    - Capacitor
   - CapacitorLiveUpdates (0.5.0):
     - Capacitor
     - IonicLiveUpdates (~> 0.5.7)
+  - CapacitorLocalNotifications (8.3.2):
+    - Capacitor
+  - CapacitorShare (8.0.3):
+    - Capacitor
   - CapgoCapacitorHealth (8.4.2):
     - Capacitor
+  - IONFilesystemLib (2.0.1)
   - IonicLiveUpdates (0.5.8)
   - PurchasesHybridCommon (19.17.0):
     - RevenueCat (= 5.99.0)
@@ -24,12 +34,17 @@ DEPENDENCIES:
   - "CapacitorApp (from `../../node_modules/@capacitor/app`)"
   - "CapacitorBrowser (from `../../node_modules/@capacitor/browser`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorFilesystem (from `../../node_modules/@capacitor/filesystem`)"
+  - "CapacitorKeyboard (from `../../node_modules/@capacitor/keyboard`)"
   - "CapacitorLiveUpdates (from `../../node_modules/@capacitor/live-updates`)"
+  - "CapacitorLocalNotifications (from `../../node_modules/@capacitor/local-notifications`)"
+  - "CapacitorShare (from `../../node_modules/@capacitor/share`)"
   - "CapgoCapacitorHealth (from `../../node_modules/@capgo/capacitor-health`)"
   - "RevenuecatPurchasesCapacitor (from `../../node_modules/@revenuecat/purchases-capacitor`)"
 
 SPEC REPOS:
   trunk:
+    - IONFilesystemLib
     - IonicLiveUpdates
     - PurchasesHybridCommon
     - RevenueCat
@@ -43,25 +58,38 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/browser"
   CapacitorCordova:
     :path: "../../node_modules/@capacitor/ios"
+  CapacitorFilesystem:
+    :path: "../../node_modules/@capacitor/filesystem"
+  CapacitorKeyboard:
+    :path: "../../node_modules/@capacitor/keyboard"
   CapacitorLiveUpdates:
     :path: "../../node_modules/@capacitor/live-updates"
+  CapacitorLocalNotifications:
+    :path: "../../node_modules/@capacitor/local-notifications"
+  CapacitorShare:
+    :path: "../../node_modules/@capacitor/share"
   CapgoCapacitorHealth:
     :path: "../../node_modules/@capgo/capacitor-health"
   RevenuecatPurchasesCapacitor:
     :path: "../../node_modules/@revenuecat/purchases-capacitor"
 
 SPEC CHECKSUMS:
-  Capacitor: 49a454e1cdbd520bc106a220adca7913536a4933
+  Capacitor: 940dbaa610c82a8fbb8124e2df3b8d96bb83895d
   CapacitorApp: 7b7e43debe505bc61beedb83796aa1368c86078b
   CapacitorBrowser: f94f92654e92a97981bf346b3681af76527dace0
-  CapacitorCordova: a9ac88d84a1f5280f33b349fe50fce1902683ac0
+  CapacitorCordova: f92923f1220293d3ea658126657856f5b7c84ba2
+  CapacitorFilesystem: 28403f5e7aeb696ca961372e3e1506c38c7e0add
+  CapacitorKeyboard: f9e85e685082e9f63404de15db4a4291448b0912
   CapacitorLiveUpdates: 80e75e9730f664a9a73ffd8463c86ce85877063a
+  CapacitorLocalNotifications: 9c0f1fc7a2390ddd853d1d3052fe2ae9e6db096b
+  CapacitorShare: 5b5e53347556bee89ae6163ed20b5b3c25fe75f1
   CapgoCapacitorHealth: 84919501a7395510029e9ed5b9f2a67af64dfd58
+  IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
   IonicLiveUpdates: 6dce1c9227726ba7c859be36b22c978685e5b75f
   PurchasesHybridCommon: 46a92170257b674766b5ed5366be53c9d1603bbd
   RevenueCat: 8e91d216b71708bb2c97be0aa86f47bfdb450655
   RevenuecatPurchasesCapacitor: 0c32a4767ec985f60f271c84d651f233309a9704
 
-PODFILE CHECKSUM: bd6f3093b3ccb6ca929930d6759cbec4990d4dec
+PODFILE CHECKSUM: 4cbd587fd4b4143ed093bd49eab1ca4fff474e89
 
 COCOAPODS: 1.17.0

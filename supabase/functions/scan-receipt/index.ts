@@ -1,3 +1,4 @@
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -21,6 +22,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const { imageUrl, imageBase64 } = await req.json();
     if (!imageUrl && !imageBase64) {
       return new Response(JSON.stringify({ error: "imageUrl ou imageBase64 obrigatório" }), {

@@ -81,7 +81,7 @@ export default function Hydration() {
           .gte("consumption_date", formatDateOnly(weekStart))
           .lte("consumption_date", formatDateOnly(today))
           .order("consumed_at", { ascending: false }),
-        supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+        supabase.rpc("get_my_profile").maybeSingle(),
       ]);
 
       if (recordsResult.error) throw recordsResult.error;

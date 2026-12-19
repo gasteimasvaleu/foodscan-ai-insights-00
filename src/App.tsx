@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { useAuth } from "@/hooks/useAuth";
 import { useNativePlatform } from "@/hooks/useNativePlatform";
@@ -8,95 +8,103 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 
 import { BottomNav } from "@/components/BottomNav";
 import Index from "./pages/Index";
-import FoodScan from "./pages/FoodScan";
-import DailyControl from "./pages/DailyControl";
-import FitTracker from "./pages/FitTracker";
-import MasterCheFIT from "./pages/MasterCheFIT";
-import About from "./pages/About";
-import ServiNUTRI from "./pages/ServiNUTRI";
-import Treinos from "./pages/Treinos";
-import AdminTreinos from "./pages/AdminTreinos";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminSubscriptions from "./pages/AdminSubscriptions";
-import AdminBanners from "./pages/AdminBanners";
 
-import WhatsAppSettings from "./pages/WhatsAppSettings";
 import Auth from "./pages/Auth";
-import NotFound from "./pages/NotFound";
-import Profile from "./pages/Profile";
-import WorkoutPlan from "./pages/WorkoutPlan";
-import PhysicalAssessment from "./pages/PhysicalAssessment";
-import MyDiets from "./pages/MyDiets";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfUse from "./pages/TermsOfUse";
-import Receitas from "./pages/Receitas";
-import Comunidade from "./pages/Comunidade";
-import DMList from "./pages/DMList";
-import DMThread from "./pages/DMThread";
-import ChatGlobal from "./pages/ChatGlobal";
-import AdminChat from "./pages/AdminChat";
-import ChartsProgress from "./pages/ChartsProgress";
-import NutriCoach from "./pages/NutriCoach";
-import AppleHealth from "./pages/AppleHealth";
-import Hydration from "./pages/Hydration";
-import IntermittentFasting from "./pages/IntermittentFasting";
-import Objetivos from "./pages/Objetivos";
-import WidgetGuide from "./pages/WidgetGuide";
-import Sleep from "./pages/Sleep";
-import FacaEmCasa from "./pages/FacaEmCasa";
-import Provador from "./pages/Provador";
-import Loja from "./pages/Loja";
-import AdminLoja from "./pages/AdminLoja";
-import Musicas from "./pages/Musicas";
-import AdminMusicas from "./pages/AdminMusicas";
-import AdminAlimentosComunidade from "./pages/AdminAlimentosComunidade";
-import ShoppingList from "./pages/ShoppingList";
-import ShoppingListDetail from "./pages/ShoppingListDetail";
-import AdicionarRefeicao from "./pages/AdicionarRefeicao";
-import Maternidade from "./pages/Maternidade";
-import Alimentos from "./pages/Alimentos";
-import Paywall from "./pages/Paywall";
-import Quiz from "./pages/Quiz";
-import QuizPlay from "./pages/QuizPlay";
-import QuizResult from "./pages/QuizResult";
-import AdminQuiz from "./pages/AdminQuiz";
-import AdminToAqui from "./pages/AdminToAqui";
-import Conquistas from "./pages/Conquistas";
-import Desafio14Dias from "./pages/Desafio14Dias";
-import NutricionistaQueVende from "./pages/NutricionistaQueVende";
-import ToAqui from "./pages/ToAqui";
-import ToAquiVenue from "./pages/ToAquiVenue";
-import ToAquiOwner from "./pages/ToAquiOwner";
-import ToAquiNewVenue from "./pages/ToAquiNewVenue";
-import ToAquiEditVenue from "./pages/ToAquiEditVenue";
-import ToAquiChat from "./pages/ToAquiChat";
-import ToAquiActivity from "./pages/ToAquiActivity";
-import MercadoFacilIndex from "./pages/mercado-facil/Index";
-import MercadoFacilCategoria from "./pages/mercado-facil/Categoria";
-import MercadoFacilLoja from "./pages/mercado-facil/Loja";
-import MercadoFacilProduto from "./pages/mercado-facil/Produto";
-import MercadoFacilCarrinho from "./pages/mercado-facil/Carrinho";
-import MFLojistaDashboard from "./pages/mercado-facil/LojistaDashboard";
-import MFLojistaConfigLoja from "./pages/mercado-facil/LojistaConfigLoja";
-import MFLojistaProdutos from "./pages/mercado-facil/LojistaProdutos";
-import MFLojistaPedidos from "./pages/mercado-facil/LojistaPedidos";
-import MFEntregadorCadastro from "./pages/mercado-facil/EntregadorCadastro";
-import MFEntregadorDashboard from "./pages/mercado-facil/EntregadorDashboard";
-import MFEntregadorEntregas from "./pages/mercado-facil/EntregadorEntregas";
-import AdminMercadoFacil from "./pages/admin/AdminMercadoFacil";
-import AdminEntregadores from "./pages/admin/AdminEntregadores";
-import Financas from "./pages/Financas";
-import FinancasDia from "./pages/FinancasDia";
 
 import { useBadgeNotifications } from "@/hooks/useBadgeNotifications";
 import { useStreakMilestones } from "@/hooks/useStreakMilestones";
+import { useAdminErrorAlert } from "@/hooks/useAdminErrorAlert";
+import { onReminderTap } from "@/lib/localReminders";
 import { CelebrationProvider } from "@/contexts/CelebrationContext";
 import { ProRoute } from "@/components/ProRoute";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { lazyPage } from "@/lib/lazyPage";
 import { FREEMIUM_ENABLED } from "@/config/freemium";
+// Cada tela é baixada só quando a pessoa abre; Início e Login ficam no pacote principal.
+const FoodScan = lazyPage(() => import("./pages/FoodScan"));
+const DailyControl = lazyPage(() => import("./pages/DailyControl"));
+const FitTracker = lazyPage(() => import("./pages/FitTracker"));
+const MasterCheFIT = lazyPage(() => import("./pages/MasterCheFIT"));
+const About = lazyPage(() => import("./pages/About"));
+const ServiNUTRI = lazyPage(() => import("./pages/ServiNUTRI"));
+const Treinos = lazyPage(() => import("./pages/Treinos"));
+const AdminTreinos = lazyPage(() => import("./pages/AdminTreinos"));
+const AdminDashboard = lazyPage(() => import("./pages/AdminDashboard"));
+const AdminSubscriptions = lazyPage(() => import("./pages/AdminSubscriptions"));
+const AdminBanners = lazyPage(() => import("./pages/AdminBanners"));
+const WhatsAppSettings = lazyPage(() => import("./pages/WhatsAppSettings"));
+const NotFound = lazyPage(() => import("./pages/NotFound"));
+const Profile = lazyPage(() => import("./pages/Profile"));
+const WorkoutPlan = lazyPage(() => import("./pages/WorkoutPlan"));
+const PhysicalAssessment = lazyPage(() => import("./pages/PhysicalAssessment"));
+const MyDiets = lazyPage(() => import("./pages/MyDiets"));
+const PrivacyPolicy = lazyPage(() => import("./pages/PrivacyPolicy"));
+const TermsOfUse = lazyPage(() => import("./pages/TermsOfUse"));
+const Receitas = lazyPage(() => import("./pages/Receitas"));
+const Comunidade = lazyPage(() => import("./pages/Comunidade"));
+const DMList = lazyPage(() => import("./pages/DMList"));
+const DMThread = lazyPage(() => import("./pages/DMThread"));
+const ChatGlobal = lazyPage(() => import("./pages/ChatGlobal"));
+const AdminChat = lazyPage(() => import("./pages/AdminChat"));
+const ChartsProgress = lazyPage(() => import("./pages/ChartsProgress"));
+const NutriCoach = lazyPage(() => import("./pages/NutriCoach"));
+const AppleHealth = lazyPage(() => import("./pages/AppleHealth"));
+const Hydration = lazyPage(() => import("./pages/Hydration"));
+const IntermittentFasting = lazyPage(() => import("./pages/IntermittentFasting"));
+const Objetivos = lazyPage(() => import("./pages/Objetivos"));
+const WidgetGuide = lazyPage(() => import("./pages/WidgetGuide"));
+const Sleep = lazyPage(() => import("./pages/Sleep"));
+const FacaEmCasa = lazyPage(() => import("./pages/FacaEmCasa"));
+const Provador = lazyPage(() => import("./pages/Provador"));
+const Loja = lazyPage(() => import("./pages/Loja"));
+const AdminLoja = lazyPage(() => import("./pages/AdminLoja"));
+const Musicas = lazyPage(() => import("./pages/Musicas"));
+const AdminMusicas = lazyPage(() => import("./pages/AdminMusicas"));
+const AdminAlimentosComunidade = lazyPage(() => import("./pages/AdminAlimentosComunidade"));
+const ShoppingList = lazyPage(() => import("./pages/ShoppingList"));
+const ShoppingListDetail = lazyPage(() => import("./pages/ShoppingListDetail"));
+const AdicionarRefeicao = lazyPage(() => import("./pages/AdicionarRefeicao"));
+const Maternidade = lazyPage(() => import("./pages/Maternidade"));
+const Alimentos = lazyPage(() => import("./pages/Alimentos"));
+const Paywall = lazyPage(() => import("./pages/Paywall"));
+const Quiz = lazyPage(() => import("./pages/Quiz"));
+const QuizPlay = lazyPage(() => import("./pages/QuizPlay"));
+const QuizResult = lazyPage(() => import("./pages/QuizResult"));
+const AdminQuiz = lazyPage(() => import("./pages/AdminQuiz"));
+const AdminToAqui = lazyPage(() => import("./pages/AdminToAqui"));
+const Conquistas = lazyPage(() => import("./pages/Conquistas"));
+const Desafio14Dias = lazyPage(() => import("./pages/Desafio14Dias"));
+const NutricionistaQueVende = lazyPage(() => import("./pages/NutricionistaQueVende"));
+const ToAqui = lazyPage(() => import("./pages/ToAqui"));
+const ToAquiVenue = lazyPage(() => import("./pages/ToAquiVenue"));
+const ToAquiOwner = lazyPage(() => import("./pages/ToAquiOwner"));
+const ToAquiNewVenue = lazyPage(() => import("./pages/ToAquiNewVenue"));
+const ToAquiEditVenue = lazyPage(() => import("./pages/ToAquiEditVenue"));
+const ToAquiChat = lazyPage(() => import("./pages/ToAquiChat"));
+const ToAquiActivity = lazyPage(() => import("./pages/ToAquiActivity"));
+const MercadoFacilIndex = lazyPage(() => import("./pages/mercado-facil/Index"));
+const MercadoFacilCategoria = lazyPage(() => import("./pages/mercado-facil/Categoria"));
+const MercadoFacilLoja = lazyPage(() => import("./pages/mercado-facil/Loja"));
+const MercadoFacilProduto = lazyPage(() => import("./pages/mercado-facil/Produto"));
+const MercadoFacilCarrinho = lazyPage(() => import("./pages/mercado-facil/Carrinho"));
+const MFLojistaDashboard = lazyPage(() => import("./pages/mercado-facil/LojistaDashboard"));
+const MFLojistaConfigLoja = lazyPage(() => import("./pages/mercado-facil/LojistaConfigLoja"));
+const MFLojistaProdutos = lazyPage(() => import("./pages/mercado-facil/LojistaProdutos"));
+const MFLojistaPedidos = lazyPage(() => import("./pages/mercado-facil/LojistaPedidos"));
+const MFEntregadorCadastro = lazyPage(() => import("./pages/mercado-facil/EntregadorCadastro"));
+const MFEntregadorDashboard = lazyPage(() => import("./pages/mercado-facil/EntregadorDashboard"));
+const MFEntregadorEntregas = lazyPage(() => import("./pages/mercado-facil/EntregadorEntregas"));
+const AdminMercadoFacil = lazyPage(() => import("./pages/admin/AdminMercadoFacil"));
+const AdminEntregadores = lazyPage(() => import("./pages/admin/AdminEntregadores"));
+const Financas = lazyPage(() => import("./pages/Financas"));
+const FinancasDia = lazyPage(() => import("./pages/FinancasDia"));
+const Lembretes = lazyPage(() => import("./pages/Lembretes"));
+const AdminFalhas = lazyPage(() => import("./pages/AdminFalhas"));
+
 // QueryClient instance
 const queryClient = new QueryClient();
 const AuthAwareNavbar = () => {
@@ -104,16 +112,21 @@ const AuthAwareNavbar = () => {
   const { isNative } = useNativePlatform();
   const isNativeApp = isNative;
   const location = useLocation();
+  const navigate = useNavigate();
+
+  // Tocar num lembrete abre a tela dele
+  useEffect(() => onReminderTap(navigate), [navigate]);
 
   // Fundo escuro: relógio e bateria do sistema em branco (iOS e Android)
   useEffect(() => {
     if (isNative) SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => {});
   }, [isNative]);
 
-  // Global widget sync on launch (iOS only)
+  // Global widget sync on launch (iOS e Android)
   useWidgetSyncOnLaunch(user?.id);
   useBadgeNotifications(user?.id);
   useStreakMilestones(user?.id);
+  useAdminErrorAlert(user?.id);
 
   // Hide navbar on /auth and fullscreen chat
   if (location.pathname === '/auth' || location.pathname === '/comunidade/chat' || location.pathname.startsWith('/comunidade/dm/') || /^\/to-aqui\/venue\/[^/]+\/chat$/.test(location.pathname)) return null;
@@ -127,7 +140,26 @@ const AuthAwareNavbar = () => {
   return <BottomNav />;
 };
 
+/** Se uma tela falhar, só ela mostra o aviso: o menu continua funcionando. */
+const PageArea = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  return (
+    <ErrorBoundary resetKey={pathname}>
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-background" role="status" aria-label="Carregando">
+            <div className="size-8 animate-spin rounded-full border-2 border-white/15 border-t-primary" />
+          </div>
+        }
+      >
+        {children}
+      </Suspense>
+    </ErrorBoundary>
+  );
+};
+
 const App = () => (
+  <ErrorBoundary>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
@@ -136,6 +168,7 @@ const App = () => (
         <CelebrationProvider>
         <BrowserRouter>
           <AuthAwareNavbar />
+          <PageArea>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/profile" element={<Profile />} />
@@ -220,22 +253,19 @@ const App = () => (
 
             <Route path="/financas" element={<Financas />} />
             <Route path="/financas/:date" element={<FinancasDia />} />
-
-
-
-
-
-
-
+            <Route path="/lembretes" element={<Lembretes />} />
+            <Route path="/admin/falhas" element={<AdminFalhas />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </PageArea>
         </BrowserRouter>
         </CelebrationProvider>
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;

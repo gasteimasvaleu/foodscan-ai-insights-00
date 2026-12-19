@@ -1,16 +1,15 @@
 import { useEffect } from 'react';
-import { Capacitor } from '@capacitor/core';
-import SharedData from '@/plugins/SharedDataPlugin';
+import SharedData, { widgetAvailable } from '@/plugins/SharedDataPlugin';
 import { supabase } from '@/integrations/supabase/client';
 import { calculateHydrationNutritionTotals } from '@/data/hydrationCatalog';
 
 /**
  * Syncs widget data from Supabase on app launch and when returning from background.
- * Only runs on iOS with an authenticated user.
+ * Runs on iOS and on Android versions that have the widget, with an authenticated user.
  */
 export const useWidgetSyncOnLaunch = (userId: string | undefined) => {
   useEffect(() => {
-    if (Capacitor.getPlatform() !== 'ios' || !userId) return;
+    if (!widgetAvailable() || !userId) return;
 
     const syncWidget = async () => {
       try {
@@ -35,10 +34,7 @@ export const useWidgetSyncOnLaunch = (userId: string | undefined) => {
             .select('beverage_key, volume_ml, calories, hydration_impact_ml')
             .eq('user_id', userId)
             .eq('consumption_date', today),
-          supabase
-            .from('profiles')
-            .select('hydration_goal_ml')
-            .eq('id', userId)
+          supabase.rpc('get_my_profile')
             .single(),
         ]);
 

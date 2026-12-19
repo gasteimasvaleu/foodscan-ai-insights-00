@@ -1,3 +1,4 @@
+import { PrivateImage } from "@/components/PrivateImage";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate, useParams } from "react-router-dom";
@@ -212,7 +213,7 @@ export default function DMThread() {
                   )}
                 >
                   {m.image_url && (
-                    <img src={m.image_url} alt="" className="w-full max-h-80 object-cover" />
+                    <PrivateImage src={m.image_url} alt="" className="w-full max-h-80 object-cover" />
                   )}
                   {m.content && (
                     <p className="px-3 py-2 text-sm whitespace-pre-wrap break-words">{m.content}</p>

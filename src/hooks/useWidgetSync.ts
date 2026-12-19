@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import { Capacitor } from '@capacitor/core';
-import SharedData from '@/plugins/SharedDataPlugin';
+import SharedData, { widgetAvailable } from '@/plugins/SharedDataPlugin';
 import type { DailyGoal, MealRecord } from '@/pages/DailyControl';
 
 interface WidgetSyncParams {
@@ -13,7 +12,7 @@ interface WidgetSyncParams {
 
 export const useWidgetSync = ({ goals, meals, hydrationTotals, hydrationMl = 0, hydrationTarget = 2000 }: WidgetSyncParams) => {
   useEffect(() => {
-    if (Capacitor.getPlatform() !== 'ios' || !goals) return;
+    if (!widgetAvailable() || !goals) return;
 
     const consumed = meals.reduce(
       (acc, meal) => ({

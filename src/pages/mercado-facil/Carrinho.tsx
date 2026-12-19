@@ -86,10 +86,7 @@ const Carrinho = () => {
       setProfile(null);
       return;
     }
-    supabase
-      .from("profiles")
-      .select("id, name, avatar_url, cover_url, bio, email_public, phone, address, city, state, created_at")
-      .eq("id", user.id)
+    supabase.rpc("get_my_profile")
       .maybeSingle()
       .then(({ data }) => {
         const p = (data as FullProfile | null) ?? null;

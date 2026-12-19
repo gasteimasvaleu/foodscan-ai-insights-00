@@ -32,7 +32,7 @@ interface QuizMeta {
 export default function QuizPlay() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [questions, setQuestions] = useState<Question[]>([]);
   const [quizMeta, setQuizMeta] = useState<QuizMeta | null>(null);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -46,9 +46,10 @@ export default function QuizPlay() {
   const startedAtRef = useRef<number>(0);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user) { navigate("/auth"); return; }
     init();
-  }, [user, id]);
+  }, [user, authLoading, id]);
 
   async function init() {
     setLoading(true);

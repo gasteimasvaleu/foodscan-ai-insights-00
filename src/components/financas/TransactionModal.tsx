@@ -1,3 +1,5 @@
+import { PrivateImage } from "@/components/PrivateImage";
+import { resolveFileUrl } from "@/lib/privateFiles";
 import { useEffect, useRef, useState } from "react";
 import {
   Dialog,
@@ -148,7 +150,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
       }
 
       const { data, error } = await supabase.functions.invoke("scan-receipt", {
-        body: { imageUrl },
+        body: { imageUrl: await resolveFileUrl(imageUrl) },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
@@ -307,7 +309,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
               {displayedReceipt ? (
                 <>
                   <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card">
-                    <img
+                    <PrivateImage
                       src={displayedReceipt}
                       alt="Comprovante"
                       className="w-full aspect-video object-cover"

@@ -106,7 +106,7 @@ const DailyControl = () => {
           ascending: false
         }),
         supabase.from('hydration_records').select('beverage_key, volume_ml, calories, hydration_impact_ml').eq('user_id', user.id).eq('consumption_date', today),
-        supabase.from('profiles').select('hydration_goal_ml').eq('id', user.id).single()
+        supabase.rpc('get_my_profile').single()
       ]);
 
       if (mealsError) {

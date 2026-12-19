@@ -25,8 +25,8 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
+/** Baixa uma imagem. Nos apps abre a folha do sistema (salvar em Fotos, enviar...), na web baixa o arquivo. */
 export async function downloadImage(url: string, filename = "post.png") {
-  // Native: salva no Photos
   if (Capacitor.isNativePlatform()) {
     try {
       const { Filesystem, Directory } = await import("@capacitor/filesystem");
@@ -39,11 +39,16 @@ export async function downloadImage(url: string, filename = "post.png") {
         data: base64,
         directory: Directory.Cache,
       });
-      await Share.share({
-        title: "Post Instagram",
-        url: writeRes.uri,
-        dialogTitle: "Salvar imagem",
-      });
+      try {
+        await Share.share({
+          title: "We Diet",
+          files: [writeRes.uri],
+          dialogTitle: "Salvar imagem",
+        });
+      } catch (e) {
+        // Fechar a folha sem escolher nada não é erro.
+        if (!/cancel/i.test(e instanceof Error ? e.message : String(e))) throw e;
+      }
       return;
     } catch (e) {
       console.warn("native download failed, falling back", e);

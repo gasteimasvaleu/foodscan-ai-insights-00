@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Apple, Baby, BarChart3, CalendarCheck, ChefHat, Droplets, Dumbbell, Heart, HelpCircle, Instagram, Lock, LucideIcon, MapPin, MessageCircle, Moon, Music, Repeat, Shirt, ShoppingBag, ShoppingCart, Stethoscope, Target, Timer, Trophy, Users, UtensilsCrossed, Wallet } from "lucide-react";
+import { Apple, Baby, BarChart3, Bell, CalendarCheck, ChefHat, Droplets, Dumbbell, Heart, HelpCircle, Instagram, Lock, LucideIcon, MapPin, MessageCircle, Moon, Music, Repeat, Shirt, ShoppingBag, ShoppingCart, Stethoscope, Target, Timer, Trophy, Users, UtensilsCrossed, Wallet } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { useAuthContext } from "@/contexts/AuthProvider";
 import { healthProviderName } from "@/lib/healthProvider";
@@ -25,6 +25,7 @@ const moreItems: Array<{
   { name: "Maternidade", description: "Tentantes, gestação, pós-parto e bebê", url: "/maternidade", icon: Baby, isPro: false, isExtra: true },
   { name: "Quiz", description: "Responda quizzes, ganhe pontos e dispute o ranking", url: "/quiz", icon: HelpCircle, isPro: false },
   { name: "Desafio 14 dias", description: "Cardápio, vídeos e checklist para 14 dias de transformação", url: "/desafio-14-dias", icon: CalendarCheck, isPro: false },
+  { name: "Lembretes", description: "Avisos de água, refeições e jejum no celular", url: "/lembretes", icon: Bell, isPro: false },
   { name: "Conquistas", description: "Sequência diária e medalhas desbloqueadas", url: "/conquistas", icon: Trophy, isPro: false },
 
   { name: "NutriCoach", description: "Chat com IA de nutrição e treinos", url: "/nutri-coach", icon: MessageCircle, isPro: true },
@@ -54,7 +55,7 @@ const GROUP_BY_URL: Record<string, string> = {
   "/faca-em-casa": "dieta", "/hidratacao": "dieta", "/jejum": "dieta", "/lista-de-compras": "dieta",
   "/desafio-14-dias": "dieta", "/servinutri": "dieta", "/nutricionista-que-vende": "dieta",
   "/treinos": "treino", "/objetivos": "treino", "/graficos-progresso": "treino", "/apple-health": "treino",
-  "/sono": "vida", "/maternidade": "vida", "/financas": "vida", "/musicas": "vida",
+  "/sono": "vida", "/lembretes": "vida", "/maternidade": "vida", "/financas": "vida", "/musicas": "vida",
   "/provador": "vida", "/mercado-facil": "vida", "/loja": "vida",
   "/comunidade": "comunidade", "/to-aqui": "comunidade", "/quiz": "comunidade", "/conquistas": "comunidade",
 }

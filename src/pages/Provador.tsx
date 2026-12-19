@@ -1,3 +1,5 @@
+import { downloadImage } from "@/lib/socialShare";
+import { openExternalUrl } from "@/lib/openExternal";
 import { PageIcon } from "@/components/PageIcon";
 import { useState } from "react";
 import { Sparkles, Download, RotateCcw, RefreshCw } from "lucide-react";
@@ -149,26 +151,13 @@ export default function Provador() {
 
   const handleDownload = async () => {
     if (!resultUrl) return;
-    try {
-      const resp = await fetch(resultUrl);
-      const blob = await resp.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `wediet-provador-${Date.now()}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch {
-      toast.error("Não foi possível baixar a imagem.");
-    }
+    await downloadImage(resultUrl, `wediet-provador-${Date.now()}.png`);
   };
 
   const handleShareWhatsApp = () => {
     if (!resultUrl) return;
     const text = `Olha o look que provei no We Diet! ${resultUrl}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    openExternalUrl(`https://wa.me/?text=${encodeURIComponent(text)}`);
   };
 
   if (authLoading) {

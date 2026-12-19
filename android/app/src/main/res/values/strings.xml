@@ -4,4 +4,11 @@
     <string name="title_activity_main">We Diet</string>
     <string name="package_name">app.dietainteligente</string>
     <string name="custom_url_scheme">app.dietainteligente</string>
+    <string name="widget_description">Calorias, macros e água do seu dia</string>
+    <string name="widget_kcal_left">kcal restam</string>
+    <string name="widget_protein">Proteínas</string>
+    <string name="widget_carbs">Carboidratos</string>
+    <string name="widget_fats">Gorduras</string>
+    <string name="widget_water">Água</string>
+    <string name="widget_empty">Abra o We Diet para ver seu dia aqui</string>
 </resources>

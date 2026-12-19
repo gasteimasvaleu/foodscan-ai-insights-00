@@ -13,7 +13,9 @@ export interface UploadResult {
 export const uploadToSupabase = async (
   file: File,
   folder: string,
-  onProgress?: (progress: UploadProgress) => void
+  onProgress?: (progress: UploadProgress) => void,
+  /** Fotos pessoais vão para "assessments", que é privado. */
+  bucket: 'nutritionist-ads' | 'assessments' = 'nutritionist-ads'
 ): Promise<UploadResult> => {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
@@ -25,7 +27,7 @@ export const uploadToSupabase = async (
 
   try {
     const { data, error } = await supabase.storage
-      .from('nutritionist-ads')
+      .from(bucket)
       .upload(filePath, file, {
         cacheControl: '3600',
         upsert: false
@@ -39,7 +41,7 @@ export const uploadToSupabase = async (
 
     // Get public URL
     const { data: { publicUrl } } = supabase.storage
-      .from('nutritionist-ads')
+      .from(bucket)
       .getPublicUrl(filePath);
 
     return {

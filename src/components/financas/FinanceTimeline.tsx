@@ -1,3 +1,4 @@
+import { PrivateImage } from "@/components/PrivateImage";
 import { Pencil, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -88,7 +89,7 @@ export function FinanceTimeline({
                 )}
               >
                 {tx.receipt_url && (
-                  <img
+                  <PrivateImage
                     src={tx.receipt_url}
                     alt="Comprovante"
                     loading="lazy"

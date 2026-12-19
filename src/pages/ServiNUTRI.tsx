@@ -1,6 +1,6 @@
 import { AppPageHeader } from '@/components/AppPageHeader';
 import React, { useState, useEffect } from 'react';
-import servinutriHero from '@/assets/servinutri-hero.jpg';
+import servinutriHero from '@/assets/servinutri-hero.webp';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';

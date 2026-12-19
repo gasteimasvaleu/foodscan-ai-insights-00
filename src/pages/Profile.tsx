@@ -1,3 +1,4 @@
+import { widgetAvailable } from "@/plugins/SharedDataPlugin";
 import { AppSection } from "@/components/AppSection";
 import { ProfileRow } from "@/components/profile/ProfileRow";
 import { APP_VERSION, APP_BUILD_LABEL } from '@/config/version';
@@ -68,10 +69,7 @@ export default function Profile() {
 
   const loadProfileData = async () => {
     try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user?.id)
+      const { data, error } = await supabase.rpc("get_my_profile")
         .single();
 
       if (error) throw error;
@@ -286,8 +284,8 @@ export default function Profile() {
             <ProfileRow icon={Dumbbell} title="Ficha de Treino" description="Monte seu treino semanal" onClick={() => navigate("/profile/workout")} />
             <ProfileRow icon={ClipboardList} title="Avaliação Física" description="Registre suas medidas" onClick={() => navigate("/profile/assessment")} />
             <ProfileRow icon={Salad} title="Minhas Dietas" description="Monte sua dieta" onClick={() => navigate("/profile/diets")} />
-            {isNative && isIOS && (
-              <ProfileRow icon={Smartphone} title="Widget iOS" description="Adicione o widget na tela inicial" onClick={() => navigate("/widget-guide")} />
+            {widgetAvailable() && (
+              <ProfileRow icon={Smartphone} title="Widget" description="Adicione o widget na tela inicial" onClick={() => navigate("/widget-guide")} />
             )}
           </AppSection>
 

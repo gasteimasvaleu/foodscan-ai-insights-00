@@ -3,6 +3,9 @@ import { Capacitor } from '@capacitor/core'
 import { sync as liveUpdateSync } from '@capacitor/live-updates'
 import App from './App.tsx'
 import './index.css'
+import { installErrorReporter } from './lib/errorReporter'
+
+installErrorReporter();
 
 const isNative = Capacitor.isNativePlatform();
 
