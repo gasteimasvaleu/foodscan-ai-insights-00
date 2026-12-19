@@ -207,7 +207,8 @@ const NutriCoach = () => {
   return (
     <div className="h-[100dvh] bg-background flex flex-col overflow-hidden">
       <Navbar />
-      <div className="flex-1 flex flex-col min-h-0 px-4 pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 max-w-3xl mx-auto w-full">
+      {/* pb = posição do menu inferior (.liquid-nav) + altura dele com a câmera (70px) + 8px de folga */}
+      <div className="flex-1 flex flex-col min-h-0 px-4 pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(max(10px,env(safe-area-inset-bottom)-8px)+78px)] max-w-3xl mx-auto w-full">
         {/* Card título */}
         <div className="shrink-0 glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
           <PageIcon name="nutricoach" />
@@ -215,7 +216,7 @@ const NutriCoach = () => {
         </div>
 
         {/* Chat inline */}
-        <div className="mt-4 mb-4 flex-1 flex flex-col min-h-0 rounded-2xl bg-card border border-primary/20 shadow-sm overflow-hidden">
+        <div className="mt-3 flex-1 flex flex-col min-h-0 rounded-2xl bg-card border border-primary/20 shadow-sm overflow-hidden">
           {/* Messages */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-4 min-w-0">
             {messages.map((msg, i) => (
@@ -233,7 +234,7 @@ const NutriCoach = () => {
                   }`}
                 >
                   {msg.role === 'assistant' ? (
-                    <div className="prose prose-sm dark:prose-invert max-w-none min-w-0 break-words overflow-hidden [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [word-break:break-word] [overflow-wrap:anywhere]">
+                    <div className="prose prose-sm dark:prose-invert max-w-none min-w-0 break-words overflow-hidden [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:marker:text-primary [word-break:break-word] [overflow-wrap:anywhere]">
                       <ReactMarkdown>{msg.content}</ReactMarkdown>
                     </div>
                   ) : (
