@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Capacitor } from '@capacitor/core';
 import KineticDotsLoader from '@/components/ui/kinetic-dots-loader';
 
+// Vídeo de abertura da web/Android (arquivo em public/). Com null, mostra só a imagem.
+const SPLASH_VIDEO: string | null = null;
+
 interface SplashScreenProps {
   onComplete: () => void;
 }
@@ -69,10 +72,29 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // WEB / PWA / ANDROID: mantém a animação de vídeo com fallback pra imagem.
+  // WEB / PWA / ANDROID: vídeo quando SPLASH_VIDEO existe; senão, a imagem.
   // ──────────────────────────────────────────────────────────────────────────
   return <WebSplash isVisible={isVisible} onEnd={handleEnd} />;
 };
+
+// Arte vertical no celular; em tela larga (iPad, desktop), a quadrada, para o logo não ficar gigante.
+const SplashImage: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <picture>
+    <source media="(min-aspect-ratio: 2/3)" srcSet="/splash-wide.webp" />
+    <img
+      src="/splash.webp"
+      alt=""
+      className={`absolute inset-0 w-full h-full object-cover pointer-events-none select-none ${className}`}
+      draggable={false}
+    />
+  </picture>
+);
+
+const SplashDots = () => (
+  <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none" style={{ top: '70%' }}>
+    <KineticDotsLoader size={12} gap={8} />
+  </div>
+);
 
 // ─── Native iOS variant (image only, no <video> ever in DOM) ──────────────────
 
@@ -93,20 +115,10 @@ const NativeIOSSplash: React.FC<{ isVisible: boolean; onShortTimeout: () => void
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background"
         >
-          <img
-            src="/splash-frame.png"
-            alt=""
-            className="w-full h-full object-cover pointer-events-none select-none"
-            draggable={false}
-          />
-          <div
-            className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
-            style={{ top: '72%' }}
-          >
-            <KineticDotsLoader />
-          </div>
+          <SplashImage />
+          <SplashDots />
         </motion.div>
       )}
     </AnimatePresence>
@@ -116,7 +128,7 @@ const NativeIOSSplash: React.FC<{ isVisible: boolean; onShortTimeout: () => void
 // ─── Web / PWA / Android variant (video with image fallback) ──────────────────
 
 const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisible, onEnd }) => {
-  const [videoFailed, setVideoFailed] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(!SPLASH_VIDEO);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -145,14 +157,13 @@ const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisi
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background"
         >
           {videoFailed ? (
-            <img
-              src="/splash-frame.png"
-              alt=""
-              className="w-full h-full object-cover pointer-events-none"
-            />
+            <>
+              <SplashImage />
+              <SplashDots />
+            </>
           ) : (
             <video
               ref={videoRef}
@@ -162,24 +173,17 @@ const WebSplash: React.FC<{ isVisible: boolean; onEnd: () => void }> = ({ isVisi
               preload="auto"
               disablePictureInPicture
               controls={false}
-              poster="/splash-frame.png"
+              poster="/splash.webp"
               onPlaying={() => setPlaying(true)}
               onEnded={onEnd}
               onLoadedData={handleLoadedData}
               onError={() => setVideoFailed(true)}
               className="w-full h-full object-cover pointer-events-none"
               {...({ 'webkit-playsinline': '' } as any)}
-              src="/splashrosa.mp4"
+              src={SPLASH_VIDEO ?? undefined}
             />
           )}
-          {!videoFailed && !playing && (
-            <img
-              src="/splash-frame.png"
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-              draggable={false}
-            />
-          )}
+          {!videoFailed && !playing && <SplashImage />}
         </motion.div>
       )}
     </AnimatePresence>

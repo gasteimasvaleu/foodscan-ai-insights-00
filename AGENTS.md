@@ -8,7 +8,7 @@
 - Edge functions: x-app-platform is ios-native | android-native | web; any per-platform rule treats android-native like ios-native.
 - Android login uses GoogleSignInButton (system browser OAuth + app deep link via oauthDeepLink/useOAuthDeepLink); iOS keeps native Sign in with Apple. Never use in-page signInWithOAuth — it fails in the native app.
 - Health UI text uses healthProviderName() (Apple Health / Health Connect); public/privacypolicy.html is required by Health Connect.
-- SplashScreen keeps both branches: iOS native image, web/Android video.
+- SplashScreen keeps both branches: iOS native always image (never mount `<video>`); web/Android play `SPLASH_VIDEO` when set, else the image. Art: `public/splash.webp` (phone) and `public/splash-wide.webp` (tablet/desktop).
 - Do not change capacitor.config.ts, appflow.config.json, scripts/cap-sync.sh or package.json allowScripts; warn the user with per-platform impact first.
 
 ## Home bento
