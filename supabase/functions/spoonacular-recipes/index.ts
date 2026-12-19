@@ -1,3 +1,4 @@
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
@@ -46,6 +47,9 @@ serve(async (req) => {
   }
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const apiKey = Deno.env.get('SPOONACULAR_API_KEY');
     const openaiKey = Deno.env.get('LOVABLE_API_KEY');
     if (!apiKey) {

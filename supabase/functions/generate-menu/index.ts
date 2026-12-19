@@ -1,3 +1,4 @@
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
@@ -14,6 +15,9 @@ serve(async (req) => {
   }
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const { favoriteIngredients, specificRequirements, maxCalories } = await req.json();
 
     if (!LOVABLE_API_KEY) {

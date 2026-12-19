@@ -1,3 +1,4 @@
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-app-platform, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, *',
@@ -21,6 +22,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const { motherImage, fatherImage } = await req.json();
     if (!motherImage || !fatherImage) {
       return new Response(JSON.stringify({ error: 'Envie ambas as fotos (mãe e pai)' }),

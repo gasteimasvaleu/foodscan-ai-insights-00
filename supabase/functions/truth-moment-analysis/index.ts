@@ -1,4 +1,4 @@
-
+import { rejectIfNotSignedIn } from "../_shared/auth.ts";
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
@@ -16,6 +16,9 @@ serve(async (req) => {
   }
 
   try {
+    const denied = await rejectIfNotSignedIn(req, corsHeaders);
+    if (denied) return denied;
+
     const { analysis, goals, consumed } = await req.json();
 
     if (!openAIApiKey) {
