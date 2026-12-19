@@ -88,7 +88,7 @@ export const FoodDetailsCard: React.FC<FoodDetailsCardProps> = ({ elements, anal
         </CollapsibleTrigger>
         
         <CollapsibleContent>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4">
             {/* Resumo da Análise */}
             {analysisData?.analysis_summary && (
               <div className="bg-white/[0.07] rounded-lg p-4 border border-blue-400/25">

@@ -174,18 +174,18 @@ export default function Desafio14Dias() {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-32 space-y-4">
+        <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-32 space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="relative rounded-3xl bg-card border-2 border-[#FD46A1]/20 shadow-[0_8px_30px_-10px_rgba(253,70,161,0.25)] p-6 overflow-hidden"
+            className="relative rounded-3xl bg-card border-2 border-[#FD46A1]/20 shadow-[0_8px_30px_-10px_rgba(253,70,161,0.25)] p-4 overflow-hidden"
           >
             {/* Soft decorative blob */}
             <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#FD46A1]/10 blur-3xl" />
 
             {/* Title */}
-            <h1 className="text-2xl font-extrabold text-foreground leading-tight">
+            <h1 className="text-lg font-semibold text-foreground leading-tight">
               Seu desafio
             </h1>
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#FD46A1] mt-1">
@@ -216,13 +216,13 @@ export default function Desafio14Dias() {
 
               {/* Big number */}
               <div className="flex-1">
-                <div className="text-5xl font-black text-foreground leading-none">14</div>
+                <div className="text-4xl font-semibold text-foreground leading-none">14</div>
                 <p className="text-sm text-muted-foreground mt-1.5">dias para uma<br />nova versão</p>
               </div>
             </div>
 
             {/* Progress section */}
-            <div className="mt-6 relative">
+            <div className="mt-3 relative">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm">
                   <span className="font-semibold text-foreground">Próximo marco:</span>{" "}
@@ -248,7 +248,7 @@ export default function Desafio14Dias() {
             </div>
           </motion.div>
 
-          <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm space-y-4">
+          <Card className="bg-card rounded-3xl p-4 border-0 shadow-sm space-y-4">
             <div>
               <label className="text-base font-medium block mb-2">Seu peso inicial (kg)</label>
               <Input
@@ -258,7 +258,7 @@ export default function Desafio14Dias() {
                 placeholder="Ex.: 72.5"
                 value={initWeight}
                 onChange={(e) => setInitWeight(e.target.value)}
-                className="text-base h-12 rounded-2xl"
+                className="text-base h-10 rounded-2xl"
               />
             </div>
             <div>
@@ -273,7 +273,7 @@ export default function Desafio14Dias() {
             <Button
               onClick={saveOnboarding}
               disabled={savingProfile}
-              className="w-full h-12 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-base font-semibold"
+              className="w-full h-10 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-base font-semibold"
             >
               Começar o desafio
             </Button>
@@ -325,11 +325,11 @@ export default function Desafio14Dias() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-32 space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-32 space-y-3">
         {/* Header */}
-        <Card className="glass-panel rounded-3xl p-6">
+        <Card className="glass-panel rounded-3xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <h1 className="text-xl font-bold text-[#FD46A1]">Desafio 14 dias</h1>
+            <h1 className="text-lg font-semibold text-[#FD46A1]">Desafio 14 dias</h1>
             <div className="flex items-center gap-1 text-[#FD46A1]">
               <Flame size={18} />
               <span className="text-base font-semibold">{completedCount}/14</span>
@@ -344,7 +344,7 @@ export default function Desafio14Dias() {
         {/* Peso */}
         {profile.initial_weight != null && (
           <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-[#FD46A1] via-[#FF8FC4] to-primary/20 shadow-lg shadow-[#FD46A1]/10">
-            <div className="rounded-[22px] bg-white/[0.07] backdrop-blur-md p-5 overflow-hidden relative">
+            <div className="rounded-[22px] bg-white/[0.07] backdrop-blur-md p-4 overflow-hidden relative">
               {/* Decorative blob */}
               <div aria-hidden className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#FD46A1]/10 blur-2xl" />
 
@@ -374,7 +374,7 @@ export default function Desafio14Dias() {
               </div>
 
               <div className="flex items-baseline gap-1.5 relative">
-                <span className="text-4xl font-black text-[#FD46A1] leading-none tracking-tight">
+                <span className="text-3xl font-semibold text-[#FD46A1] leading-none tracking-tight">
                   {lastWeight?.toFixed(1)}
                 </span>
                 <span className="text-base font-semibold text-[#FD46A1]/70">kg</span>
@@ -395,7 +395,7 @@ export default function Desafio14Dias() {
         )}
 
         {/* Conquistas */}
-        <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm">
+        <Card className="bg-card rounded-3xl p-4 border-0 shadow-sm">
           <p className="text-base mb-3">Conquistas</p>
           <div className="grid grid-cols-3 gap-3">
             {achievements.map((a) => {
@@ -405,7 +405,7 @@ export default function Desafio14Dias() {
                   key={a.id}
                   className={`rounded-2xl p-3 text-center ${earned ? "bg-primary/15" : "bg-muted opacity-50"}`}
                 >
-                  <div className="text-3xl">{a.icon}</div>
+                  <div className="text-2xl">{a.icon}</div>
                   <p className="text-xs mt-1 font-medium">{a.name}</p>
                 </div>
               );
@@ -414,7 +414,7 @@ export default function Desafio14Dias() {
         </Card>
 
         {/* Dias */}
-        <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm">
+        <Card className="bg-card rounded-3xl p-4 border-0 shadow-sm">
           <p className="text-base mb-3">Seus 14 dias</p>
           <div className="grid grid-cols-2 gap-3">
             {challengeData.map((d) => {
@@ -455,7 +455,7 @@ export default function Desafio14Dias() {
           <AlertDialogTrigger asChild>
             <Button
               variant="outline"
-              className="w-full h-12 rounded-2xl border-[#FD46A1]/30 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1] font-semibold"
+              className="w-full h-10 rounded-2xl border-[#FD46A1]/30 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1] font-semibold"
             >
               <RotateCcw size={16} className="mr-2" />
               Resetar desafio e começar de novo
@@ -634,7 +634,7 @@ function DayView({
     <>
     <div className="space-y-4">
       {/* Header inspirado no card de Conquistas */}
-      <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-6">
+      <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-4">
         <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-primary/15 rounded-full blur-3xl opacity-50" />
         <div className="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 bg-[#FD46A1] rounded-full blur-3xl opacity-10" />
 
@@ -648,18 +648,18 @@ function DayView({
 
         <div className="relative z-10">
           {/* Header texto */}
-          <div className="mb-6 pr-10">
-            <h3 className="text-foreground text-lg font-bold leading-none mb-1">{data.title}</h3>
+          <div className="mb-3 pr-10">
+            <h3 className="text-foreground text-base font-semibold leading-none mb-1">{data.title}</h3>
             <p className="text-[#FD46A1] text-xs font-semibold uppercase tracking-wider">
               Dia {day} de 14
             </p>
           </div>
 
           {/* Visual principal: ícone + número */}
-          <div className="flex items-center gap-5 mb-6">
+          <div className="flex items-center gap-5 mb-3">
             <div className="relative shrink-0">
               <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FD46A1] to-[#ff7eb3] flex items-center justify-center shadow-lg shadow-pink-200">
-                <DayIcon className="h-12 w-12 text-white" fill="white" />
+                <DayIcon className="h-8 w-8 text-white" fill="white" />
               </div>
               <div className="absolute -bottom-2 -right-2 bg-popover px-2 py-1 rounded-lg shadow-sm border border-white/10 whitespace-nowrap">
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">
@@ -668,8 +668,8 @@ function DayView({
               </div>
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-5xl font-extrabold text-foreground tracking-tight leading-none">
-                {checkedCount}<span className="text-2xl text-muted-foreground font-bold">/4</span>
+              <span className="text-4xl font-semibold text-foreground tracking-tight leading-none">
+                {checkedCount}<span className="text-xl text-muted-foreground font-semibold">/4</span>
               </span>
               <span className="text-sm font-medium text-muted-foreground mt-1">itens hoje</span>
             </div>
@@ -785,7 +785,7 @@ function DayView({
                 placeholder="kg"
                 value={weightInput}
                 onChange={(e) => setWeightInput(e.target.value)}
-                className="text-base h-11 rounded-xl"
+                className="text-base h-10 rounded-xl"
               />
             </Card>
             <Card className="bg-card rounded-2xl p-4 border shadow-none">
@@ -832,7 +832,7 @@ function DayView({
                   <button
                     type="button"
                     onClick={removePhoto}
-                    className="px-4 h-11 rounded-2xl border border-destructive/30 text-destructive text-sm font-medium"
+                    className="px-4 h-10 rounded-2xl border border-destructive/30 text-destructive text-sm font-medium"
                   >
                     Remover
                   </button>
@@ -853,7 +853,7 @@ function DayView({
               onClick={() => save(false)}
               disabled={saving}
               variant="outline"
-              className="w-full h-12 rounded-2xl"
+              className="w-full h-10 rounded-2xl"
             >
               Salvar rascunho e voltar depois
             </Button>
@@ -876,7 +876,7 @@ function DayView({
             <Button
               onClick={() => save(true)}
               disabled={saving || !allChecked || isCompleted}
-              className="h-11 px-4 rounded-xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white font-semibold shrink-0"
+              className="h-10 px-4 rounded-xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white font-semibold shrink-0"
             >
               {isCompleted ? (
                 <><Trophy className="mr-1.5" size={16} /> Concluído</>

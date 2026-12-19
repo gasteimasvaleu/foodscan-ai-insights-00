@@ -53,7 +53,7 @@ export const SelectShoppingListModal = ({
           </button>
 
           <div className="p-5 flex flex-col gap-3 overflow-y-auto max-h-[80vh]">
-            <h2 className="text-lg font-bold text-foreground pr-8">{title}</h2>
+            <h2 className="text-base font-semibold text-foreground pr-8">{title}</h2>
 
             <Button
               onClick={() => setCreateOpen(true)}

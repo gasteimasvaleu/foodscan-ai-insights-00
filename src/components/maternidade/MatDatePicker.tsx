@@ -35,7 +35,7 @@ export function MatDatePicker({ value, onChange, placeholder = 'Selecionar data'
           type="button"
           variant="outline"
           className={cn(
-            'w-full h-12 rounded-xl bg-card text-base font-normal justify-between px-4 text-left border border-input',
+            'w-full h-10 rounded-xl bg-card text-base font-normal justify-between px-4 text-left border border-input',
             !date && 'text-muted-foreground',
             className,
           )}
@@ -92,7 +92,7 @@ export function MatDateTimePicker({ value, onChange, className }: DateTimePicker
         type="time"
         value={time}
         onChange={(e) => onChange(joinDateTime(date || new Date().toISOString().slice(0, 10), e.target.value))}
-        className="text-base h-12 rounded-xl appearance-none text-left w-[110px]"
+        className="text-base h-10 rounded-xl appearance-none text-left w-[110px]"
       />
     </div>
   );

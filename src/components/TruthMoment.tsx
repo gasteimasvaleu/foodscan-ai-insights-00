@@ -11,10 +11,10 @@ interface TruthMomentProps {
 
 export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoading }) => {
   const getScoreIcon = () => {
-    if (score >= 8) return <Trophy className="w-8 h-8 text-yellow-400" />;
-    if (score >= 6) return <Star className="w-8 h-8 text-blue-400" />;
-    if (score >= 4) return <Zap className="w-8 h-8 text-orange-400" />;
-    return <Frown className="w-8 h-8 text-red-400" />;
+    if (score >= 8) return <Trophy className="w-6 h-6 text-yellow-400" />;
+    if (score >= 6) return <Star className="w-6 h-6 text-blue-400" />;
+    if (score >= 4) return <Zap className="w-6 h-6 text-orange-400" />;
+    return <Frown className="w-6 h-6 text-red-400" />;
   };
 
   const getScoreColor = () => {
@@ -34,7 +34,7 @@ export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoa
 
   if (isLoading) {
     return (
-      <div className="glass-panel rounded-3xl p-4 mt-6">
+      <div className="glass-panel rounded-3xl p-4 mt-4">
         <div className="text-center py-8">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto mb-4"></div>
           <p className="text-muted-foreground">Analisando seu desempenho... 🤔</p>
@@ -46,20 +46,20 @@ export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoa
   if (!feedback) return null;
 
   return (
-    <div className="glass-panel rounded-3xl p-4 mt-6 animate-scale-in">
-      <div className="text-center mb-6 animate-fade-in">
+    <div className="glass-panel rounded-3xl p-4 mt-4 animate-scale-in">
+      <div className="text-center mb-4 animate-fade-in">
         <div className="flex justify-center mb-4 transform transition-transform duration-300 hover:scale-110">
           {getScoreIcon()}
         </div>
-        <h3 className="text-3xl font-bold text-foreground mb-3">{getTitle()}</h3>
+        <h3 className="text-base font-semibold text-foreground mb-3">{getTitle()}</h3>
         <div className={`inline-flex items-center px-6 py-3 rounded-full ${getScoreColor()} shadow-lg transform transition-transform duration-200 hover:scale-105`}>
-          <span className="text-3xl font-bold">Nota: {score}/10</span>
+          <span className="text-2xl font-semibold">Nota: {score}/10</span>
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-white/[0.06] to-white/[0.06] rounded-2xl p-6 shadow-inner">
+      <div className="bg-gradient-to-br from-white/[0.06] to-white/[0.06] rounded-2xl p-4 shadow-inner">
         <div className="prose prose-gray max-w-none">
-          <p className="text-foreground leading-relaxed whitespace-pre-wrap text-lg font-medium">
+          <p className="text-foreground leading-relaxed whitespace-pre-wrap text-base font-medium">
             {feedback}
           </p>
         </div>

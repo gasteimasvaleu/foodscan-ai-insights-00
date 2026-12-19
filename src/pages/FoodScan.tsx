@@ -85,12 +85,12 @@ const FoodScan = () => {
         <Navbar />
         <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
           <div className="container max-w-4xl mx-auto px-[13px] pb-8">
-            <div className="max-w-md mx-auto space-y-8">
+            <div className="max-w-md mx-auto space-y-3">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-foreground mb-4">
+                <h1 className="text-lg font-semibold text-foreground mb-4">
                   Acesso Restrito
                 </h1>
-                <p className="text-muted-foreground mb-8">
+                <p className="text-muted-foreground mb-3">
                   Você precisa estar logado para acessar o FoodScan
                 </p>
               </div>

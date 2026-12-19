@@ -95,13 +95,13 @@ const Auth = () => {
                 <>
                   {token && (
                     <div className="flex flex-col items-center gap-2 mb-2">
-                      <Crown className="w-10 h-10 text-yellow-400 drop-shadow-lg" />
+                      <Crown className="w-7 h-7 text-yellow-400 drop-shadow-lg" />
                       <span className="text-xs font-semibold uppercase tracking-wider text-yellow-300 bg-yellow-500/15 px-3 py-1 rounded-full">
                         Acesso VIP
                       </span>
                     </div>
                   )}
-                  <CardTitle className="text-2xl font-bold text-primary">
+                  <CardTitle className="text-base font-semibold text-primary">
                     {token ? 'Você recebeu um Acesso VIP!' : 'Crie sua conta'}
                   </CardTitle>
                   {token && (
@@ -112,8 +112,8 @@ const Auth = () => {
                 </>
               ) : (
                 <div className="flex flex-col items-center gap-3">
-                  <CheckCircle2 className="w-14 h-14 text-volt" />
-                  <CardTitle className="text-2xl font-bold text-primary">
+                  <CheckCircle2 className="w-9 h-9 text-volt" />
+                  <CardTitle className="text-base font-semibold text-primary">
                     Cadastro realizado!
                   </CardTitle>
                 </div>
@@ -164,7 +164,7 @@ const Auth = () => {
                   </p>
                   <Button
                     onClick={handleOpenAppStore}
-                    className="w-full flex items-center justify-center gap-2 bg-black hover:bg-gray-800 text-white rounded-xl py-6 text-base"
+                    className="w-full flex items-center justify-center gap-2 bg-black hover:bg-gray-800 text-white rounded-xl py-6 text-sm"
                   >
                     <Apple className="w-5 h-5" />
                     Baixar na App Store

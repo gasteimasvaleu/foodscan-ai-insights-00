@@ -182,7 +182,7 @@ const Loja = () => {
               </Button>
             </div>
             {filteredResults.length === 0 ? (
-              <div className="bg-white/[0.07] rounded-2xl p-8 text-center">
+              <div className="bg-white/[0.07] rounded-2xl p-5 text-center">
                 <p className="text-sm text-muted-foreground">
                   Nenhum produto encontrado.
                 </p>

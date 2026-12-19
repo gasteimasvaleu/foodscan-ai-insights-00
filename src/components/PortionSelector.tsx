@@ -84,10 +84,10 @@ export const PortionSelector: React.FC<PortionSelectorProps> = ({
   };
 
   return (
-    <div className="bg-white/[0.06] border border-white/20 rounded-3xl p-6">
+    <div className="bg-white/[0.06] border border-white/20 rounded-3xl p-4">
       <div className="flex items-center justify-center space-x-3 mb-4">
         <div className="text-center">
-          <h4 className="text-lg font-semibold text-foreground">
+          <h4 className="text-base font-semibold text-foreground">
             Ajustar Porção
           </h4>
           <p className="text-sm text-muted-foreground">

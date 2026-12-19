@@ -133,7 +133,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   if (loading) {
     return (
       <Card className="glass-panel rounded-[28px]">
-        <CardContent className="p-6">
+        <CardContent className="p-4">
           <div className="text-center">Carregando...</div>
         </CardContent>
       </Card>
@@ -221,7 +221,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
               loading="lazy"
             />
           </div>
-          <CardTitle className="text-center text-foreground text-lg">
+          <CardTitle className="text-center text-foreground text-base">
             We Diet - Dieta Inteligente
           </CardTitle>
         </CardHeader>

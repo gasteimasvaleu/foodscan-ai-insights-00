@@ -47,7 +47,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
             <img src={post.image_url} alt={post.theme} className="w-full h-full object-cover" />
           ) : (
             <div className="flex flex-col items-center gap-2 text-muted-foreground">
-              <ImageIcon className="w-10 h-10" />
+              <ImageIcon className="w-7 h-7" />
               <span className="text-sm">Sem imagem</span>
             </div>
           )}

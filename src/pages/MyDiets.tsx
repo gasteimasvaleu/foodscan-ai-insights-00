@@ -158,7 +158,7 @@ export default function MyDiets() {
       <>
         <Navbar />
         <div className="min-h-screen bg-background px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
-          <div className="max-w-4xl mx-auto space-y-6">
+          <div className="max-w-4xl mx-auto space-y-3">
         <div className="flex flex-col gap-4">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
@@ -187,7 +187,7 @@ export default function MyDiets() {
                   <Card key={group.value} className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
                     <CardHeader className="pl-5">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-lg">{group.label}</CardTitle>
+                        <CardTitle className="text-base">{group.label}</CardTitle>
                         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                           <DialogTrigger asChild>
                             <Button

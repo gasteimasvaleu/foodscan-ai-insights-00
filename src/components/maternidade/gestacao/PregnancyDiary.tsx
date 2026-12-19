@@ -48,10 +48,10 @@ export const PregnancyDiary = () => {
     setSelSymptoms((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
-    <div className="glass-panel rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-4 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base text-foreground">Diário da Gestação</h3>
+          <h3 className="text-sm text-foreground">Diário da Gestação</h3>
           <p className="text-xs text-muted-foreground mt-0.5">Registre memórias e sintomas</p>
         </div>
         <Button
@@ -111,7 +111,7 @@ export const PregnancyDiary = () => {
                         active ? 'bg-[#FD46A1] text-white' : 'bg-white/[0.07] text-[#FD46A1] border border-white/10'
                       }`}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-5 h-5" />
                     </button>
                   );
                 })}

@@ -589,7 +589,7 @@ export default function ToAquiChat() {
                 {!targetIsAnon && targetInfo?.avatar_url ? (
                   <img src={targetInfo.avatar_url} alt={targetName} className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-lg font-bold text-[#FD46A1]">
+                  <span className="text-base font-semibold text-[#FD46A1]">
                     {targetIsAnon ? "?" : targetName.slice(0, 1).toUpperCase()}
                   </span>
                 )}
@@ -610,9 +610,9 @@ export default function ToAquiChat() {
                 onClick={() => sendInteraction(it.type)}
                 className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-primary/15 active:scale-95 transition disabled:opacity-50"
               >
-                <span className="text-3xl">
+                <span className="text-2xl">
                   {sendingInteraction === it.type ? (
-                    <Loader2 className="w-7 h-7 animate-spin text-[#FD46A1]" />
+                    <Loader2 className="w-5 h-5 animate-spin text-[#FD46A1]" />
                   ) : (
                     it.emoji
                   )}
@@ -629,7 +629,7 @@ export default function ToAquiChat() {
               }}
               className="col-span-2 flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#FD46A1]/10 border-2 border-[#FD46A1]/30 active:scale-95 transition disabled:opacity-50"
             >
-              <Search className="w-7 h-7 text-[#FD46A1]" />
+              <Search className="w-5 h-5 text-[#FD46A1]" />
               <span className="text-sm text-foreground">Já sei quem é você</span>
               <span className="text-[10px] text-muted-foreground">Acertou? Vira match revelado 🎉</span>
             </button>

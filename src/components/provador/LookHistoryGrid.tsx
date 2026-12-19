@@ -61,7 +61,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
 
   if (history.length === 0) {
     return (
-      <div className="bg-primary/10 border border-primary/10 rounded-2xl p-6 text-center text-sm text-muted-foreground">
+      <div className="bg-primary/10 border border-primary/10 rounded-2xl p-4 text-center text-sm text-muted-foreground">
         Seus looks gerados aparecerão aqui.
       </div>
     );
@@ -104,7 +104,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
                 <Button
                   onClick={() => handleDownload(selected.result_url)}
                   variant="outline"
-                  className="h-11 rounded-2xl border-primary/30 text-primary"
+                  className="h-10 rounded-2xl border-primary/30 text-primary"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Baixar
@@ -113,7 +113,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
                   onClick={handleDelete}
                   disabled={deleting}
                   variant="outline"
-                  className="h-11 rounded-2xl border-destructive/30 text-destructive hover:bg-destructive/10"
+                  className="h-10 rounded-2xl border-destructive/30 text-destructive hover:bg-destructive/10"
                 >
                   {deleting ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />

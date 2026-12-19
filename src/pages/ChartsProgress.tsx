@@ -277,7 +277,7 @@ export default function ChartsProgress() {
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="container max-w-4xl mx-auto px-[13px]">
             <div className="max-w-md mx-auto text-center space-y-4">
-              <h1 className="text-3xl font-bold text-foreground">Acesso Restrito</h1>
+              <h1 className="text-lg font-semibold text-foreground">Acesso Restrito</h1>
               <p className="text-muted-foreground">Você precisa estar logado para acessar esta página.</p>
               <Button onClick={() => navigate("/")} className="mt-4">Retornar à Página Inicial</Button>
             </div>
@@ -290,7 +290,7 @@ export default function ChartsProgress() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg">Carregando...</p>
+        <p className="text-base">Carregando...</p>
       </div>
     );
   }
@@ -307,10 +307,10 @@ export default function ChartsProgress() {
 
           <AppSection title="Estatísticas gerais" tone="dark" className="mb-3">
             <div className="grid grid-cols-2 gap-y-4 md:grid-cols-4">
-              <div className="text-center"><Utensils className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalMeals}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Refeições</p></div>
-              <div className="text-center"><Flame className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalCaloriesConsumed.toLocaleString()}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Calorias</p></div>
-              <div className="text-center"><Dumbbell className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.totalExercises}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Exercícios</p></div>
-              <div className="text-center"><Calendar className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-xl font-semibold text-bento-on">{stats.activeDays}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Dias ativos</p></div>
+              <div className="text-center"><Utensils className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-lg font-semibold text-bento-on">{stats.totalMeals}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Refeições</p></div>
+              <div className="text-center"><Flame className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-lg font-semibold text-bento-on">{stats.totalCaloriesConsumed.toLocaleString()}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Calorias</p></div>
+              <div className="text-center"><Dumbbell className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-lg font-semibold text-bento-on">{stats.totalExercises}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Exercícios</p></div>
+              <div className="text-center"><Calendar className="mx-auto h-4 w-4 text-primary" /><p className="mt-1.5 text-lg font-semibold text-bento-on">{stats.activeDays}</p><p className="mt-0.5 text-[11px] text-bento-on/50">Dias ativos</p></div>
             </div>
           </AppSection>
 
@@ -399,7 +399,7 @@ export default function ChartsProgress() {
                               </div>
                               <div className="p-4 bg-muted rounded-lg">
                                 <p className="text-sm text-muted-foreground mb-2">TMB Calculada:</p>
-                                <p className="text-2xl font-bold text-primary">{calculateBMR()} kcal/dia</p>
+                                <p className="text-xl font-semibold text-primary">{calculateBMR()} kcal/dia</p>
                               </div>
                               <Button onClick={handleUseBMR} className="w-full">Usar este valor</Button>
                             </div>
@@ -410,14 +410,14 @@ export default function ChartsProgress() {
                   </div>
                   <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Total Consumido</p>
-                    <p className="text-lg font-semibold text-foreground">
+                    <p className="text-base font-semibold text-foreground">
                       {calorieBalanceData.reduce((sum, day) => sum + day.consumed, 0).toLocaleString()} kcal
                     </p>
                   </div>
                   <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Total Gasto</p>
                     <p className="text-sm text-muted-foreground">TMB: {(editBMR * 7).toLocaleString()} kcal</p>
-                    <p className="text-lg font-semibold text-foreground">
+                    <p className="text-base font-semibold text-foreground">
                       {calorieBalanceData.reduce((sum, day) => sum + day.burned, 0).toLocaleString()} kcal
                     </p>
                   </div>

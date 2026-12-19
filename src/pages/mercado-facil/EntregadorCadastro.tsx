@@ -122,7 +122,7 @@ const EntregadorCadastro = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={isEdit ? "Editar entregador" : "Cadastro de Entregador"} backTo="/mercado-facil" showCart={false} />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-3">
         {!isEdit && (
           <div className="glass-panel rounded-3xl p-4">
             <p className="text-sm">
@@ -241,7 +241,7 @@ const EntregadorCadastro = () => {
                   </>
                 ) : (
                   <>
-                    <Camera className={`w-10 h-10 ${fotoUrl ? "opacity-90" : "text-[#FD46A1]/60"}`} />
+                    <Camera className={`w-7 h-7 ${fotoUrl ? "opacity-90" : "text-[#FD46A1]/60"}`} />
                     <span className={`text-sm ${fotoUrl ? "" : "opacity-70"}`}>
                       {fotoUrl ? "Trocar foto" : "Toque para enviar sua foto"}
                     </span>
@@ -264,7 +264,7 @@ const EntregadorCadastro = () => {
         <Button
           onClick={handleSave}
           disabled={saving}
-          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12 text-base"
+          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10 text-sm"
         >
           {saving ? <Loader2 className="animate-spin" /> : isEdit ? "Salvar alterações" : "Enviar cadastro"}
         </Button>

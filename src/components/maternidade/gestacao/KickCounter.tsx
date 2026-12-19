@@ -44,9 +44,9 @@ export const KickCounter = () => {
   }
 
   return (
-    <div className="glass-panel rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-4 space-y-4">
       <div>
-        <h3 className="text-base text-foreground">Contador de Movimentos</h3>
+        <h3 className="text-sm text-foreground">Contador de Movimentos</h3>
         <p className="text-xs text-muted-foreground mt-0.5">Acompanhe os movimentos do bebê</p>
       </div>
 
@@ -57,8 +57,8 @@ export const KickCounter = () => {
             goalReached ? 'bg-volt' : 'bg-[#FD46A1]'
           }`}
         >
-          <Plus className="w-7 h-7 mb-1" />
-          <span className="text-3xl font-bold">{todayCount}</span>
+          <Plus className="w-5 h-5 mb-1" />
+          <span className="text-2xl font-semibold">{todayCount}</span>
         </button>
         <p className="text-xs text-foreground/85">Meta: 10 movimentos em 2 horas</p>
         {lastKick && (

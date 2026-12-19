@@ -157,10 +157,10 @@ export default function QuizPlay() {
   return (
     <div className="min-h-screen bg-background pb-32">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-3">
         {/* Header card */}
         <div className="w-full bg-primary/15 rounded-[32px] p-1 shadow-[0_20px_50px_rgba(253,70,161,0.15)]">
-          <div className="bg-white/[0.07] rounded-[28px] p-5 flex flex-col gap-3 border border-white/10 backdrop-blur-sm">
+          <div className="bg-white/[0.07] rounded-[28px] p-4 flex flex-col gap-3 border border-white/10 backdrop-blur-sm">
             <div className="flex justify-between items-start gap-2">
               {quizMeta?.theme && (
                 <span className="px-3 py-1 bg-white/[0.07] text-[#FD46A1] text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm truncate max-w-[60%]">
@@ -175,7 +175,7 @@ export default function QuizPlay() {
             </div>
 
             {quizMeta?.title && (
-              <h1 className="text-xl font-bold text-[#FD46A1] leading-tight">{quizMeta.title}</h1>
+              <h1 className="text-lg font-semibold text-[#FD46A1] leading-tight">{quizMeta.title}</h1>
             )}
 
             <div className="space-y-2">
@@ -194,7 +194,7 @@ export default function QuizPlay() {
 
         {/* Question card */}
         <Card className="bg-card rounded-[28px] border-0 shadow-sm">
-          <CardContent className="p-5">
+          <CardContent className="p-4">
             <div className="text-base mb-4">{q.prompt}</div>
             <div className="space-y-2">
               {q.options.map((opt, i) => {

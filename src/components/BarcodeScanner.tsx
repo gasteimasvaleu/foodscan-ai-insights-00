@@ -191,10 +191,10 @@ export const BarcodeScanner = ({ onBarcodeAnalysis, isAnalyzing = false }: Barco
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-          <BarChart3 className="w-6 h-6 text-primary" />
+        <div className="w-9 h-9 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <BarChart3 className="w-5 h-5 text-primary" />
         </div>
-        <CardTitle className="text-xl">Buscar Produto Industrializado</CardTitle>
+        <CardTitle className="text-base">Buscar Produto Industrializado</CardTitle>
         <CardDescription>
           Digite o código de barras do produto para obter informações nutricionais precisas
         </CardDescription>
@@ -211,7 +211,7 @@ export const BarcodeScanner = ({ onBarcodeAnalysis, isAnalyzing = false }: Barco
             onChange={(e) => setBarcode(e.target.value)}
             onKeyPress={handleKeyPress}
             disabled={isAnalyzing}
-            className="text-center text-lg"
+            className="text-center text-base"
           />
           <p className="text-xs text-muted-foreground text-center">
             Aceita códigos EAN-8, EAN-13, UPC-A (8-14 dígitos)

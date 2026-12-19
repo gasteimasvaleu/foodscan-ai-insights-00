@@ -35,7 +35,7 @@ export default function VenueChatOnboardingModal({ open, onClose }: Props) {
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-sm mx-auto bg-popover backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] shadow-xl max-h-[80vh] flex flex-col p-4 sm:p-5">
         <DialogHeader className="shrink-0">
-          <DialogTitle className="text-[#FD46A1] text-xl text-center">
+          <DialogTitle className="text-[#FD46A1] text-base text-center">
             Como funciona o chat do local
           </DialogTitle>
           <DialogDescription className="text-center text-muted-foreground">
@@ -49,7 +49,7 @@ export default function VenueChatOnboardingModal({ open, onClose }: Props) {
               key={i}
               className="flex gap-3 items-start bg-primary/10 rounded-2xl p-3"
             >
-              <div className="text-2xl shrink-0">{s.emoji}</div>
+              <div className="text-xl shrink-0">{s.emoji}</div>
               <div className="min-w-0">
                 <p className="text-base text-foreground">{s.title}</p>
                 <p className="text-sm text-muted-foreground leading-snug">{s.desc}</p>
@@ -64,7 +64,7 @@ export default function VenueChatOnboardingModal({ open, onClose }: Props) {
 
         <Button
           onClick={onClose}
-          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-full h-11 mt-3 shrink-0"
+          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-full h-10 mt-3 shrink-0"
         >
           Entendi
         </Button>

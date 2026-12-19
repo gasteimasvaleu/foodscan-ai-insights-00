@@ -89,6 +89,13 @@
     /* PWA specific styles */
     touch-action: manipulation;
     padding-bottom: 0px;
+    /* Escala da Home: texto sem tamanho próprio sai em 14px. */
+    font-size: 0.875rem;
+  }
+
+  /* Abaixo de 16px o iOS dá zoom ao focar o campo. */
+  input, textarea, select {
+    font-size: 1rem;
   }
 
   /* PWA safe area adjustments for notched devices */

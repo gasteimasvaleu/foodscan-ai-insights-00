@@ -75,7 +75,7 @@ export function MFClientePedidosStatus() {
         aria-controls="mf-status-pedidos"
         className="w-full flex items-center justify-between px-4 py-3 text-left"
       >
-        <span className="flex items-center gap-2 text-base text-foreground">
+        <span className="flex items-center gap-2 text-sm text-foreground">
           <Package size={16} className="text-[#FD46A1]" />
           Ver status do pedido
           <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-[#FD46A1]">
@@ -152,7 +152,7 @@ export function MFClientePedidosStatus() {
                       type="button"
                       disabled={submitting === e.id || nota < 1}
                       onClick={() => enviarAvaliacao(e.id, e.entregador_id)}
-                      className="w-full h-11 rounded-2xl bg-[#FD46A1] text-white text-base disabled:opacity-50"
+                      className="w-full h-10 rounded-2xl bg-[#FD46A1] text-white text-sm disabled:opacity-50"
                     >
                       {submitting === e.id ? "Enviando…" : "Enviar avaliação"}
                     </button>

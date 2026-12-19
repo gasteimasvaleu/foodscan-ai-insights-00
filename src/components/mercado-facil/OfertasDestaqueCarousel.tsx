@@ -17,7 +17,7 @@ const OfertaCard = ({ oferta }: { oferta: OfertaDestaque }) => (
         className="absolute inset-0 w-full h-full object-cover"
       />
     ) : (
-      <div className="absolute inset-0 flex items-center justify-center text-5xl">🛒</div>
+      <div className="absolute inset-0 flex items-center justify-center text-4xl">🛒</div>
     )}
 
     {/* overlay gradiente embaixo */}
@@ -41,7 +41,7 @@ const OfertaCard = ({ oferta }: { oferta: OfertaDestaque }) => (
           <p className="text-[11px] text-white/60 line-through">
             {formatBRL(oferta.preco_centavos)}
           </p>
-          <p className="text-base font-semibold text-[#FFD1E7] leading-tight">
+          <p className="text-sm font-semibold text-[#FFD1E7] leading-tight">
             {formatBRL(oferta.preco_promo_centavos)}
           </p>
         </div>

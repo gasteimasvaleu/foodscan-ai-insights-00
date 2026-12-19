@@ -37,7 +37,7 @@ export const WelcomeMessage = () => {
   const displayName = profileName || user.email;
 
   return (
-    <div className="glass-panel rounded-3xl p-4 mb-6 px-[15px]">
+    <div className="glass-panel rounded-3xl p-4 mb-4 px-[15px]">
       <div className="flex items-center space-x-3">
         <div className="bg-primary/15 rounded-full w-8 h-8 flex items-center justify-center">
           <User className="w-4 h-4 text-primary" />

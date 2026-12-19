@@ -35,9 +35,9 @@ export const DueDateCalculator = () => {
   const progress = Math.min(100, (currentWeek / 40) * 100);
 
   return (
-    <div className="glass-panel rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-4 space-y-4">
       <div>
-        <h3 className="text-base text-foreground">Calculadora de DPP</h3>
+        <h3 className="text-sm text-foreground">Calculadora de DPP</h3>
         <p className="text-xs text-muted-foreground mt-0.5">Calcule a data provável do parto</p>
       </div>
 
@@ -63,7 +63,7 @@ export const DueDateCalculator = () => {
         <div className="space-y-3 pt-3 border-t border-white/10">
           <div className="text-center">
             <p className="text-xs text-muted-foreground">Data Provável do Parto</p>
-            <p className="text-xl font-semibold text-[#FD46A1]">
+            <p className="text-lg font-semibold text-[#FD46A1]">
               {format(dueDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
             </p>
           </div>

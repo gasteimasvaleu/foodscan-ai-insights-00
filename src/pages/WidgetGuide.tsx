@@ -25,9 +25,9 @@ export default function WidgetGuide() {
     <>
       <Navbar />
       <div className="min-h-screen bg-background pb-32">
-        <div className="max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-6">
+        <div className="max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-3">
           {/* Header */}
-          <div className="mb-6 animate-fade-in">
+          <div className="mb-3 animate-fade-in">
             <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
                 <Smartphone className="size-[18px]" />
@@ -41,8 +41,8 @@ export default function WidgetGuide() {
             {steps.map((step, index) => (
               <Card key={index} className="bg-card/80 backdrop-blur-sm border-border/50 shadow-md">
                 <CardContent className="flex items-start gap-4 p-4">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 shrink-0">
-                    <step.icon className="h-6 w-6 text-primary" />
+                  <div className="flex items-center justify-center w-9 h-9 rounded-2xl bg-primary/10 shrink-0">
+                    <step.icon className="size-[18px] text-primary" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
@@ -60,8 +60,8 @@ export default function WidgetGuide() {
 
           {/* Preview Card */}
           <Card className="bg-gradient-to-br from-primary/5 to-primary/15 border-primary/20 shadow-lg">
-            <CardContent className="p-5 space-y-3">
-              <h3 className="font-semibold text-center text-lg">O que o Widget mostra</h3>
+            <CardContent className="p-4 space-y-3">
+              <h3 className="font-semibold text-center text-base">O que o Widget mostra</h3>
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-background/80 rounded-xl p-3 text-center">
                   <Flame className="h-5 w-5 text-primary mx-auto mb-1" />

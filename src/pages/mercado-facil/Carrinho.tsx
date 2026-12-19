@@ -139,7 +139,7 @@ const Carrinho = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Carrinho" showCart={false} backTo="/mercado-facil" />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <MFClientePedidosStatus />
         {user && profile && (
           <div className="[&>div]:mb-0">
@@ -167,7 +167,7 @@ const Carrinho = () => {
                   value={cidade}
                   onChange={(e) => setCidade(e.target.value)}
                   placeholder="Cidade (ex: Goiânia)"
-                  className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
+                  className="w-full h-10 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
                 />
                 <input
                   type="text"
@@ -175,7 +175,7 @@ const Carrinho = () => {
                   onChange={(e) => setEstado(e.target.value.toUpperCase().slice(0, 2))}
                   placeholder="UF"
                   maxLength={2}
-                  className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none uppercase text-center"
+                  className="w-full h-10 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none uppercase text-center"
                 />
               </div>
 
@@ -184,7 +184,7 @@ const Carrinho = () => {
                 value={endereco}
                 onChange={(e) => setEndereco(e.target.value)}
                 placeholder="Endereço completo (rua, número, bairro)"
-                className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
+                className="w-full h-10 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
               />
               <p className="text-[11px] text-foreground/60">
                 Usado para encontrar entregadores próximos e compor a mensagem enviada.
@@ -238,12 +238,12 @@ const Carrinho = () => {
                 </ul>
                 <div className="flex items-center justify-between pt-2 border-t">
                   <span className="text-sm text-foreground/70">Total estimado</span>
-                  <span className="text-base font-bold text-[#FD46A1]">{formatBRL(total)}</span>
+                  <span className="text-sm font-bold text-[#FD46A1]">{formatBRL(total)}</span>
                 </div>
                 <Button
                   onClick={() => setConfirmLojaId(lojaId)}
                   disabled={!loja}
-                  className="w-full bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-12 text-base text-white"
+                  className="w-full bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-10 text-sm text-white"
                 >
                   Enviar pedido pelo WhatsApp
                 </Button>

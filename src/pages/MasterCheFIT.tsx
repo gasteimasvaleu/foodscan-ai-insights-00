@@ -357,7 +357,7 @@ const MasterCheFIT = () => {
           <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
+                <h1 className="text-lg font-semibold text-foreground mb-4">Acesso Restrito</h1>
                 <p className="text-muted-foreground mb-3">Você precisa estar logado para acessar o MasterCheFIT</p>
               </div>
               <AuthCard mode="login" />
@@ -594,7 +594,7 @@ const MasterCheFIT = () => {
                   onClick={generateMenuPlan}
                   disabled={isGenerating}
                   size="lg"
-                  className="h-11 w-full rounded-full text-sm font-medium"
+                  className="h-10 w-full rounded-full text-sm font-medium"
                 >
                   {isGenerating ? (
                     <>
@@ -616,7 +616,7 @@ const MasterCheFIT = () => {
             {/* Menu Plan */}
             {menuPlan && (
               <div className="animate-fade-in">
-                <h2 className="text-center text-2xl font-bold text-foreground mb-3">
+                <h2 className="text-center text-base font-semibold text-foreground mb-3">
                   Seu Cardápio Personalizado
                 </h2>
                 <div className="grid gap-3">

@@ -39,10 +39,10 @@ export const WidgetPromoModal = ({ shouldTrigger }: WidgetPromoModalProps) => {
     <Dialog open={open} onOpenChange={(v) => { if (!v) handleDismiss(); }}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
         <DialogHeader className="items-center text-center">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2">
-            <Smartphone className="h-8 w-8 text-primary" />
+          <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2">
+            <Smartphone className="h-6 w-6 text-primary" />
           </div>
-          <DialogTitle className="text-xl">Widget disponível! 🎉</DialogTitle>
+          <DialogTitle className="text-base">Widget disponível! 🎉</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
             Agora você pode acompanhar suas calorias, macros e hidratação direto na tela inicial do iPhone — sem abrir o app!
           </DialogDescription>

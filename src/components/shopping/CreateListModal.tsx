@@ -69,7 +69,7 @@ export const CreateListModal = ({
           <Button
             type="submit"
             disabled={!name.trim() || saving}
-            className="w-full rounded-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-11 text-sm font-semibold"
+            className="w-full rounded-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-10 text-sm font-semibold"
           >
             {saving ? "Salvando..." : ctaLabel}
           </Button>

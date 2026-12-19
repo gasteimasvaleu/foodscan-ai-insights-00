@@ -93,7 +93,7 @@ export default function Quiz() {
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary"><Trophy className="h-5 w-5" /></div>
             <div className="min-w-0">
-              <p className="text-lg font-semibold leading-6 text-bento-on">R$ 100 no Pix</p>
+              <p className="text-base font-semibold leading-6 text-bento-on">R$ 100 no Pix</p>
               <p className="mt-0.5 text-xs leading-5 text-bento-on/60">Para o 1º colocado do ranking semanal</p>
             </div>
           </div>
@@ -114,8 +114,8 @@ export default function Quiz() {
           </TabsList>
 
           <TabsContent value="disponiveis" className="mt-3 space-y-2.5">
-            {loading && <div className="rounded-3xl border border-border/60 bg-card py-10 text-center text-sm text-muted-foreground shadow-bento">Carregando...</div>}
-            {!loading && quizzes.length === 0 && <div className="rounded-3xl border border-border/60 bg-card py-10 text-center text-sm text-muted-foreground shadow-bento">Nenhum quiz disponível ainda.</div>}
+            {loading && <div className="rounded-3xl border border-border/60 bg-card py-8 text-center text-sm text-muted-foreground shadow-bento">Carregando...</div>}
+            {!loading && quizzes.length === 0 && <div className="rounded-3xl border border-border/60 bg-card py-8 text-center text-sm text-muted-foreground shadow-bento">Nenhum quiz disponível ainda.</div>}
             {quizzes.map(q => {
               const done = doneIds.has(q.id);
               const nQuestions = questionCounts[q.id] ?? 0;

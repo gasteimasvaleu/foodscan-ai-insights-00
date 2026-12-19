@@ -69,17 +69,17 @@ export function CommunityHeaderCard({
 
       {/* Body */}
       <div className="px-5 pb-5">
-        <div className="-mt-12 mb-3">
-          <Avatar className="w-24 h-24 border-4 border-popover bg-secondary shadow-lg">
+        <div className="-mt-10 mb-2">
+          <Avatar className="w-20 h-20 border-4 border-popover bg-secondary shadow-lg">
             <AvatarImage src={userAvatar || ""} />
-            <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-2xl">
+            <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-xl">
               {userName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
         </div>
 
-        <h1 className="text-xl text-foreground truncate">Olá, {userName.split(" ")[0]}</h1>
-        <p className="text-sm text-muted-foreground">Comunidade We Diet</p>
+        <h1 className="text-base font-semibold text-foreground truncate">Olá, {userName.split(" ")[0]}</h1>
+        <p className="text-xs text-muted-foreground">Comunidade We Diet</p>
 
         <div className="grid grid-cols-3 gap-2 mt-4">
           <StatChip icon={Camera} label="Publiquei" value={fmt(stats.posts)} />
@@ -93,9 +93,9 @@ export function CommunityHeaderCard({
 
 function StatChip({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
-    <div className="bg-primary/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
+    <div className="bg-primary/10 rounded-2xl py-2 px-2 flex flex-col items-center justify-center text-center">
       <Icon className="w-4 h-4 text-[#FD46A1] mb-1" />
-      <p className="text-base text-foreground leading-tight">{value}</p>
+      <p className="text-sm font-semibold text-foreground leading-tight">{value}</p>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">{label}</p>
     </div>
   );

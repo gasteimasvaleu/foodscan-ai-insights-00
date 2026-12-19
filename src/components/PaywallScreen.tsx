@@ -170,7 +170,7 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
           </div>
           <div className="flex-1 min-w-0 space-y-1">
             <span className="block text-sm text-foreground">{isAnnual ? 'Anual' : 'Mensal'}</span>
-            <p className="text-xl font-bold text-foreground leading-tight">
+            <p className="text-lg font-semibold text-foreground leading-tight">
               {pkg.product.priceString}/{isAnnual ? 'ano' : 'mês'}
             </p>
             {isAnnual && (
@@ -201,7 +201,7 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
         {contextBadge}
 
         <Card className="bg-gradient-to-br from-white/[0.10] via-primary/20 to-primary/20 rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
-          <CardContent className="p-5 space-y-4">
+          <CardContent className="p-4 space-y-4">
             <div className="text-center space-y-2">
               <img
                 src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/logoapp.png"

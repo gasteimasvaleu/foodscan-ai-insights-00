@@ -150,14 +150,14 @@ export const FileUpload = ({
 
         {uploadProgress.isUploading ? (
           <div className="text-center space-y-2">
-            <Upload className="w-8 h-8 mx-auto text-primary animate-pulse" />
+            <Upload className="w-6 h-6 mx-auto text-primary animate-pulse" />
             <p className="text-sm text-muted-foreground">Enviando arquivo...</p>
             <Progress value={uploadProgress.progress} className="w-full" />
           </div>
         ) : hasFile ? (
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <File className="w-8 h-8 text-primary" />
+              <File className="w-6 h-6 text-primary" />
               <div>
                 <p className="text-sm font-medium">
                   {selectedFile?.name || "Arquivo carregado"}
@@ -180,7 +180,7 @@ export const FileUpload = ({
           </div>
         ) : (
           <div className="text-center space-y-2">
-            <Upload className="w-8 h-8 mx-auto text-muted-foreground" />
+            <Upload className="w-6 h-6 mx-auto text-muted-foreground" />
             <p className="text-sm text-muted-foreground">{placeholder}</p>
             <p className="text-xs text-muted-foreground">
               Máximo {maxSize}MB • {accept}

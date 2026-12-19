@@ -134,7 +134,7 @@ const AdminSubscriptions = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full text-center">
           <CardHeader>
-            <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
+            <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
             <CardTitle>Acesso Negado</CardTitle>
             <CardDescription>Você não tem permissão para acessar esta área.</CardDescription>
           </CardHeader>
@@ -148,20 +148,20 @@ const AdminSubscriptions = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 space-y-6">
+      <div className="max-w-4xl mx-auto p-4 space-y-3">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate('/admin')}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Assinaturas Promocionais</h1>
+            <h1 className="text-lg font-semibold text-foreground">Assinaturas Promocionais</h1>
             <p className="text-sm text-muted-foreground">Envie convites de acesso por email</p>
           </div>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Enviar Convite</CardTitle>
+            <CardTitle className="text-base">Enviar Convite</CardTitle>
             <CardDescription>O usuário receberá um email com link para criar a conta</CardDescription>
           </CardHeader>
           <CardContent>
@@ -221,13 +221,13 @@ const AdminSubscriptions = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Convites Enviados</CardTitle>
+            <CardTitle className="text-base">Convites Enviados</CardTitle>
             <CardDescription>{tokens.length} convite(s) registrado(s)</CardDescription>
           </CardHeader>
           <CardContent>
             {loadingTokens ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
               </div>
             ) : tokens.length === 0 ? (
               <p className="text-center text-muted-foreground py-8">Nenhum convite enviado ainda.</p>

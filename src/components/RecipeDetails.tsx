@@ -120,7 +120,7 @@ export const RecipeDetails = ({ recipeId, open, onOpenChange }: RecipeDetailsPro
             />
             <div className="p-5 space-y-4">
               <DialogHeader>
-                <DialogTitle className="text-lg leading-tight">{recipe.title}</DialogTitle>
+                <DialogTitle className="text-base leading-tight">{recipe.title}</DialogTitle>
               </DialogHeader>
 
               <div className="flex items-center gap-4 text-sm text-muted-foreground">

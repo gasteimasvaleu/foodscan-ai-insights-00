@@ -14,8 +14,8 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white/[0.06]">
       <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-muted-foreground mb-4">Oops! Page not found</p>
+        <h1 className="text-lg font-semibold mb-4">404</h1>
+        <p className="text-lg text-muted-foreground mb-4">Oops! Page not found</p>
         <a href="/" className="text-blue-400 hover:text-blue-300 underline">
           Return to Home
         </a>

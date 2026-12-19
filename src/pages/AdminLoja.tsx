@@ -278,7 +278,7 @@ const AdminLoja = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full text-center">
           <CardHeader>
-            <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
+            <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
             <CardTitle>Acesso Negado</CardTitle>
             <CardDescription>
               Você não tem permissão para acessar esta área.
@@ -302,13 +302,13 @@ const AdminLoja = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 space-y-6">
+      <div className="max-w-4xl mx-auto p-4 space-y-3">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-foreground">Loja</h1>
+            <h1 className="text-lg font-semibold text-foreground">Loja</h1>
             <p className="text-sm text-muted-foreground">
               Gerencie os produtos de afiliado
             </p>
@@ -325,13 +325,13 @@ const AdminLoja = () => {
           </div>
         ) : products.length === 0 ? (
           <Card>
-            <CardContent className="p-8 text-center text-muted-foreground">
-              <ShoppingBag className="w-10 h-10 mx-auto mb-2 opacity-50" />
+            <CardContent className="p-5 text-center text-muted-foreground">
+              <ShoppingBag className="w-7 h-7 mx-auto mb-2 opacity-50" />
               <p>Nenhum produto cadastrado ainda.</p>
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-3">
             {grouped.map(({ category, items }) =>
               items.length === 0 ? null : (
                 <div key={category.key} className="space-y-2">
@@ -422,8 +422,8 @@ const AdminLoja = () => {
                   </label>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-muted-foreground/30 rounded-xl p-6 cursor-pointer hover:border-primary/50 transition-colors">
-                  <Upload className="h-8 w-8 text-muted-foreground" />
+                <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-muted-foreground/30 rounded-xl p-4 cursor-pointer hover:border-primary/50 transition-colors">
+                  <Upload className="h-6 w-6 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">
                     {uploading ? "Enviando..." : "Clique para enviar uma imagem"}
                   </span>

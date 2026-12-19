@@ -123,7 +123,7 @@ export function CycleTracker() {
     <div className="space-y-4">
       {stats && (
         <Card className="border-none glass-panel">
-          <CardContent className="pt-6 grid grid-cols-3 gap-2 text-center">
+          <CardContent className="pt-4 grid grid-cols-3 gap-2 text-center">
             <Stat label="Duração média" value={`${stats.avg}d`} />
             <Stat label="Variação" value={`±${stats.sd.toFixed(1)}d`} />
             <Stat label="Próxima" value={stats.next.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })} />
@@ -230,28 +230,28 @@ export function CycleTracker() {
             </div>
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Duração do ciclo</Label>
-              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
+              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-10 pr-4 border border-input">
                 <Input
                   type="number"
                   min={20}
                   max={45}
                   value={form.cycle_length_days}
                   onChange={(e) => setForm({ ...form, cycle_length_days: Number(e.target.value) || 28 })}
-                  className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
+                  className="text-base h-10 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
                 />
                 <span className="text-sm text-muted-foreground">dias</span>
               </div>
             </div>
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Duração da menstruação</Label>
-              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
+              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-10 pr-4 border border-input">
                 <Input
                   type="number"
                   min={1}
                   max={15}
                   value={form.period_length_days}
                   onChange={(e) => setForm({ ...form, period_length_days: Number(e.target.value) || 5 })}
-                  className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
+                  className="text-base h-10 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
                 />
                 <span className="text-sm text-muted-foreground">dias</span>
               </div>
@@ -259,7 +259,7 @@ export function CycleTracker() {
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Fluxo</Label>
               <Select value={form.flow} onValueChange={(v) => setForm({ ...form, flow: v })}>
-                <SelectTrigger className="text-base h-12 rounded-xl">
+                <SelectTrigger className="text-base h-10 rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -275,7 +275,7 @@ export function CycleTracker() {
                 value={form.mood}
                 onChange={(e) => setForm({ ...form, mood: e.target.value })}
                 placeholder="Ex: irritada, animada..."
-                className="text-base h-12 rounded-xl"
+                className="text-base h-10 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -321,7 +321,7 @@ export function CycleTracker() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-base font-medium text-[#FD46A1]">{value}</p>
+      <p className="text-sm font-medium text-[#FD46A1]">{value}</p>
       <p className="text-[10px] text-muted-foreground">{label}</p>
     </div>
   );

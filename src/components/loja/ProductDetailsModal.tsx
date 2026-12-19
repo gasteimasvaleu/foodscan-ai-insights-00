@@ -54,7 +54,7 @@ export const ProductDetailsModal = ({
             </DialogTitle>
 
             {product.price != null && (
-              <p className="text-2xl font-bold text-primary">
+              <p className="text-xl font-semibold text-primary">
                 {formatPrice(Number(product.price))}
               </p>
             )}
@@ -82,7 +82,7 @@ export const ProductDetailsModal = ({
 
             <Button
               onClick={handleBuy}
-              className="mt-2 w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground gap-2 h-11 text-sm font-semibold"
+              className="mt-2 w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground gap-2 h-10 text-sm font-semibold"
             >
               <ShoppingBag className="w-4 h-4" />
               Comprar agora

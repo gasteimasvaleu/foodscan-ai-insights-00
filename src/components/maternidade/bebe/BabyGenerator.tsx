@@ -68,7 +68,7 @@ export function BabyGenerator() {
             <PhotoSlot label="Pai" url={father} onChange={setFather} upload={upload} />
           </div>
           <Button onClick={generate} disabled={loading || !mother || !father}
-            className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-12 rounded-xl">
+            className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-10 rounded-xl">
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Sparkles className="h-4 w-4 mr-2" />}
             Gerar bebê
           </Button>
@@ -122,7 +122,7 @@ function PhotoSlot({ label, url, onChange, upload }: {
         ) : (
           <button onClick={() => ref.current?.click()} disabled={busy}
             className="flex flex-col items-center gap-1 text-muted-foreground p-2">
-            {busy ? <Loader2 className="h-6 w-6 animate-spin" /> : <Upload className="h-6 w-6" />}
+            {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}
             <span className="text-xs">Enviar foto</span>
           </button>
         )}

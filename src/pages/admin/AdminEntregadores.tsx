@@ -100,9 +100,9 @@ const AdminEntregadores = () => {
   if (!isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
-        <div className="bg-card rounded-3xl p-6 text-center max-w-md">
-          <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
-          <h2 className="text-lg font-semibold">Acesso negado</h2>
+        <div className="bg-card rounded-3xl p-4 text-center max-w-md">
+          <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
+          <h2 className="text-base font-semibold">Acesso negado</h2>
           <Button onClick={() => navigate("/")} variant="outline" className="mt-4 rounded-2xl">
             Voltar
           </Button>

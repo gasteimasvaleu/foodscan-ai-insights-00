@@ -205,7 +205,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
         <CardHeader>
           <div className="flex items-center justify-between">
             <Badge variant="outline" className={c.text}>{r.range}</Badge>
-            <span className="text-2xl font-bold">{score}/30</span>
+            <span className="text-xl font-semibold">{score}/30</span>
           </div>
           <CardTitle className={`text-base ${c.text}`}>{r.title}</CardTitle>
         </CardHeader>
@@ -219,7 +219,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
 
       {level === 'high' && (
         <Card className="border-2 border-red-400/25 bg-red-500/15">
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="flex items-center gap-3">
               <AlertTriangle className="h-6 w-6 text-red-300" />
               <div>
@@ -249,7 +249,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
       </div>
 
       <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
-        <CardContent className="pl-5 pt-6">
+        <CardContent className="pl-5 pt-4">
           <p className="text-xs text-muted-foreground flex items-start gap-2">
             <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />{content.disclaimer}
           </p>

@@ -32,10 +32,10 @@ export const DishImageUpload = ({ onSelect, disabled }: Props) => {
       }}
     >
       <CardContent className="p-4 flex flex-col items-center text-center">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4 shadow-lg">
-          <ImageIcon className="w-8 h-8 text-white" />
+        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4 shadow-lg">
+          <ImageIcon className="w-6 h-6 text-white" />
         </div>
-        <h3 className="text-lg font-bold text-foreground mb-1">Envie a foto do prato</h3>
+        <h3 className="text-base font-semibold text-foreground mb-1">Envie a foto do prato</h3>
         <p className="text-sm text-muted-foreground mb-5 max-w-xs">
           A IA vai identificar o prato e gerar a receita caseira completa, com versão mais saudável quando for fast-food.
         </p>

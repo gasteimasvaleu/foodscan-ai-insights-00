@@ -38,10 +38,10 @@ const Produto = () => {
         <main className="pt-[calc(env(safe-area-inset-top)+4rem)] px-4 text-center space-y-4">
           {notFound ? (
             <>
-              <p className="text-base pt-8">Produto indisponível</p>
+              <p className="text-sm pt-8">Produto indisponível</p>
               <button
                 onClick={() => navigate("/mercado-facil")}
-                className="px-5 py-2 rounded-full bg-[#FD46A1] text-white"
+                className="px-4 py-2 rounded-full bg-[#FD46A1] text-white"
               >
                 Voltar
               </button>
@@ -73,12 +73,12 @@ const Produto = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={produto.nome} />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <div className="aspect-square bg-primary/15 rounded-3xl overflow-hidden">
           {produto.foto_url ? (
             <img src={produto.foto_url} alt={produto.nome} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-6xl">🛒</div>
+            <div className="w-full h-full flex items-center justify-center text-4xl">🛒</div>
           )}
         </div>
 
@@ -97,7 +97,7 @@ const Produto = () => {
 
             <div className="rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-4">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="text-2xl font-bold text-[#FD46A1]">{formatBRL(preco)}</span>
+                <span className="text-xl font-semibold text-[#FD46A1]">{formatBRL(preco)}</span>
                 {hasPromo && (
                   <>
                     <span className="text-sm line-through text-foreground/50">
@@ -121,7 +121,7 @@ const Produto = () => {
 
             <Button
               onClick={handleAdd}
-              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12 text-base text-white"
+              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10 text-sm text-white"
             >
               Adicionar ao carrinho
             </Button>

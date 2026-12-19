@@ -44,7 +44,7 @@ export const MFProductCard = ({ produto, lojaId, lojaNome }: Props) => {
         {produto.foto_url ? (
           <img src={produto.foto_url} alt={produto.nome} className="w-full h-full object-cover" loading="lazy" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-2xl">🛒</div>
+          <div className="w-full h-full flex items-center justify-center text-xl">🛒</div>
         )}
       </div>
       <div className="p-2 space-y-0.5">

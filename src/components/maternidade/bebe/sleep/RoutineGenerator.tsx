@@ -78,11 +78,11 @@ export function RoutineGenerator() {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
             <Label className="text-sm text-foreground/85">Acordar</Label>
-            <Input type="time" value={wake} onChange={(e) => setWake(e.target.value)} className="text-base h-12 rounded-xl appearance-none text-left" />
+            <Input type="time" value={wake} onChange={(e) => setWake(e.target.value)} className="text-base h-10 rounded-xl appearance-none text-left" />
           </div>
           <div className="space-y-2">
             <Label className="text-sm text-foreground/85">Dormir</Label>
-            <Input type="time" value={bed} onChange={(e) => setBed(e.target.value)} className="text-base h-12 rounded-xl appearance-none text-left" />
+            <Input type="time" value={bed} onChange={(e) => setBed(e.target.value)} className="text-base h-10 rounded-xl appearance-none text-left" />
           </div>
         </div>
         <div className="space-y-2">
@@ -96,7 +96,7 @@ export function RoutineGenerator() {
           />
 
         </div>
-        <Button onClick={generate} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-12 rounded-xl">
+        <Button onClick={generate} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-10 rounded-xl">
           Gerar rotina
         </Button>
 

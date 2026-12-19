@@ -87,7 +87,7 @@ const AdminToAqui = () => {
   if (loading || checking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
       </div>
     );
   }
@@ -97,7 +97,7 @@ const AdminToAqui = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full text-center">
           <CardHeader>
-            <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
+            <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
             <CardTitle>Acesso Negado</CardTitle>
             <CardDescription>Você não tem permissão para acessar esta área.</CardDescription>
           </CardHeader>
@@ -111,7 +111,7 @@ const AdminToAqui = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 space-y-5">
+      <div className="max-w-4xl mx-auto p-4 space-y-3">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
@@ -146,7 +146,7 @@ const AdminToAqui = () => {
                       className="bg-card rounded-3xl overflow-hidden shadow-sm border border-border"
                     >
                       <div className="flex gap-3 p-3">
-                        <div className="w-24 h-24 shrink-0 rounded-2xl bg-primary/15 overflow-hidden flex items-center justify-center text-3xl">
+                        <div className="w-24 h-24 shrink-0 rounded-2xl bg-primary/15 overflow-hidden flex items-center justify-center text-2xl">
                           {v.photo_url ? (
                             <img src={v.photo_url} alt={v.name} className="w-full h-full object-cover" loading="lazy" />
                           ) : (

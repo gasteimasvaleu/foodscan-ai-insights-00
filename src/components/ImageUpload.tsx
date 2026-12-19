@@ -45,8 +45,8 @@ export const ImageUpload = ({ onImageSelect, onBarcodeAnalysis, onManualInput, i
 
         <TabsContent value="fresh" className="mt-3">
           {!selectedImage ? (
-            <button type="button" onClick={() => fileInputRef.current?.click()} className="flex min-h-56 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border px-5 py-8 text-center transition-colors hover:border-primary/50">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Camera className="h-6 w-6" /></span>
+            <button type="button" onClick={() => fileInputRef.current?.click()} className="flex min-h-56 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border px-4 py-8 text-center transition-colors hover:border-primary/50">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Camera className="h-5 w-5" /></span>
               <span className="mt-3 text-base font-medium text-foreground">Adicionar foto do alimento</span>
               <span className="mt-1 max-w-xs text-xs leading-5 text-muted-foreground">Tire uma foto ou selecione uma imagem da galeria para analisar com IA.</span>
               <span className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-secondary px-4 text-xs font-medium text-secondary-foreground"><Upload className="h-4 w-4" />Selecionar imagem</span>

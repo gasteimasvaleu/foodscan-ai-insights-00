@@ -346,7 +346,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
 
           <Button 
             type="submit" 
-            className="h-11 w-full rounded-full text-sm font-medium"
+            className="h-10 w-full rounded-full text-sm font-medium"
             disabled={isLoading}
           >
             <Calculator className="w-5 h-5 mr-2" />

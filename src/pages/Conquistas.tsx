@@ -83,9 +83,9 @@ export default function Conquistas() {
 
         <AppSection title="Sua sequência" tone="dark" aside={freezes > 0 ? <span className="flex items-center gap-1 text-[11px] text-bento-on/60"><Snowflake className="h-3.5 w-3.5" />{freezes}</span> : undefined}>
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary"><Flame className="h-6 w-6" /></div>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary"><Flame className="h-5 w-5" /></div>
             <div className="min-w-0 flex-1">
-              <p className="text-2xl font-semibold leading-8 text-bento-on">{current} <span className="text-sm font-normal text-bento-on/60">dias seguidos</span></p>
+              <p className="text-xl font-semibold leading-8 text-bento-on">{current} <span className="text-sm font-normal text-bento-on/60">dias seguidos</span></p>
               <p className="mt-0.5 text-xs text-bento-on/60">Recorde: {longest} dias</p>
             </div>
             <span className="text-right text-xs text-bento-on/60">{nextMilestone ? `Próximo: ${nextMilestone}` : 'Marco máximo'}</span>

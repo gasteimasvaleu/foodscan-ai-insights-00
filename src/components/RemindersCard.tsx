@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { AppSection } from "@/components/AppSection";
+import { ProfileRow } from "@/components/profile/ProfileRow";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -152,23 +153,11 @@ export function RemindersCard({ userId }: RemindersCardProps) {
   };
 
   return (
-    <Card className="mb-8 glass-panel rounded-3xl">
-      <CardHeader>
-        <CardTitle className="text-center text-2xl font-semibold">Lembretes</CardTitle>
-        <CardDescription className="text-center">Gerencie seus lembretes de saúde e bem-estar</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-1 gap-4">
+    <AppSection title="Lembretes" contentClassName="space-y-2">
           {/* Adicionar Lembrete */}
           <Dialog open={addOpen} onOpenChange={(open) => { setAddOpen(open); if (!open) resetForm(); }}>
             <DialogTrigger asChild>
-              <div className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
-                <Plus className="h-8 w-8 text-pink-400 shrink-0" />
-                <div>
-                  <p className="font-semibold">Adicionar Lembrete</p>
-                  <p className="text-xs text-muted-foreground">Crie um novo lembrete</p>
-                </div>
-              </div>
+              <ProfileRow icon={Plus} title="Adicionar lembrete" description="Crie um novo lembrete" />
             </DialogTrigger>
             <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
               <DialogHeader>
@@ -269,13 +258,7 @@ export function RemindersCard({ userId }: RemindersCardProps) {
           {reminders.length > 0 && (
             <Dialog open={viewOpen} onOpenChange={setViewOpen}>
               <DialogTrigger asChild>
-                <div className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
-                  <Eye className="h-8 w-8 text-pink-400 shrink-0" />
-                  <div>
-                    <p className="font-semibold">Visualizar Lembretes</p>
-                    <p className="text-xs text-muted-foreground">{reminders.length} lembrete{reminders.length !== 1 ? "s" : ""} ativo{reminders.length !== 1 ? "s" : ""}</p>
-                  </div>
-                </div>
+                <ProfileRow icon={Eye} title="Visualizar lembretes" description={`${reminders.length} lembrete${reminders.length !== 1 ? "s" : ""} ativo${reminders.length !== 1 ? "s" : ""}`} />
               </DialogTrigger>
               <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
@@ -314,8 +297,6 @@ export function RemindersCard({ userId }: RemindersCardProps) {
               </DialogContent>
             </Dialog>
           )}
-        </div>
-      </CardContent>
-    </Card>
+    </AppSection>
   );
 }

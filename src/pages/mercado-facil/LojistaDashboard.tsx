@@ -40,12 +40,12 @@ const LojistaDashboard = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Painel do Lojista" backTo="/mercado-facil" showCart={false} />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         {loading ? (
           <p className="text-sm text-foreground/60">Carregando...</p>
         ) : !loja ? (
-          <div className="glass-panel rounded-3xl p-6 text-center space-y-3">
-            <Store size={36} className="mx-auto text-[#FD46A1]" />
+          <div className="glass-panel rounded-3xl p-4 text-center space-y-3">
+            <Store size={28} className="mx-auto text-[#FD46A1]" />
             <h2 className="text-base font-semibold">Cadastre sua loja</h2>
             <p className="text-sm text-foreground/70">
               Para receber pedidos pelo WhatsApp, primeiro configure os dados da sua loja.
@@ -82,7 +82,7 @@ const LojistaDashboard = () => {
                     {loja.foto_url ? (
                       <img src={loja.foto_url} alt={loja.nome} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-2xl font-bold text-[#FD46A1]">
+                      <span className="text-xl font-semibold text-[#FD46A1]">
                         {loja.nome.charAt(0).toUpperCase()}
                       </span>
                     )}
@@ -106,7 +106,7 @@ const LojistaDashboard = () => {
 
               {/* Nome + WhatsApp */}
               <div className="px-4 mt-2">
-                <h2 className="text-2xl font-bold text-foreground">{loja.nome}</h2>
+                <h2 className="text-base font-semibold text-foreground">{loja.nome}</h2>
                 <p className="text-sm text-foreground/60">WhatsApp: {loja.telefone_whatsapp}</p>
               </div>
 
@@ -114,12 +114,12 @@ const LojistaDashboard = () => {
               <div className="grid grid-cols-3 gap-2 px-4 py-4 mt-2">
                 <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                   <Package size={18} className="text-[#FD46A1]" />
-                  <p className="text-lg font-bold mt-1">{produtosCount}</p>
+                  <p className="text-sm font-semibold mt-1">{produtosCount}</p>
                   <p className="text-[10px] tracking-wider text-foreground/60 uppercase">Produtos</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                   <ListOrdered size={18} className="text-[#FD46A1]" />
-                  <p className="text-lg font-bold mt-1">{pedidosCount}</p>
+                  <p className="text-sm font-semibold mt-1">{pedidosCount}</p>
                   <p className="text-[10px] tracking-wider text-foreground/60 uppercase">Pedidos</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
@@ -135,11 +135,11 @@ const LojistaDashboard = () => {
               to="/mercado-facil/lojista/produtos"
               className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
             >
-              <div className="w-12 h-12 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
                 <Package size={22} className="text-[#FD46A1]" />
               </div>
               <div className="flex-1">
-                <p className="text-base">Gerenciar produtos</p>
+                <p className="text-sm">Gerenciar produtos</p>
                 <p className="text-xs text-foreground/60">Adicionar, editar e remover itens</p>
               </div>
             </Link>
@@ -148,11 +148,11 @@ const LojistaDashboard = () => {
               to="/mercado-facil/lojista/pedidos"
               className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
             >
-              <div className="w-12 h-12 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
                 <ListOrdered size={22} className="text-[#FD46A1]" />
               </div>
               <div className="flex-1">
-                <p className="text-base">Pedidos recebidos</p>
+                <p className="text-sm">Pedidos recebidos</p>
                 <p className="text-xs text-foreground/60">Histórico e acionamento de entregadores</p>
               </div>
             </Link>

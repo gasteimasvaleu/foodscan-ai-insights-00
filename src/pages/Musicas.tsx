@@ -49,7 +49,7 @@ const Musicas = () => {
   return (
     <div className="min-h-screen bg-background pb-28">
       <Navbar />
-      <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-5">
+      <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-3">
         {/* Header */}
         <div className="animate-fade-in">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
@@ -70,14 +70,14 @@ const Musicas = () => {
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
           </div>
         ) : playlists.length === 0 ? (
-          <div className="bg-white/[0.07] rounded-2xl p-8 text-center">
-            <Music className="w-10 h-10 mx-auto mb-2 text-muted-foreground opacity-50" />
+          <div className="bg-white/[0.07] rounded-2xl p-5 text-center">
+            <Music className="w-7 h-7 mx-auto mb-2 text-muted-foreground opacity-50" />
             <p className="text-sm text-muted-foreground">
               Em breve playlists por aqui!
             </p>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-3">
             {MUSIC_CATEGORIES.map((cat) => {
               const items = byCategory[cat.key] || [];
               if (items.length === 0) return null;

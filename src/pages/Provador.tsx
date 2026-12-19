@@ -248,7 +248,7 @@ export default function Provador() {
             <Button
               onClick={handleGenerate}
               disabled={!canGenerate || generating}
-              className="w-full mt-2 h-12 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-base font-semibold shadow-lg disabled:opacity-50"
+              className="w-full mt-2 h-10 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-sm font-semibold shadow-lg disabled:opacity-50"
             >
               <Sparkles className="w-5 h-5 mr-2" />
               {limitReached
@@ -281,21 +281,21 @@ export default function Provador() {
               <Button
                 onClick={handleDownload}
                 variant="outline"
-                className="h-12 rounded-2xl border-primary/30 text-primary"
+                className="h-10 rounded-2xl border-primary/30 text-primary"
               >
                 <Download className="w-5 h-5 mr-2" />
                 Baixar
               </Button>
               <Button
                 onClick={handleShareWhatsApp}
-                className="h-12 rounded-2xl bg-[#25D366] hover:bg-[#25D366]/90 text-white"
+                className="h-10 rounded-2xl bg-[#25D366] hover:bg-[#25D366]/90 text-white"
               >
                 Compartilhar
               </Button>
               <Button
                 onClick={handleChangeOutfit}
                 variant="outline"
-                className="h-12 rounded-2xl border-primary/30 text-primary"
+                className="h-10 rounded-2xl border-primary/30 text-primary"
               >
                 <RefreshCw className="w-5 h-5 mr-2" />
                 Trocar roupa
@@ -303,7 +303,7 @@ export default function Provador() {
               <Button
                 onClick={handleReset}
                 variant="outline"
-                className="h-12 rounded-2xl border-primary/30 text-primary"
+                className="h-10 rounded-2xl border-primary/30 text-primary"
               >
                 <RotateCcw className="w-5 h-5 mr-2" />
                 Refazer
@@ -317,7 +317,7 @@ export default function Provador() {
         )}
 
         {/* Histórico de looks */}
-        <div className="mt-8">
+        <div className="mt-4">
           <h2 className="text-base text-foreground mb-3 px-1">Meus looks</h2>
           <LookHistoryGrid
             history={history}

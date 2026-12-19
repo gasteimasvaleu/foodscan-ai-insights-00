@@ -9,7 +9,7 @@ export const ExamsSection = () => {
   return (
     <div className="space-y-4">
       <div className="glass-panel rounded-3xl p-4">
-        <h3 className="text-base text-foreground">{data.title}</h3>
+        <h3 className="text-sm text-foreground">{data.title}</h3>
         <p className="text-xs text-muted-foreground mt-0.5">Acompanhe os exames recomendados para cada fase</p>
       </div>
 

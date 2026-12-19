@@ -96,7 +96,7 @@ const MercadoFacilIndex = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Mercado Fácil" backTo="/" />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-40 px-4 max-w-2xl mx-auto space-y-6">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-40 px-4 max-w-2xl mx-auto space-y-3">
         <div className="bg-card border border-[#FD46A1]/30 rounded-3xl pr-4 py-0 pl-0 shadow-sm flex items-stretch gap-3 overflow-hidden">
           <img
             src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/galegacomsacola.png"
@@ -146,7 +146,7 @@ const MercadoFacilIndex = () => {
               placeholder="Buscar produtos, marcas ou lojas..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
+              className="w-full h-10 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
             />
           </div>
           <div className="relative">
@@ -156,7 +156,7 @@ const MercadoFacilIndex = () => {
               placeholder="Sua localização..."
               value={localizacao}
               onChange={(e) => handleSaveLocalizacao(e.target.value)}
-              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
+              className="w-full h-10 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
             />
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
@@ -166,7 +166,7 @@ const MercadoFacilIndex = () => {
                 <button
                   key={b.id}
                   onClick={() => setQuickFilter(active ? null : b.id)}
-                  className={`h-11 rounded-2xl text-base transition-colors ${active ? "bg-[#FD46A1] text-white" : "bg-[#FD46A1]/90 text-white hover:bg-[#FD46A1]"}`}
+                  className={`h-11 rounded-2xl text-sm transition-colors ${active ? "bg-[#FD46A1] text-white" : "bg-[#FD46A1]/90 text-white hover:bg-[#FD46A1]"}`}
                 >
                   {b.label}
                 </button>
@@ -198,7 +198,7 @@ const MercadoFacilIndex = () => {
           <>
             <section>
               <div className="text-center mb-4">
-                <h2 className="text-xl font-bold">Explore Categorias</h2>
+                <h2 className="text-base font-semibold">Explore Categorias</h2>
                 <p className="text-sm text-foreground/60 mt-1">
                   Encontre exatamente o que precisa navegando pelas nossas categorias organizadas
                 </p>
@@ -210,15 +210,15 @@ const MercadoFacilIndex = () => {
                     to={`/mercado-facil/categoria/${c.slug}`}
                     className="bg-card border border-[#FD46A1]/30 rounded-2xl px-4 py-3 flex items-center gap-3 hover:shadow-md transition-shadow"
                   >
-                    <span className="text-xl shrink-0">{c.icon_emoji ?? "🛒"}</span>
-                    <span className="text-base text-foreground truncate">{c.name}</span>
+                    <span className="text-lg shrink-0">{c.icon_emoji ?? "🛒"}</span>
+                    <span className="text-sm text-foreground truncate">{c.name}</span>
                   </Link>
                 ))}
               </div>
               {categorias.length > 12 && (
                 <button
                   onClick={() => setShowAllCats((v) => !v)}
-                  className="mt-3 w-full bg-[#FD46A1] text-white rounded-2xl py-3 text-base hover:opacity-90 transition-opacity"
+                  className="mt-3 w-full bg-[#FD46A1] text-white rounded-2xl py-3 text-sm hover:opacity-90 transition-opacity"
                 >
                   {showAllCats ? "Ver menos" : "Ver mais"}
                 </button>
@@ -249,13 +249,13 @@ const MercadoFacilIndex = () => {
                         {l.foto_url ? (
                           <img src={l.foto_url} alt={l.nome} className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-4xl">🏪</div>
+                          <div className="w-full h-full flex items-center justify-center text-3xl">🏪</div>
                         )}
                       </div>
 
                       {/* Lado direito: nome, descrição, localização */}
                       <div className="absolute inset-y-0 right-0 w-1/2 pl-2 pr-4 py-3 flex flex-col justify-center items-end text-right">
-                        <p className="text-base text-foreground truncate w-full">{l.nome}</p>
+                        <p className="text-sm text-foreground truncate w-full">{l.nome}</p>
                         {l.descricao && (
                           <p className="text-xs text-foreground/60 line-clamp-2 w-full mt-0.5">{l.descricao}</p>
                         )}

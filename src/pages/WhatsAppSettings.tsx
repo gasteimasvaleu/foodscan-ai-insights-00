@@ -36,8 +36,8 @@ const WhatsAppSettings = () => {
       <Navbar />
       <div className="min-h-screen bg-gradient-primary pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
         <div className="container max-w-4xl mx-auto px-[13px] pb-8">
-        <div className="max-w-4xl mx-auto space-y-6">
-            <div className="mb-6 animate-fade-in">
+        <div className="max-w-4xl mx-auto space-y-3">
+            <div className="mb-3 animate-fade-in">
               <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
                 <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
                   <MessageCircle className="size-[18px]" />
@@ -48,8 +48,8 @@ const WhatsAppSettings = () => {
 
             {userId && <WhatsAppSetup userId={userId} />}
 
-            <div className="bg-card border rounded-lg p-6 space-y-4">
-              <h3 className="font-semibold text-lg">📋 Comandos Disponíveis</h3>
+            <div className="bg-card border rounded-lg p-4 space-y-4">
+              <h3 className="font-semibold text-base">📋 Comandos Disponíveis</h3>
               <div className="grid gap-3 text-sm">
                 <div className="flex items-start gap-2">
                   <span className="font-mono bg-muted px-2 py-1 rounded">oi</span>

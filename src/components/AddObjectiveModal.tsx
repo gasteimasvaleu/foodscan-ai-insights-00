@@ -56,7 +56,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle className="text-lg">Adicionar Objetivo 🎯</DialogTitle>
+          <DialogTitle className="text-base">Adicionar Objetivo 🎯</DialogTitle>
           <DialogDescription>Escolha um objetivo e configure sua meta semanal</DialogDescription>
         </DialogHeader>
 
@@ -116,7 +116,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
                       max={30}
                       value={targetValue}
                       onChange={(e) => setTargetValue(Number(e.target.value))}
-                      className="w-20 text-center font-bold text-lg"
+                      className="w-20 text-center font-bold text-base"
                     />
                     <Button
                       variant="outline"

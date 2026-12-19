@@ -1,8 +1,9 @@
+import { AppSection } from "@/components/AppSection";
+import { ProfileRow } from "@/components/profile/ProfileRow";
 import { APP_VERSION, APP_BUILD_LABEL } from '@/config/version';
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -209,7 +210,7 @@ export default function Profile() {
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="container max-w-4xl mx-auto px-[13px]">
             <div className="max-w-md mx-auto text-center space-y-6">
-              <h1 className="text-3xl font-bold text-foreground">Acesso Restrito</h1>
+              <h1 className="text-lg font-semibold text-foreground">Acesso Restrito</h1>
               <p className="text-muted-foreground">
                 Você precisa estar logado para acessar o seu perfil, retorne a página Inicial e faça seu login.
               </p>
@@ -237,7 +238,7 @@ export default function Profile() {
     <>
       <Navbar />
       <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
-      <div className="container mx-auto px-[13px] pb-8 max-w-4xl">
+      <div className="container mx-auto px-[13px] pb-4 max-w-4xl space-y-3">
         {/* Header do Perfil */}
         {profile && (
           <ProfileHeaderCard
@@ -250,180 +251,110 @@ export default function Profile() {
 
           {/* Card de Assinatura Pro */}
           {subscriptionStatus.subscribed ? (
-            <Card className="mb-8 bg-white/[0.07] backdrop-blur-md rounded-3xl shadow-xl border border-white/10">
-              <CardContent className="flex items-center gap-4 py-5 px-5">
-                <div className="w-12 h-12 rounded-2xl bg-primary/15 flex items-center justify-center flex-shrink-0">
-                  <Crown className="w-6 h-6 text-[#FD46A1]" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-base text-foreground">We Diet Pro ativo</p>
-                  <p className="text-sm text-muted-foreground">
-                    {subscriptionStatus.subscription_end
-                      ? `Renova em ${new Date(subscriptionStatus.subscription_end).toLocaleDateString('pt-BR')}`
-                      : 'Aproveite todos os recursos'}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="glass-panel flex items-center gap-3 rounded-3xl px-4 py-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+                <Crown className="size-[18px]" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-foreground">We Diet Pro ativo</p>
+                <p className="text-xs text-muted-foreground">
+                  {subscriptionStatus.subscription_end
+                    ? `Renova em ${new Date(subscriptionStatus.subscription_end).toLocaleDateString('pt-BR')}`
+                    : 'Aproveite todos os recursos'}
+                </p>
+              </div>
+            </div>
           ) : (
-            <Card
+            <button
+              type="button"
               onClick={() => navigate('/assinar?reason=profile_upsell')}
-              className="mb-8 rounded-3xl shadow-xl border border-white/20 cursor-pointer hover:shadow-2xl active:scale-[0.99] transition-all overflow-hidden bg-gradient-to-br from-[#FD46A1] to-[#FF6FB5]"
+              className="flex w-full items-center gap-3 rounded-3xl border border-white/20 bg-gradient-to-br from-[#FD46A1] to-[#FF6FB5] px-4 py-3 text-left text-white transition-transform active:scale-[0.99]"
             >
-              <CardContent className="flex items-center gap-4 py-5 px-5">
-                <div className="w-12 h-12 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center flex-shrink-0">
-                  <Crown className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1 min-w-0 text-white">
-                  <p className="text-base">Desbloqueie o We Diet Pro</p>
-                  <p className="text-sm text-white/85">FoodScan ilimitado, NutriCoach IA, cardápios e mais</p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-white flex-shrink-0" />
-              </CardContent>
-            </Card>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/25">
+                <Crown className="size-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">Desbloqueie o We Diet Pro</span>
+                <span className="block text-xs text-white/90">FoodScan ilimitado, NutriCoach IA, cardápios e mais</span>
+              </span>
+              <ChevronRight className="size-4 shrink-0" />
+            </button>
           )}
 
           {/* Ações Rápidas */}
-          <Card className="mb-8 glass-panel rounded-3xl">
-            <CardHeader>
-              <CardTitle className="text-center text-2xl font-semibold">Ações Rápidas</CardTitle>
-              <CardDescription className="text-center">Acesse suas ferramentas de acompanhamento</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 gap-4">
-                <div
-                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
-                  onClick={() => navigate("/profile/workout")}
-                >
-                  <Dumbbell className="h-8 w-8 text-pink-400 shrink-0" />
-                  <div>
-                    <p className="font-semibold">Ficha de Treino</p>
-                    <p className="text-xs text-muted-foreground">Monte seu treino semanal</p>
-                  </div>
-                </div>
-                <div
-                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
-                  onClick={() => navigate("/profile/assessment")}
-                >
-                  <ClipboardList className="h-8 w-8 text-pink-400 shrink-0" />
-                  <div>
-                    <p className="font-semibold">Avaliação Física</p>
-                    <p className="text-xs text-muted-foreground">Registre suas medidas</p>
-                  </div>
-                </div>
-                <div
-                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
-                  onClick={() => navigate("/profile/diets")}
-                >
-                  <Salad className="h-8 w-8 text-pink-400 shrink-0" />
-                  <div>
-                    <p className="font-semibold">Minhas Dietas</p>
-                    <p className="text-xs text-muted-foreground">Monte sua dieta</p>
-                  </div>
-                </div>
-                {isNative && isIOS && (
-                  <div
-                    className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
-                    onClick={() => navigate("/widget-guide")}
-                  >
-                    <Smartphone className="h-8 w-8 text-pink-400 shrink-0" />
-                    <div>
-                      <p className="font-semibold">Widget iOS</p>
-                      <p className="text-xs text-muted-foreground">Adicione o widget na tela inicial</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+          <AppSection title="Ações rápidas" contentClassName="space-y-2">
+            <ProfileRow icon={Dumbbell} title="Ficha de Treino" description="Monte seu treino semanal" onClick={() => navigate("/profile/workout")} />
+            <ProfileRow icon={ClipboardList} title="Avaliação Física" description="Registre suas medidas" onClick={() => navigate("/profile/assessment")} />
+            <ProfileRow icon={Salad} title="Minhas Dietas" description="Monte sua dieta" onClick={() => navigate("/profile/diets")} />
+            {isNative && isIOS && (
+              <ProfileRow icon={Smartphone} title="Widget iOS" description="Adicione o widget na tela inicial" onClick={() => navigate("/widget-guide")} />
+            )}
+          </AppSection>
 
           {/* Lembretes */}
           <RemindersCard userId={user.id} />
-          <WhatsAppNotice userId={user.id} className="mt-4 mb-6" />
+          <WhatsAppNotice userId={user.id} />
 
           {/* Notificações WhatsApp */}
           {whatsappPrefs && (
-            <Card className="mb-8 glass-panel rounded-3xl">
-              <CardHeader>
-                <CardTitle className="text-center text-2xl font-semibold flex items-center justify-center gap-2">
-                  <MessageSquare className="w-6 h-6" />
-                  Notificações WhatsApp
-                </CardTitle>
-                <CardDescription className="text-center">Escolha quais notificações deseja receber</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
+            <AppSection title="Notificações WhatsApp" contentClassName="space-y-2">
+              {[
+                { key: "reminders", icon: Bell, title: "Lembretes agendados", desc: "Refeições, sono, exercício, etc." },
+                { key: "fasting_notification", icon: Timer, title: "Alerta de jejum completo", desc: "Aviso quando a meta de jejum é atingida" },
+              ].map(({ key, icon: Icon, title, desc }) => (
+                <div key={key} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-2.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+                    <Icon className="size-[18px]" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">{title}</p>
+                    <p className="text-xs text-muted-foreground">{desc}</p>
+                  </div>
+                  <Switch
+                    checked={whatsappPrefs[key]}
+                    onCheckedChange={(v) => handleTogglePref(key, v)}
+                    disabled={updatingPref === key}
+                  />
+                </div>
+              ))}
+            </AppSection>
+          )}
+
+          {/* Metas Atuais */}
+          {goals && (
+            <AppSection title="Metas atuais" aside={<span className="max-w-[160px] truncate text-[11px] text-muted-foreground">{goals.diet_objective}</span>}>
+              <div className="grid grid-cols-4 gap-1.5">
                 {[
-                  { key: "reminders", icon: Bell, title: "Lembretes agendados", desc: "Refeições, sono, exercício, etc." },
-                  { key: "fasting_notification", icon: Timer, title: "Alerta de jejum completo", desc: "Aviso quando a meta de jejum é atingida" },
-                ].map(({ key, icon: Icon, title, desc }) => (
-                  <div key={key} className="bg-white/[0.06] rounded-2xl flex items-center gap-4 py-4 px-5">
-                    <Icon className="h-7 w-7 text-pink-400 shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm">{title}</p>
-                      <p className="text-xs text-muted-foreground">{desc}</p>
-                    </div>
-                    <Switch
-                      checked={whatsappPrefs[key]}
-                      onCheckedChange={(v) => handleTogglePref(key, v)}
-                      disabled={updatingPref === key}
-                    />
+                  { label: "Calorias", value: goals.calories, unit: "kcal" },
+                  { label: "Carbo", value: goals.carbohydrates, unit: "g" },
+                  { label: "Proteína", value: goals.proteins, unit: "g" },
+                  { label: "Gordura", value: goals.fats, unit: "g" },
+                ].map(({ label, value, unit }) => (
+                  <div key={label} className="min-w-0 rounded-2xl bg-white/[0.06] px-1 py-2 text-center">
+                    <p className="truncate text-sm font-semibold tabular-nums text-foreground">{value}<span className="ml-0.5 text-[10px] font-normal text-muted-foreground">{unit}</span></p>
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{label}</p>
                   </div>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+              <Button onClick={() => navigate("/controle-diario")} size="sm" className="mt-3 w-full" variant="outline">
+                <Edit2 />
+                Editar metas
+              </Button>
+            </AppSection>
           )}
-
-           {/* Metas Atuais */}
-          {goals && (
-            <Card className="mb-8 bg-card/80 backdrop-blur-sm border-border/50 shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-center text-2xl font-semibold">Metas Atuais</CardTitle>
-                <CardDescription className="text-center">Objetivo: {goals.diet_objective}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                    <span className="font-medium">Calorias</span>
-                    <span className="text-lg font-bold text-primary">{goals.calories} kcal</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                    <span className="font-medium">Carboidratos</span>
-                    <span className="text-lg font-bold" style={{ color: '#FC45A0' }}>{goals.carbohydrates}g</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                    <span className="font-medium">Proteínas</span>
-                    <span className="text-lg font-bold" style={{ color: '#FC45A0' }}>{goals.proteins}g</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 rounded-lg bg-muted/50">
-                    <span className="font-medium">Gorduras</span>
-                    <span className="text-lg font-bold" style={{ color: '#FC45A0' }}>{goals.fats}g</span>
-                  </div>
-                </div>
-                <Button onClick={() => navigate("/controle-diario")} className="w-full mt-4" variant="outline">
-                  <Edit2 className="w-4 h-4 mr-2" />
-                  Editar Metas
-                </Button>
-              </CardContent>
-            </Card>
-          )}
-
 
           {/* Configurações */}
-          <Card className="bg-card/80 backdrop-blur-sm border-border/50 shadow-xl mt-6">
-            <CardHeader>
-              <CardTitle className="text-center text-2xl font-semibold">Configurações</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Button onClick={() => navigate("/whatsapp-settings")} variant="outline" className="w-full justify-start">
+          <AppSection title="Configurações" contentClassName="space-y-2">
+              <Button onClick={() => navigate("/whatsapp-settings")} variant="outline" size="sm" className="w-full">
                 Configurações do WhatsApp
               </Button>
-              <Button onClick={signOut} variant="destructive" className="w-full">
+              <Button onClick={signOut} variant="secondary" size="sm" className="w-full">
                 Sair da Conta
               </Button>
 
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="outline" className="w-full text-red-300 border-red-400/25 hover:bg-red-500/15 hover:text-red-300">
+                  <Button variant="outline" size="sm" className="w-full text-red-300 border-red-400/25 hover:bg-red-500/15 hover:text-red-300">
                     <Trash2 className="w-4 h-4 mr-2" />
                     Excluir Minha Conta
                   </Button>
@@ -469,8 +400,7 @@ export default function Profile() {
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-            </CardContent>
-          </Card>
+          </AppSection>
           <p className="text-center text-xs text-muted-foreground pt-2 pb-4">
             Versão {APP_VERSION} · web {APP_BUILD_LABEL}
           </p>

@@ -75,7 +75,7 @@ export function AddExerciseModal({ open, onOpenChange, onAdd }: AddExerciseModal
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-primary/30 shadow-xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-lg font-bold text-primary flex items-center gap-2">
+          <DialogTitle className="text-base font-semibold text-primary flex items-center gap-2">
             <Plus className="w-5 h-5" />
             Adicionar Exercício
           </DialogTitle>

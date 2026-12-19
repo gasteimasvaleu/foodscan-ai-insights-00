@@ -60,7 +60,7 @@ const Treinos = () => {
   };
 
   if (!user) {
-    return <div className="min-h-screen bg-background pb-28"><Navbar /><div className="mx-auto max-w-md space-y-4 px-[13px] py-4 pt-[calc(env(safe-area-inset-top)+4rem)]"><div className="text-center"><h1 className="text-2xl font-semibold text-foreground">Acesso restrito</h1><p className="mt-2 text-sm text-muted-foreground">Você precisa estar logado para acessar a Central de Treinos.</p></div><AuthCard mode="login" /></div></div>;
+    return <div className="min-h-screen bg-background pb-28"><Navbar /><div className="mx-auto max-w-md space-y-3 px-[13px] py-4 pt-[calc(env(safe-area-inset-top)+4rem)]"><div className="text-center"><h1 className="text-lg font-semibold text-foreground">Acesso restrito</h1><p className="mt-2 text-sm text-muted-foreground">Você precisa estar logado para acessar a Central de Treinos.</p></div><AuthCard mode="login" /></div></div>;
   }
 
   return (
@@ -85,7 +85,7 @@ const Treinos = () => {
             {filteredWorkouts.map(workout => (
               <Card key={workout.id} className="overflow-hidden rounded-3xl border-border/60 bg-card shadow-bento">
                 <div className="relative aspect-[16/9] bg-primary/10">
-                  {workout.thumbnail_url ? <img src={workout.thumbnail_url} alt={workout.title} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><Activity className="h-9 w-9 text-primary/50" /></div>}
+                  {workout.thumbnail_url ? <img src={workout.thumbnail_url} alt={workout.title} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><Activity className="h-7 w-7 text-primary/50" /></div>}
                   <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[10px] text-primary shadow-sm">{workout.content_type === 'workout' ? 'Treino' : 'Dica'}</span>
                 </div>
                 <CardContent className="p-3.5">
@@ -102,7 +102,7 @@ const Treinos = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-3xl border border-border/60 bg-card px-5 py-10 text-center shadow-bento"><Activity className="mx-auto h-9 w-9 text-primary/40" /><h2 className="mt-3 text-sm font-medium text-foreground">Nenhum treino encontrado</h2><p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-muted-foreground">Ajuste os filtros para ver outros treinos e dicas.</p><Button onClick={clearFilters} variant="outline" className="mt-4 h-10 rounded-full text-xs"><RotateCcw className="h-4 w-4" />Limpar filtros</Button></div>
+          <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center shadow-bento"><Activity className="mx-auto h-7 w-7 text-primary/40" /><h2 className="mt-3 text-sm font-medium text-foreground">Nenhum treino encontrado</h2><p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-muted-foreground">Ajuste os filtros para ver outros treinos e dicas.</p><Button onClick={clearFilters} variant="outline" className="mt-4 h-10 rounded-full text-xs"><RotateCcw className="h-4 w-4" />Limpar filtros</Button></div>
         )}
       </main>
       <VideoModal isOpen={isVideoModalOpen} onClose={() => { setIsVideoModalOpen(false); setSelectedWorkout(null); }} workout={selectedWorkout} />

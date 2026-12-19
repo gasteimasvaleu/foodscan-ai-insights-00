@@ -45,7 +45,7 @@ export function FinanceChart({ month, transactions }: Props) {
   return (
     <div className="rounded-3xl bg-card border border-white/10 shadow-sm shadow-black/20 p-4">
       <div className="mb-3">
-        <h3 className="text-base text-foreground">Receita × Despesa</h3>
+        <h3 className="text-sm text-foreground">Receita × Despesa</h3>
         <p className="text-xs text-muted-foreground">Mês atual, por dia</p>
       </div>
       <div className="h-64 w-full">

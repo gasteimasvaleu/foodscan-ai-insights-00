@@ -75,7 +75,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
         </DialogHeader>
         <div className="py-2">
           <div className="bg-primary/15 rounded-2xl p-4 text-center">
-            <p className="text-xl text-foreground break-words">"{guess?.guess_text}"</p>
+            <p className="text-lg text-foreground break-words">"{guess?.guess_text}"</p>
           </div>
           <p className="text-xs text-muted-foreground text-center mt-3">
             Se acertar, abre uma DM e aparece no chat (sem revelar seu nome real). Se errar, nada acontece.

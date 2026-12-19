@@ -75,7 +75,7 @@ export default function QuizResult() {
     return (
       <div className="min-h-screen bg-background/80 backdrop-blur-xl pt-[calc(env(safe-area-inset-top)+4rem)]">
         <Navbar />
-        <div className="max-w-4xl mx-auto px-[13px] space-y-4">
+        <div className="max-w-4xl mx-auto px-[13px] space-y-3">
           <div className="h-64 rounded-3xl bg-primary/15 animate-pulse" />
           <div className="h-20 rounded-3xl bg-primary/10 animate-pulse" />
         </div>
@@ -100,18 +100,18 @@ export default function QuizResult() {
   return (
     <div className="min-h-screen bg-background/80 backdrop-blur-xl pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
-      <div className="max-w-4xl mx-auto px-[13px] space-y-4 animate-fade-in">
+      <div className="max-w-4xl mx-auto px-[13px] space-y-3 animate-fade-in">
         {/* Hero card */}
-        <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-6">
+        <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-4">
           {/* Background glows */}
           <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-primary/15 rounded-full blur-3xl opacity-50" />
           <div className="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 bg-[#FD46A1] rounded-full blur-3xl opacity-10" />
 
           <div className="relative z-10">
             {/* Header */}
-            <div className="flex justify-between items-start mb-6 gap-3">
+            <div className="flex justify-between items-start mb-3 gap-3">
               <div className="min-w-0">
-                <h3 className="text-foreground text-lg font-bold leading-none mb-1">Seu resultado</h3>
+                <h3 className="text-foreground text-base font-semibold leading-none mb-1">Seu resultado</h3>
                 <p className="text-[#FD46A1] text-xs font-semibold uppercase tracking-wider">
                   Quiz concluído
                 </p>
@@ -125,10 +125,10 @@ export default function QuizResult() {
             </div>
 
             {/* Score visual */}
-            <div className="flex items-center gap-5 mb-6">
+            <div className="flex items-center gap-5 mb-3">
               <div className="relative">
                 <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FD46A1] to-[#ff7eb3] flex items-center justify-center shadow-lg shadow-pink-200">
-                  <Trophy className="h-12 w-12 text-white" fill="white" />
+                  <Trophy className="h-8 w-8 text-white" fill="white" />
                 </div>
                 {isPro && (
                   <div className="absolute -bottom-2 -right-2 bg-popover px-2 py-1 rounded-lg shadow-sm border border-white/10 flex items-center gap-1">
@@ -140,7 +140,7 @@ export default function QuizResult() {
                 )}
               </div>
               <div className="flex flex-col">
-                <span className="text-5xl font-extrabold text-foreground tracking-tight leading-none tabular-nums">
+                <span className="text-4xl font-semibold text-foreground tracking-tight leading-none tabular-nums">
                   {Math.round(animatedScore)}
                 </span>
                 <span className="text-sm font-medium text-muted-foreground mt-1">pontos</span>
@@ -204,7 +204,7 @@ export default function QuizResult() {
         {/* Next steps */}
         <div className="space-y-2 pt-1">
           <Button
-            className="w-full h-12 bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-full text-base font-medium"
+            className="w-full h-10 bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-full text-base font-medium"
             onClick={() => navigate("/quiz")}
           >
             Jogar outro quiz

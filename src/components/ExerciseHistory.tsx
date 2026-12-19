@@ -126,10 +126,10 @@ export function ExerciseHistory() {
       </CardHeader>
         <CardContent>
           <div className="text-center py-12">
-            <div className="p-4 rounded-full bg-gradient-to-br from-blue-500/10 to-pink-500/10 w-fit mx-auto mb-6">
-              <Clock className="h-12 w-12 text-muted-foreground" />
+            <div className="p-4 rounded-full bg-gradient-to-br from-blue-500/10 to-pink-500/10 w-fit mx-auto mb-4">
+              <Clock className="h-8 w-8 text-muted-foreground" />
             </div>
-            <p className="text-muted-foreground text-lg font-medium">Nenhum exercício registrado ainda.</p>
+            <p className="text-muted-foreground text-base font-medium">Nenhum exercício registrado ainda.</p>
             <p className="text-sm text-muted-foreground mt-2">Comece registrando sua primeira atividade!</p>
           </div>
         </CardContent>
@@ -154,7 +154,7 @@ export function ExerciseHistory() {
             >
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-3">
-                  <h3 className="font-semibold text-lg group-hover:text-[#FA1690] transition-colors">{exercise.activity_type}</h3>
+                  <h3 className="font-semibold text-base group-hover:text-[#FA1690] transition-colors">{exercise.activity_type}</h3>
                   <Badge className={getIntensityColor(exercise.intensity)} variant="secondary">
                     {exercise.intensity}
                   </Badge>

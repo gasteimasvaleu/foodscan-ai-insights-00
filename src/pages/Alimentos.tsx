@@ -153,7 +153,7 @@ const Alimentos = () => {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
-                    <p className="text-base text-foreground truncate">{f.name}</p>
+                    <p className="text-sm text-foreground truncate">{f.name}</p>
                     {f.source === "community" && (
                       <span className="flex-shrink-0 text-[10px] uppercase tracking-wide font-semibold text-[#FD46A1] bg-white/[0.07] rounded-full px-2 py-0.5 border border-white/10">
                         Comunidade
@@ -203,19 +203,19 @@ const Alimentos = () => {
               <div className="grid grid-cols-4 gap-2 text-center">
                 <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">kcal</p>
-                  <p className="text-base text-foreground">{macros.kcal}</p>
+                  <p className="text-sm text-foreground">{macros.kcal}</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">P</p>
-                  <p className="text-base text-foreground">{macros.p}g</p>
+                  <p className="text-sm text-foreground">{macros.p}g</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">C</p>
-                  <p className="text-base text-foreground">{macros.c}g</p>
+                  <p className="text-sm text-foreground">{macros.c}g</p>
                 </div>
                 <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">G</p>
-                  <p className="text-base text-foreground">{macros.f}g</p>
+                  <p className="text-sm text-foreground">{macros.f}g</p>
                 </div>
               </div>
               <Button

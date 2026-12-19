@@ -74,8 +74,8 @@ const TryOnUpload: React.FC<TryOnUploadProps> = ({
             onClick={() => inputRef.current?.click()}
             className="flex flex-col items-center gap-3 text-[#FD46A1] px-6 py-8"
           >
-            <div className="w-14 h-14 rounded-full bg-white/[0.07] flex items-center justify-center shadow">
-              <ImagePlus size={26} />
+            <div className="w-10 h-10 rounded-full bg-white/[0.07] flex items-center justify-center shadow">
+              <ImagePlus size={22} />
             </div>
             <span className="text-sm font-semibold">Enviar foto</span>
             {hint && (

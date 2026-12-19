@@ -237,8 +237,8 @@ const Receitas = () => {
                 )}
               </>
             ) : hasSearched ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-10 text-center shadow-bento">
-                <div className="h-12 w-12 rounded-2xl bg-muted/40 flex items-center justify-center mb-4">
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-8 text-center shadow-bento">
+                <div className="h-9 w-9 rounded-2xl bg-muted/40 flex items-center justify-center mb-4">
                   <UtensilsCrossed size={22} className="text-muted-foreground" />
                 </div>
                 <h2 className="text-sm font-medium text-foreground mb-2">
@@ -249,8 +249,8 @@ const Receitas = () => {
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-10 text-center shadow-bento">
-                <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-border/60 bg-card py-8 text-center shadow-bento">
+                <div className="h-9 w-9 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
                   <Search size={22} className="text-primary" />
                 </div>
                 <h2 className="text-sm font-medium text-foreground mb-2">

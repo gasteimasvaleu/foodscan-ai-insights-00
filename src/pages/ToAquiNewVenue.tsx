@@ -124,7 +124,7 @@ const ToAquiNewVenue = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-5">
+      <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <div className="animate-fade-in">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
@@ -143,7 +143,7 @@ const ToAquiNewVenue = () => {
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-5 shadow-sm">
+        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-4 shadow-sm">
           <div>
             <label className="text-sm text-foreground/85 mb-1 block">Nome *</label>
             <Input

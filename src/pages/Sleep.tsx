@@ -243,7 +243,7 @@ const Sleep = () => {
   return (
     <div className="min-h-screen bg-background pt-[calc(env(safe-area-inset-top)+4rem)] pb-40">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] pb-4 space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pb-4 space-y-3">
         {/* Header */}
         <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
           <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
@@ -264,15 +264,15 @@ const Sleep = () => {
               <div className="space-y-2">
                 <div className="grid grid-cols-3 gap-2">
                   <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
-                    <span className="text-lg font-bold text-foreground">{formatDuration(todayRecord.duration_minutes)}</span>
+                    <span className="text-base font-semibold text-foreground">{formatDuration(todayRecord.duration_minutes)}</span>
                     <p className="text-[9px] text-muted-foreground">Duração</p>
                   </div>
                   <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
-                    <span className="text-lg font-bold text-foreground">{format(new Date(todayRecord.bedtime), 'HH:mm')}</span>
+                    <span className="text-base font-semibold text-foreground">{format(new Date(todayRecord.bedtime), 'HH:mm')}</span>
                     <p className="text-[9px] text-muted-foreground">Dormiu</p>
                   </div>
                   <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
-                    <span className="text-lg font-bold text-foreground">{format(new Date(todayRecord.wake_time), 'HH:mm')}</span>
+                    <span className="text-base font-semibold text-foreground">{format(new Date(todayRecord.wake_time), 'HH:mm')}</span>
                     <p className="text-[9px] text-muted-foreground">Acordou</p>
                   </div>
                 </div>
@@ -349,22 +349,22 @@ const Sleep = () => {
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Moon className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{formatDuration(stats.avgMinutes)}</span>
+                <span className="text-base font-semibold text-foreground">{formatDuration(stats.avgMinutes)}</span>
                 <p className="text-[9px] text-muted-foreground">Média de sono</p>
               </div>
               <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Flame className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{stats.streak}</span>
+                <span className="text-base font-semibold text-foreground">{stats.streak}</span>
                 <p className="text-[9px] text-muted-foreground">Dias seguidos</p>
               </div>
               <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <TrendingUp className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{formatDuration(stats.bestMinutes)}</span>
+                <span className="text-base font-semibold text-foreground">{formatDuration(stats.bestMinutes)}</span>
                 <p className="text-[9px] text-muted-foreground">Melhor noite</p>
               </div>
               <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Clock className="w-5 h-5 text-primary mx-auto mb-1" />
-                <span className="text-lg font-bold text-foreground">{stats.consistency}%</span>
+                <span className="text-base font-semibold text-foreground">{stats.consistency}%</span>
                 <p className="text-[9px] text-muted-foreground">Consistência</p>
               </div>
             </div>
@@ -415,7 +415,7 @@ const Sleep = () => {
       </div>
 
       {/* Guia Educativo sobre Sono */}
-      <div className="px-4 mt-6">
+      <div className="px-4 mt-3">
         <Card className="rounded-3xl border-primary/20 bg-primary/10 shadow-xl backdrop-blur-sm">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Guia Completo do Sono</CardTitle>
@@ -535,7 +535,7 @@ const Sleep = () => {
                     options={HOURS}
                   />
                 </div>
-                <span className="flex items-center text-lg font-bold text-foreground">:</span>
+                <span className="flex items-center text-base font-semibold text-foreground">:</span>
                 <div className="flex-1">
                   <WheelPicker
                     value={bedMinute}
@@ -557,7 +557,7 @@ const Sleep = () => {
                     options={HOURS}
                   />
                 </div>
-                <span className="flex items-center text-lg font-bold text-foreground">:</span>
+                <span className="flex items-center text-base font-semibold text-foreground">:</span>
                 <div className="flex-1">
                   <WheelPicker
                     value={wakeMinute}

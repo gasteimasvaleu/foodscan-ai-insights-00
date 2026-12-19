@@ -57,8 +57,8 @@ export function PreconceptionChecklist({ content }: Props) {
   return (
     <div className="space-y-4">
       <Card className="border-none glass-panel">
-        <CardContent className="pt-6 space-y-3">
-          <p className="text-base text-foreground/85 leading-relaxed">{content.intro}</p>
+        <CardContent className="pt-4 space-y-3">
+          <p className="text-sm text-foreground/85 leading-relaxed">{content.intro}</p>
           <div className="space-y-1">
             <div className="flex justify-between text-xs text-foreground/85">
               <span>Progresso</span>

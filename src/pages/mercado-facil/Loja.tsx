@@ -57,7 +57,7 @@ const Loja = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={loja?.nome ?? "Loja"} backTo="/mercado-facil" />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         {loading ? (
           <p className="text-sm text-foreground/60">Carregando...</p>
         ) : !loja ? (
@@ -74,17 +74,17 @@ const Loja = () => {
                   />
                 )}
               </div>
-              <div className="px-4 pb-4 -mt-12 relative z-10">
-                <div className="w-24 h-24 rounded-full border-4 border-popover bg-secondary overflow-hidden shadow-md">
+              <div className="px-4 pb-4 -mt-10 relative z-10">
+                <div className="w-20 h-20 rounded-full border-4 border-popover bg-secondary overflow-hidden shadow-md">
                   {loja.foto_url ? (
                     <img src={loja.foto_url} alt={loja.nome} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-2xl text-[#FD46A1] font-semibold">
+                    <div className="w-full h-full flex items-center justify-center text-xl text-[#FD46A1] font-semibold">
                       {loja.nome.charAt(0).toUpperCase()}
                     </div>
                   )}
                 </div>
-                <h2 className="text-2xl font-bold mt-3 text-foreground">{loja.nome}</h2>
+                <h2 className="text-base font-semibold mt-3 text-foreground">{loja.nome}</h2>
                 {loja.descricao && <p className="text-sm text-foreground/60 mt-1">{loja.descricao}</p>}
                 {loja.endereco?.bairro && (
                   <p className="text-xs text-foreground/50 mt-1">
@@ -93,17 +93,17 @@ const Loja = () => {
                 )}
                 <div className="grid grid-cols-3 gap-3 mt-4">
                   <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
-                    <span className="text-lg font-bold text-foreground">{produtos.length}</span>
+                    <span className="text-sm font-semibold text-foreground">{produtos.length}</span>
                     <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">PRODUTOS</span>
                   </div>
                   <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
-                    <span className="text-lg font-bold text-foreground">
+                    <span className="text-sm font-semibold text-foreground">
                       {new Set(produtos.map((p) => p.categoria_id).filter(Boolean)).size}
                     </span>
                     <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">CATEGORIAS</span>
                   </div>
                   <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
-                    <span className="text-lg font-bold text-foreground">
+                    <span className="text-sm font-semibold text-foreground">
                       {produtos.filter((p) => p.preco_promo_centavos).length}
                     </span>
                     <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">PROMOÇÕES</span>
@@ -140,7 +140,7 @@ const Loja = () => {
               <div className="space-y-5">
                 {grupos.map((g) => (
                   <section key={g.id ?? "outros"}>
-                    <h3 className="text-base font-semibold mb-2 px-1">
+                    <h3 className="text-sm font-semibold mb-2 px-1">
                       {g.emoji && <span className="mr-1">{g.emoji}</span>}
                       {g.name} <span className="text-foreground/40 text-sm">({g.items.length})</span>
                     </h3>

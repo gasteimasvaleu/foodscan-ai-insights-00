@@ -19,3 +19,4 @@
 - Cartões: `glass-panel` (neutro) ou `glow-card` + `glow-pink|blue|violet|lime|graph` (com cor). Só o que flutua sobre conteúdo (menu, folhas) usa `liquid-glass`, porque blur em muitos cartões trava a rolagem no Android.
 - Rosa choque (`primary`) é ação; verde-limão (`volt`) é progresso, item ativo e conquista. Texto sobre `bg-volt` usa `text-volt-foreground`.
 - Menu inferior: `src/components/BottomNav.tsx` (5 posições, câmera no centro); as demais áreas ficam em `src/components/MoreSheet.tsx` — toda rota nova do app entra lá.
+- Escala de tamanhos = Home, em todas as páginas: título da página `text-lg` (`AppPageHeader`), seções com `AppSection` (título de 11px) ou título `text-base`, texto `text-sm`/`text-xs`, ícones de 16 a 20px (em círculo `size-9`), cartões com `p-4` e `space-y-3` entre eles, botões até `h-10`. Campos de digitação ficam em `text-base`: abaixo de 16px o iOS dá zoom ao focar.

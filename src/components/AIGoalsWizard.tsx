@@ -173,17 +173,17 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
     switch (step) {
       case 0: // Welcome
         return (
-          <div className="flex flex-col items-center justify-center text-center space-y-6 py-8">
+          <div className="flex flex-col items-center justify-center text-center space-y-4 py-8">
             <img
               src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/boneco.png"
               alt="Assistente de Metas"
               className="w-40 h-40 object-contain"
             />
-            <h2 className="text-2xl font-bold text-foreground">Assistente IA de Metas</h2>
+            <h2 className="text-base font-semibold text-foreground">Assistente IA de Metas</h2>
             <p className="text-muted-foreground text-sm leading-relaxed px-4">
               Vou te fazer algumas perguntas para calcular suas metas nutricionais personalizadas com inteligência artificial.
             </p>
-            <Button onClick={goNext} className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl px-8 py-3 text-lg font-semibold shadow-lg w-full">
+            <Button onClick={goNext} className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl px-5 py-3 text-base font-semibold shadow-lg w-full">
               Começar ✨
             </Button>
           </div>
@@ -192,9 +192,9 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
       case 1: // Sex
         return (
           <div className="space-y-4">
-            <div className="text-center mb-6">
-              <User className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Qual seu sexo?</h3>
+            <div className="text-center mb-4">
+              <User className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Qual seu sexo?</h3>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <SelectCard selected={data.sex === 'male'} onClick={() => setData(d => ({ ...d, sex: 'male' }))}>
@@ -223,12 +223,12 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
 
       case 2: // Age
         return (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="text-center">
-              <h3 className="text-xl font-bold text-foreground">Qual sua idade?</h3>
+              <h3 className="text-base font-semibold text-foreground">Qual sua idade?</h3>
             </div>
             <div className="flex flex-col items-center space-y-4">
-              <div className="text-6xl font-bold text-primary">{data.age}</div>
+              <div className="text-4xl font-semibold text-primary">{data.age}</div>
               <span className="text-muted-foreground">anos</span>
               <Slider
                 min={10}
@@ -244,13 +244,13 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
 
       case 3: // Weight
         return (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="text-center">
-              <Weight className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Qual seu peso atual?</h3>
+              <Weight className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Qual seu peso atual?</h3>
             </div>
             <div className="flex flex-col items-center space-y-4">
-              <div className="text-6xl font-bold text-primary">{data.weight}</div>
+              <div className="text-4xl font-semibold text-primary">{data.weight}</div>
               <span className="text-muted-foreground">kg</span>
               <Slider
                 min={30}
@@ -266,13 +266,13 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
 
       case 4: // Height
         return (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="text-center">
-              <Ruler className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Qual sua altura?</h3>
+              <Ruler className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Qual sua altura?</h3>
             </div>
             <div className="flex flex-col items-center space-y-4">
-              <div className="text-6xl font-bold text-primary">{data.height}</div>
+              <div className="text-4xl font-semibold text-primary">{data.height}</div>
               <span className="text-muted-foreground">cm</span>
               <Slider
                 min={100}
@@ -290,8 +290,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <Activity className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Nível de atividade</h3>
+              <Activity className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Nível de atividade</h3>
             </div>
             {[
               { key: 'sedentario', label: 'Sedentário', desc: 'Pouco ou nenhum exercício', emoji: '🛋️' },
@@ -302,7 +302,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
             ].map(item => (
               <SelectCard key={item.key} selected={data.activityLevel === item.key} onClick={() => setData(d => ({ ...d, activityLevel: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{item.emoji}</span>
+                  <span className="text-xl">{item.emoji}</span>
                   <div>
                     <div className="font-semibold text-foreground">{item.label}</div>
                     <div className="text-xs text-muted-foreground">{item.desc}</div>
@@ -317,8 +317,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <Target className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Objetivo principal</h3>
+              <Target className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Objetivo principal</h3>
             </div>
             {[
               { key: 'perder', label: 'Perder Peso', desc: 'Reduzir gordura corporal', emoji: '⬇️' },
@@ -327,9 +327,9 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
             ].map(item => (
               <SelectCard key={item.key} selected={data.goal === item.key} onClick={() => setData(d => ({ ...d, goal: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl">{item.emoji}</span>
+                  <span className="text-2xl">{item.emoji}</span>
                   <div>
-                    <div className="font-semibold text-foreground text-lg">{item.label}</div>
+                    <div className="font-semibold text-foreground text-base">{item.label}</div>
                     <div className="text-sm text-muted-foreground">{item.desc}</div>
                   </div>
                 </div>
@@ -342,8 +342,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <CalendarHeart className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Evento especial?</h3>
+              <CalendarHeart className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Evento especial?</h3>
               <p className="text-sm text-muted-foreground">Tem alguma motivação especial?</p>
             </div>
             {[
@@ -355,7 +355,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
             ].map(item => (
               <SelectCard key={item.key} selected={data.event === item.key} onClick={() => setData(d => ({ ...d, event: item.key }))}>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{item.emoji}</span>
+                  <span className="text-xl">{item.emoji}</span>
                   <span className="font-semibold text-foreground">{item.label}</span>
                 </div>
               </SelectCard>
@@ -388,8 +388,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <ShieldAlert className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Restrições de saúde</h3>
+              <ShieldAlert className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Restrições de saúde</h3>
               <p className="text-sm text-muted-foreground">Selecione todas que se aplicam</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -421,8 +421,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-5">
             <div className="text-center mb-4">
-              <Briefcase className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Rotina e estilo de vida</h3>
+              <Briefcase className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Rotina e estilo de vida</h3>
             </div>
             <div className="space-y-2">
               <Label>Tipo de trabalho</Label>
@@ -468,8 +468,8 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
         return (
           <div className="space-y-5">
             <div className="text-center mb-4">
-              <History className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-foreground">Histórico de dietas</h3>
+              <History className="w-6 h-6 text-primary mx-auto mb-2" />
+              <h3 className="text-base font-semibold text-foreground">Histórico de dietas</h3>
             </div>
             <div className="space-y-2">
               <Label>Já fez dieta antes?</Label>
@@ -515,7 +515,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                           }}
                         >
                           <div className="text-center py-2">
-                            <div className="text-2xl mb-1">{opt.icon}</div>
+                            <div className="text-xl mb-1">{opt.icon}</div>
                             <span className="text-sm font-semibold text-foreground">{opt.label}</span>
                           </div>
                         </SelectCard>
@@ -551,25 +551,25 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
 
       case 11: // Result
         return (
-          <div className="space-y-6 py-4">
+          <div className="space-y-4 py-4">
             {isCalculating ? (
-              <div className="flex flex-col items-center justify-center space-y-6 py-12">
+              <div className="flex flex-col items-center justify-center space-y-4 py-12">
                 <div className="relative">
-                  <div className="bg-gradient-to-br from-primary to-accent p-5 rounded-3xl shadow-lg animate-pulse">
-                    <Sparkles className="w-12 h-12 text-white" />
+                  <div className="bg-gradient-to-br from-primary to-accent p-4 rounded-3xl shadow-lg animate-pulse">
+                    <Sparkles className="w-8 h-8 text-white" />
                   </div>
-                  <Loader2 className="w-8 h-8 text-primary animate-spin absolute -bottom-2 -right-2" />
+                  <Loader2 className="w-6 h-6 text-primary animate-spin absolute -bottom-2 -right-2" />
                 </div>
-                <h3 className="text-xl font-bold text-foreground">Calculando suas metas...</h3>
+                <h3 className="text-base font-semibold text-foreground">Calculando suas metas...</h3>
                 <p className="text-sm text-muted-foreground text-center">A IA está analisando seu perfil para criar metas personalizadas</p>
               </div>
             ) : result ? (
               <>
                 <div className="text-center">
                   <div className="bg-gradient-to-br from-primary to-accent p-3 rounded-2xl shadow-lg inline-block mb-3">
-                    <Check className="w-8 h-8 text-white" />
+                    <Check className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground">Suas Metas Personalizadas</h3>
+                  <h3 className="text-base font-semibold text-foreground">Suas Metas Personalizadas</h3>
                   <p className="text-sm text-primary font-semibold">{result.diet_objective}</p>
                 </div>
 
@@ -582,7 +582,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                   ].map(item => (
                     <div key={item.label} className="bg-white/[0.07] rounded-2xl p-4 text-center border border-white/10">
                       <div className="text-xs text-muted-foreground uppercase tracking-wide mb-1">{item.label}</div>
-                      <div className="text-2xl font-bold text-foreground">{item.value}</div>
+                      <div className="text-xl font-semibold text-foreground">{item.value}</div>
                       <div className="text-xs text-muted-foreground">{item.unit}</div>
                     </div>
                   ))}
@@ -595,7 +595,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
                   <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">{result.explanation}</p>
                 </div>
 
-                <Button onClick={handleApply} className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl px-8 py-4 text-lg font-semibold shadow-lg w-full">
+                <Button onClick={handleApply} className="bg-[#FD46A1] hover:bg-[#e03d8f] text-white rounded-xl px-5 py-4 text-base font-semibold shadow-lg w-full">
                   <Check className="w-5 h-5 mr-2" />
                   Aplicar Metas
                 </Button>
@@ -646,7 +646,7 @@ export const AIGoalsWizard: React.FC<AIGoalsWizardProps> = ({ open, onClose, onA
 
           {/* Navigation */}
           {step > 0 && step < 11 && (
-            <div className="flex gap-3 mt-6">
+            <div className="flex gap-3 mt-4">
               <Button variant="outline" onClick={goBack} className="rounded-xl flex-1">
                 <ArrowLeft className="w-4 h-4 mr-1" /> Voltar
               </Button>

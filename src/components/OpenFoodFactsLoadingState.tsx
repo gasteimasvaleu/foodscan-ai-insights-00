@@ -3,21 +3,21 @@ import { Scan, Database, CheckCircle } from 'lucide-react';
 
 export const OpenFoodFactsLoadingState = () => {
   return (
-    <div className="glass-panel rounded-3xl p-12 text-center animate-scale-in">
-      <div className="space-y-8">
+    <div className="glass-panel rounded-3xl p-8 text-center animate-scale-in">
+      <div className="space-y-4">
         {/* Animated Icon */}
         <div className="relative">
           <div className="bg-volt/15 rounded-full w-24 h-24 flex items-center justify-center mx-auto animate-pulse-glow">
-            <Scan className="w-12 h-12 text-volt animate-pulse" />
+            <Scan className="w-8 h-8 text-volt animate-pulse" />
           </div>
           <div className="absolute top-0 right-0">
-            <Database className="w-6 h-6 text-volt animate-bounce" />
+            <Database className="w-5 h-5 text-volt animate-bounce" />
           </div>
         </div>
 
         {/* Loading Text */}
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-foreground">
+          <h3 className="text-base font-semibold text-foreground">
             Consultando Open Food Facts...
           </h3>
           <p className="text-muted-foreground max-w-md mx-auto">

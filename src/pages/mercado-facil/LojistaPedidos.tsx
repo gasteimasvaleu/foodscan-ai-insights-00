@@ -185,11 +185,11 @@ const LojistaPedidos = () => {
       <MFHeader title="Pedidos" backTo="/mercado-facil/lojista" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         {!loja ? (
-          <div className="glass-panel rounded-3xl p-6 text-center text-sm">
+          <div className="glass-panel rounded-3xl p-4 text-center text-sm">
             Cadastre sua loja primeiro para começar a receber pedidos.
           </div>
         ) : pedidos.length === 0 ? (
-          <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+          <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 text-center text-sm text-foreground/60">
             Nenhum pedido registrado ainda.
           </div>
         ) : (
@@ -213,7 +213,7 @@ const LojistaPedidos = () => {
                       {p.cliente_cidade}{p.cliente_cidade && p.cliente_estado ? " - " : ""}{p.cliente_estado}
                     </p>
                   )}
-                  <p className="text-base font-semibold">{p.itens.length} itens</p>
+                  <p className="text-sm font-semibold">{p.itens.length} itens</p>
 
                 </div>
 
@@ -278,7 +278,7 @@ const LojistaPedidos = () => {
                 aria-expanded={openStatusId === p.id}
                 className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-[#FD46A1]/30 bg-card text-left"
               >
-                <span className="flex items-center gap-2 text-base text-foreground">
+                <span className="flex items-center gap-2 text-sm text-foreground">
                   <Package size={16} className="text-[#FD46A1]" />
                   Ver status do pedido
                   {entrega && (
@@ -493,7 +493,7 @@ const LojistaPedidos = () => {
               <Button
                 onClick={criarEntrega}
                 disabled={creating}
-                className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12"
+                className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10"
               >
                 {creating ? <Loader2 className="animate-spin" /> : "Registrar entrega própria"}
               </Button>

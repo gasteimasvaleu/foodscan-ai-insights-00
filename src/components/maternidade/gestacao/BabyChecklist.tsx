@@ -31,10 +31,10 @@ export const BabyChecklist = () => {
   const progress = total > 0 ? (done / total) * 100 : 0;
 
   return (
-    <div className="glass-panel rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-4 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base text-foreground">{data.title}</h3>
+          <h3 className="text-sm text-foreground">{data.title}</h3>
           <p className="text-xs text-muted-foreground mt-0.5">{tool.description}</p>
         </div>
         <span className="text-xs bg-white/[0.07] backdrop-blur-md text-[#FD46A1] rounded-full px-2.5 py-1 font-semibold">

@@ -56,9 +56,9 @@ export function VenuePhotoHeader({
       </div>
 
       <div className="px-4 pb-4">
-        <div className="flex items-end justify-between gap-3 -mt-16 relative z-10">
+        <div className="flex items-end justify-between gap-3 -mt-10 relative z-10">
           <div className="relative">
-            <div className="w-28 h-28 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-5xl shadow-md overflow-hidden">
+            <div className="w-20 h-20 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-3xl shadow-md overflow-hidden">
               {photoUrl ? (
                 <img src={photoUrl} alt="" className="w-full h-full object-cover" />
               ) : (

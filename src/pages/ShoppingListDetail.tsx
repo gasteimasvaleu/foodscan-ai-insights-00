@@ -43,7 +43,7 @@ const ShoppingListDetailPage = () => {
   const handleRename = async (newName: string) => { if (id) await renameList(id, newName); };
 
   if (loading) return <div className="flex min-h-screen items-center justify-center bg-background pt-[calc(env(safe-area-inset-top)+4rem)]"><Navbar /><p className="text-sm text-muted-foreground">Carregando...</p></div>;
-  if (!list) return <div className="min-h-screen bg-background px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]"><Navbar /><div className="mx-auto max-w-4xl rounded-3xl border border-border/60 bg-card p-6 text-center shadow-bento"><ShoppingCart className="mx-auto h-9 w-9 text-primary/40" /><p className="mt-3 text-sm text-foreground">Lista não encontrada</p><Button onClick={() => navigate('/lista-de-compras')} className="mt-4 h-10 rounded-full">Voltar</Button></div></div>;
+  if (!list) return <div className="min-h-screen bg-background px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]"><Navbar /><div className="mx-auto max-w-4xl rounded-3xl border border-border/60 bg-card p-4 text-center shadow-bento"><ShoppingCart className="mx-auto h-7 w-7 text-primary/40" /><p className="mt-3 text-sm text-foreground">Lista não encontrada</p><Button onClick={() => navigate('/lista-de-compras')} className="mt-4 h-10 rounded-full">Voltar</Button></div></div>;
 
   return (
     <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
@@ -65,7 +65,7 @@ const ShoppingListDetailPage = () => {
         {items.length > 0 && id && <CostEstimateCard listId={id} items={items} />}
 
         {grouped.length === 0 ? (
-          <div className="rounded-3xl border border-border/60 bg-card px-5 py-10 text-center shadow-bento"><ShoppingCart className="mx-auto h-9 w-9 text-primary/40" /><p className="mt-3 text-sm text-foreground">Lista vazia</p><p className="mt-1 text-xs text-muted-foreground">Toque em “Adicionar item” para começar.</p></div>
+          <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center shadow-bento"><ShoppingCart className="mx-auto h-7 w-7 text-primary/40" /><p className="mt-3 text-sm text-foreground">Lista vazia</p><p className="mt-1 text-xs text-muted-foreground">Toque em “Adicionar item” para começar.</p></div>
         ) : <div className="space-y-2.5">{grouped.map(({ category, items: catItems }) => (
           <section key={category.key} className="rounded-3xl border border-border/60 bg-card px-4 py-3 shadow-bento" aria-labelledby={`category-${category.key}`}>
             <div className="flex items-center gap-2 border-b border-border/60 pb-2.5"><span aria-hidden="true">{category.emoji}</span><h2 id={`category-${category.key}`} className="text-[13px] font-normal text-primary">{category.label}</h2><span className="ml-auto text-[11px] text-muted-foreground">{catItems.filter(i => i.is_purchased).length}/{catItems.length}</span></div>

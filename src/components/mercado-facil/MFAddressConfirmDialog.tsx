@@ -37,7 +37,7 @@ export function MFAddressConfirmDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[340px] w-[calc(100vw-2rem)] rounded-3xl border-2 border-[#FD46A1]/60 bg-popover backdrop-blur-md p-5 gap-3">
+      <DialogContent className="max-w-[340px] w-[calc(100vw-2rem)] rounded-3xl border-2 border-[#FD46A1]/60 bg-popover backdrop-blur-md p-4 gap-3">
         <DialogHeader className="space-y-1">
           <DialogTitle className="text-base text-foreground">{title}</DialogTitle>
           {contextLabel && (
@@ -61,14 +61,14 @@ export function MFAddressConfirmDialog({
           <Button
             onClick={handleConfirm}
             disabled={missing}
-            className="w-full bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-11 text-sm text-white"
+            className="w-full bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-10 text-sm text-white"
           >
             {confirmLabel}
           </Button>
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="w-full rounded-2xl h-11 text-sm border-[#FD46A1]/50 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1]"
+            className="w-full rounded-2xl h-10 text-sm border-[#FD46A1]/50 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1]"
           >
             Editar endereço
           </Button>

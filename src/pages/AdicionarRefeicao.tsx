@@ -69,7 +69,7 @@ const AdicionarRefeicao = () => {
     return (
       <article key={m.id} className="rounded-3xl border border-border/60 bg-card p-3 shadow-bento">
         <div className="flex items-center gap-3">
-          {m.image_url ? <img src={m.image_url} alt={m.food_name} className="h-12 w-12 shrink-0 rounded-xl object-cover" /> : <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl">🍽️</div>}
+          {m.image_url ? <img src={m.image_url} alt={m.food_name} className="h-12 w-12 shrink-0 rounded-xl object-cover" /> : <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg">🍽️</div>}
           <div className="min-w-0 flex-1"><h2 className="line-clamp-2 text-sm font-medium leading-5 text-foreground">{m.food_name}</h2><p className="mt-0.5 truncate text-xs text-muted-foreground">{m.portion} · {m.calories} kcal</p></div>
           <Button size="icon" variant="ghost" className="h-10 w-10 shrink-0 rounded-full text-primary" onClick={() => isFavorite ? removeFav.mutate(favId!) : toggleFavorite(m as RecentMeal)} aria-label={isFavorite || isFav ? 'Remover dos favoritos' : 'Favoritar'}>{isFavorite ? <Trash2 className="h-4 w-4" /> : <Star className={`h-4 w-4 ${isFav ? 'fill-primary' : ''}`} />}</Button>
         </div>
@@ -90,8 +90,8 @@ const AdicionarRefeicao = () => {
 
         <Tabs value={tab} onValueChange={setTab} className="w-full">
           <TabsList className="grid h-10 w-full grid-cols-2 rounded-full bg-muted p-1"><TabsTrigger className="rounded-full text-xs" value="recentes"><History className="h-3.5 w-3.5" />Recentes</TabsTrigger><TabsTrigger className="rounded-full text-xs" value="favoritos"><Star className="h-3.5 w-3.5" />Favoritos</TabsTrigger></TabsList>
-          <TabsContent value="recentes" className="mt-3 space-y-2.5">{loadingRecents ? [...Array(4)].map((_, i) => <Skeleton key={i} className="h-28 rounded-3xl" />) : (recents?.length ?? 0) === 0 ? <div className="rounded-3xl border border-border/60 bg-card px-4 py-10 text-center text-sm text-muted-foreground shadow-bento">Você ainda não registrou nenhuma refeição.</div> : recents!.map(m => renderMealRow(m, false))}</TabsContent>
-          <TabsContent value="favoritos" className="mt-3 space-y-2.5">{loadingFavs ? [...Array(3)].map((_, i) => <Skeleton key={i} className="h-28 rounded-3xl" />) : (favorites?.length ?? 0) === 0 ? <div className="rounded-3xl border border-border/60 bg-card px-4 py-10 text-center text-sm text-muted-foreground shadow-bento">Toque na estrela em uma refeição recente para adicioná-la aqui.</div> : favorites!.map(f => renderMealRow(f, true, f.id))}</TabsContent>
+          <TabsContent value="recentes" className="mt-3 space-y-2.5">{loadingRecents ? [...Array(4)].map((_, i) => <Skeleton key={i} className="h-28 rounded-3xl" />) : (recents?.length ?? 0) === 0 ? <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center text-sm text-muted-foreground shadow-bento">Você ainda não registrou nenhuma refeição.</div> : recents!.map(m => renderMealRow(m, false))}</TabsContent>
+          <TabsContent value="favoritos" className="mt-3 space-y-2.5">{loadingFavs ? [...Array(3)].map((_, i) => <Skeleton key={i} className="h-28 rounded-3xl" />) : (favorites?.length ?? 0) === 0 ? <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center text-sm text-muted-foreground shadow-bento">Toque na estrela em uma refeição recente para adicioná-la aqui.</div> : favorites!.map(f => renderMealRow(f, true, f.id))}</TabsContent>
         </Tabs>
         <Button variant="outline" className="h-10 w-full rounded-full text-sm" onClick={() => navigate('/alimentos')}>Buscar em alimentos brasileiros</Button>
       </main>

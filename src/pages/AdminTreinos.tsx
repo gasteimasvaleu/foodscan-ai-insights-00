@@ -251,7 +251,7 @@ export default function AdminTreinos() {
         <main className="container max-w-4xl mx-auto px-[13px] py-8">
           <Card className="text-center py-12">
             <CardContent>
-              <h1 className="text-2xl font-bold text-foreground mb-4">Acesso Negado</h1>
+              <h1 className="text-lg font-semibold text-foreground mb-4">Acesso Negado</h1>
               <p className="text-muted-foreground">
                 Você precisa de permissões de administrador para acessar esta página.
               </p>
@@ -267,9 +267,9 @@ export default function AdminTreinos() {
       <Navbar />
       
       <main className="container max-w-4xl mx-auto px-[13px] py-8">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-3">
           <div>
-            <h1 className="text-4xl font-bold text-foreground mb-2">Admin - Treinos</h1>
+            <h1 className="text-lg font-semibold text-foreground mb-2">Admin - Treinos</h1>
             <p className="text-muted-foreground">
               Gerencie o conteúdo de treinos e dicas
             </p>
@@ -367,7 +367,7 @@ export default function AdminTreinos() {
                   </div>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2">
                   {/* Video Section */}
                   <div className="space-y-3">
                     <Label className="text-sm font-medium">
@@ -477,7 +477,7 @@ export default function AdminTreinos() {
           <div className="space-y-4">
             {[...Array(5)].map((_, i) => (
               <Card key={i} className="animate-pulse">
-                <CardContent className="pt-6">
+                <CardContent className="pt-4">
                   <div className="h-4 bg-muted rounded mb-2"></div>
                   <div className="h-3 bg-muted rounded mb-4 w-2/3"></div>
                   <div className="flex gap-2">
@@ -502,11 +502,11 @@ export default function AdminTreinos() {
           <div className="space-y-4">
             {workouts.map((workout) => (
               <Card key={workout.id}>
-                <CardContent className="pt-6">
+                <CardContent className="pt-4">
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h3 className="font-semibold text-lg">{workout.title}</h3>
+                        <h3 className="font-semibold text-base">{workout.title}</h3>
                         <Badge variant={workout.content_type === 'workout' ? 'default' : 'secondary'}>
                           {workout.content_type === 'workout' ? 'Treino' : 'Dica'}
                         </Badge>

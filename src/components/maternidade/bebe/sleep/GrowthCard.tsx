@@ -120,9 +120,9 @@ function Field({ label, suffix, value, onChange, step }: { label: string; suffix
   return (
     <div className="space-y-2">
       <Label className="text-sm text-foreground/85">{label}</Label>
-      <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
+      <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-10 pr-4 border border-input">
         <Input type="number" step={step} value={value} onChange={(e) => onChange(e.target.value)}
-          className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1" />
+          className="text-base h-10 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1" />
         <span className="text-sm text-muted-foreground">{suffix}</span>
       </div>
     </div>

@@ -76,10 +76,10 @@ const ToAqui = () => {
         </Drawer>
 
         {isLoading ? (
-          <div className="rounded-3xl border border-border/60 bg-card py-10 text-center text-sm text-muted-foreground shadow-bento">Carregando…</div>
+          <div className="rounded-3xl border border-border/60 bg-card py-8 text-center text-sm text-muted-foreground shadow-bento">Carregando…</div>
         ) : venues.length === 0 ? (
-          <div className="rounded-3xl border border-border/60 bg-card px-5 py-10 text-center shadow-bento">
-            <MapPin className="mx-auto h-9 w-9 text-primary/40" />
+          <div className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center shadow-bento">
+            <MapPin className="mx-auto h-7 w-7 text-primary/40" />
             <p className="mt-3 text-sm text-foreground">Nenhum lugar encontrado por aqui ainda.</p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">É dono de um bar, restaurante ou festa? Cadastre o seu.</p>
             <Link to="/to-aqui/owner/venue/new"><Button className="mt-4 h-10 rounded-full">Cadastrar local</Button></Link>
@@ -91,7 +91,7 @@ const ToAqui = () => {
               return (
                 <li key={v.id}>
                   <Link to={`/to-aqui/venue/${v.id}`} className="flex items-center gap-3 rounded-3xl border border-border/60 bg-card p-3 shadow-bento transition-transform duration-200 active:scale-[0.99]">
-                    <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 text-3xl">
+                    <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 text-2xl">
                       {v.photo_url ? <img src={v.photo_url} alt={v.name} className="h-full w-full object-cover" loading="lazy" /> : cat?.emoji ?? '📍'}
                     </div>
                     <div className="min-w-0 flex-1">

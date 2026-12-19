@@ -46,7 +46,7 @@ export const PlaylistCard = ({ playlist, onClick }: PlaylistCardProps) => {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/40 to-primary/20">
-            <Music className="w-10 h-10 text-white" />
+            <Music className="w-7 h-7 text-white" />
           </div>
         )}
 

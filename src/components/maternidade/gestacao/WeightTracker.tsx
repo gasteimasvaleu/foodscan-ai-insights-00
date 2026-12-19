@@ -35,10 +35,10 @@ export const WeightTracker = () => {
   const chart = records.map((r) => ({ date: format(new Date(r.ts), 'dd/MM'), weight: r.weight }));
 
   return (
-    <div className="glass-panel rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-4 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base text-foreground">Rastreador de Peso</h3>
+          <h3 className="text-sm text-foreground">Rastreador de Peso</h3>
           <p className="text-xs text-muted-foreground mt-0.5">Acompanhe seu ganho de peso</p>
         </div>
         <Button
@@ -72,11 +72,11 @@ export const WeightTracker = () => {
           <div className="grid grid-cols-2 gap-2">
             <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-3 text-center">
               <p className="text-[10px] text-muted-foreground">Peso atual</p>
-              <p className="text-lg font-semibold text-[#FD46A1]">{latest} kg</p>
+              <p className="text-sm font-semibold text-[#FD46A1]">{latest} kg</p>
             </div>
             <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-3 text-center">
               <p className="text-[10px] text-muted-foreground">Ganho total</p>
-              <p className="text-lg font-semibold text-[#FD46A1]">+{gain} kg</p>
+              <p className="text-sm font-semibold text-[#FD46A1]">+{gain} kg</p>
             </div>
           </div>
           {chart.length > 1 && (

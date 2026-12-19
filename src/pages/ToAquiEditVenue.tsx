@@ -191,7 +191,7 @@ const ToAquiEditVenue = () => {
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-5 shadow-sm border border-[#FD46A1]/30">
+        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-4 shadow-sm border border-[#FD46A1]/30">
           <VenuePhotoHeader
             photoUrl={form.photo_url || null}
             categoryEmoji={VENUE_CATEGORIES.find((c) => c.value === form.category)?.emoji}

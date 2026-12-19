@@ -41,7 +41,7 @@ export default function Financas() {
   return (
     <div className="min-h-screen bg-background pb-32">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-3">
         {/* Header */}
         <div className="mb-2">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">

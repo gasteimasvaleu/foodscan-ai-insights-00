@@ -43,7 +43,7 @@ const ToAquiOwner = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-5">
+      <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <div className="animate-fade-in mb-4">
           <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
@@ -67,12 +67,12 @@ const ToAquiOwner = () => {
         </div>
 
         {!isAdmin && venues.length >= 3 ? (
-          <Button disabled className="w-full rounded-full mb-6">
+          <Button disabled className="w-full rounded-full mb-3">
             Limite de 3 venues atingido
           </Button>
         ) : (
           <Link to="/to-aqui/owner/venue/new">
-            <Button className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-full mb-6">
+            <Button className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-full mb-3">
               <Plus className="h-4 w-4 mr-1" />
               Cadastrar novo venue
             </Button>
@@ -82,8 +82,8 @@ const ToAquiOwner = () => {
         {isLoading ? (
           <p className="text-center text-muted-foreground">Carregando…</p>
         ) : venues.length === 0 ? (
-          <div className="text-center py-10 px-6 bg-primary/15 rounded-3xl">
-            <p className="text-base text-foreground">
+          <div className="text-center py-8 px-4 bg-primary/15 rounded-3xl">
+            <p className="text-sm text-foreground">
               Você ainda não tem venues cadastrados.
             </p>
             <p className="text-sm text-muted-foreground mt-1">
@@ -101,7 +101,7 @@ const ToAquiOwner = () => {
                     to={`/to-aqui/owner/venue/${v.id}/edit`}
                     className="bg-card rounded-3xl p-4 shadow-sm flex items-center gap-3 hover:bg-primary/10 transition"
                   >
-                  <div className="h-14 w-14 rounded-2xl bg-primary/15 flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+                  <div className="h-14 w-14 rounded-2xl bg-primary/15 flex items-center justify-center text-xl shrink-0 overflow-hidden">
                     {v.photo_url ? (
                       <img src={v.photo_url} alt="" className="h-full w-full object-cover" />
                     ) : (
@@ -109,7 +109,7 @@ const ToAquiOwner = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-base text-foreground truncate">{v.name}</p>
+                    <p className="text-sm text-foreground truncate">{v.name}</p>
                     <p className="text-xs text-muted-foreground truncate">
                       {cat?.label} · {v.city}
                     </p>

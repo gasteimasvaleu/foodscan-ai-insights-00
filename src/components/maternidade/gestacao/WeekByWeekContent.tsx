@@ -29,7 +29,7 @@ export const WeekByWeekContent = () => {
         <TabsContent key={k} value={k} className="mt-4">
           <div className="glass-panel rounded-3xl p-4 space-y-3">
             <div>
-              <h3 className="text-base text-foreground">{data[k].title}</h3>
+              <h3 className="text-sm text-foreground">{data[k].title}</h3>
               <p className="text-xs text-muted-foreground">{data[k].description}</p>
             </div>
 

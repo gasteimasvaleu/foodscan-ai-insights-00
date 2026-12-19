@@ -66,7 +66,7 @@ export const VideoModal = ({ isOpen, onClose, workout }: VideoModalProps) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl w-[calc(100%-2rem)] max-h-[90vh] flex flex-col rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
         <DialogHeader className="flex-shrink-0">
-          <DialogTitle className="text-xl font-bold">{workout.title}</DialogTitle>
+          <DialogTitle className="text-base font-semibold">{workout.title}</DialogTitle>
           <DialogDescription className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="font-medium">{workout.activity_type}</span>
             {workout.duration && <span>• {workout.duration} min</span>}
@@ -79,7 +79,7 @@ export const VideoModal = ({ isOpen, onClose, workout }: VideoModalProps) => {
             {!isValidVideoUrl ? (
               <div className="w-full h-full flex items-center justify-center text-white">
                 <div className="text-center">
-                  <p className="text-lg mb-2">URL de vídeo inválida</p>
+                  <p className="text-base mb-2">URL de vídeo inválida</p>
                   <p className="text-sm text-muted-foreground">Não foi possível carregar o vídeo.</p>
                 </div>
               </div>
@@ -95,7 +95,7 @@ export const VideoModal = ({ isOpen, onClose, workout }: VideoModalProps) => {
             ) : videoError ? (
               <div className="w-full h-full flex items-center justify-center text-white">
                 <div className="text-center space-y-3">
-                  <p className="text-lg">Não foi possível reproduzir o vídeo</p>
+                  <p className="text-base">Não foi possível reproduzir o vídeo</p>
                   <Button onClick={openInNewTab} variant="outline" className="gap-2 text-white border-white/10 hover:bg-white/20">
                     <ExternalLink className="w-4 h-4" />
                     Abrir externamente

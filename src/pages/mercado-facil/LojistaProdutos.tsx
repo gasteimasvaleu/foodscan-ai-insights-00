@@ -133,7 +133,7 @@ const LojistaProdutos = () => {
           <>
             <Button
               onClick={() => setEditing({ ...empty })}
-              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12"
+              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10"
             >
               <Plus size={18} className="mr-1" /> Novo produto
             </Button>
@@ -304,7 +304,7 @@ const LojistaProdutos = () => {
                 />
                 Produto ativo (visível na vitrine)
               </label>
-              <Button onClick={handleSave} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12">
+              <Button onClick={handleSave} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10">
                 Salvar
               </Button>
             </div>

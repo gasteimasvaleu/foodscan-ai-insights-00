@@ -131,7 +131,7 @@ export function MFEntregadoresDisponiveis({
               <Button
                 onClick={() => setConfirmEntregador(e)}
                 disabled={enviando === e.id || !endereco.trim()}
-                className="bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-9 px-5 text-sm text-white"
+                className="bg-[#25D366] hover:bg-[#25D366]/90 rounded-2xl h-9 px-4 text-sm text-white"
               >
                 Chamar
               </Button>

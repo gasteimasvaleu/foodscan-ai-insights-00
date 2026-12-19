@@ -41,7 +41,7 @@ const AdminDashboard = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full text-center">
           <CardHeader>
-            <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
+            <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
             <CardTitle>Acesso Negado</CardTitle>
             <CardDescription>Você não tem permissão para acessar esta área.</CardDescription>
           </CardHeader>
@@ -118,13 +118,13 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 space-y-6">
+      <div className="max-w-4xl mx-auto p-4 space-y-3">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Painel Administrativo</h1>
+            <h1 className="text-lg font-semibold text-foreground">Painel Administrativo</h1>
             <p className="text-sm text-muted-foreground">Gerencie os recursos do aplicativo</p>
           </div>
         </div>
@@ -138,10 +138,10 @@ const AdminDashboard = () => {
             >
               <CardHeader className="flex flex-row items-center gap-4 pb-2">
                 <div className="p-3 rounded-xl bg-primary/10">
-                  <page.icon className="h-6 w-6 text-primary" />
+                  <page.icon className="size-5 text-primary" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg">{page.title}</CardTitle>
+                  <CardTitle className="text-base">{page.title}</CardTitle>
                   <CardDescription>{page.description}</CardDescription>
                 </div>
               </CardHeader>

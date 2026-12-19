@@ -525,8 +525,8 @@ const ServiNUTRI = () => {
                 {userAds.map(ad => <Card key={ad.id} className="relative rounded-2xl border-border/60 shadow-sm">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3 mb-3">
-                        {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-12 h-12 rounded-full object-cover" /> : <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
-                            <ImageIcon className="w-6 h-6 text-muted-foreground" />
+                        {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-12 h-12 rounded-full object-cover" /> : <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+                            <ImageIcon className="w-5 h-5 text-muted-foreground" />
                           </div>}
                         <div className="flex-1">
                           <h4 className="font-medium text-sm">{ad.name || 'Nutricionista'}</h4>
@@ -573,8 +573,8 @@ const ServiNUTRI = () => {
 
         {/* Card de Cadastro */}
         {!showForm && <Card className="mb-3 border border-dashed border-primary/30 hover:border-primary/60 transition-colors">
-            <CardContent className="p-5 text-center">
-              <UserPlus className="w-10 h-10 text-primary mx-auto mb-4" />
+            <CardContent className="p-4 text-center">
+              <UserPlus className="w-7 h-7 text-primary mx-auto mb-4" />
               <h3 className="mb-1 text-sm font-medium">Cadastrar Serviço</h3>
               <p className="text-muted-foreground mb-4">Divulgue seu trabalho como nutricionista</p>
               <Button onClick={() => setShowForm(true)} className="h-10 rounded-full px-4 text-xs">
@@ -707,11 +707,11 @@ const ServiNUTRI = () => {
           {ads.map(ad => <Card key={ad.id} className="rounded-3xl border-border/60 shadow-bento">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3 mb-4">
-                  {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-16 h-16 rounded-full object-cover" /> : <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center">
-                      <ImageIcon className="w-8 h-8 text-muted-foreground" />
+                  {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-16 h-16 rounded-full object-cover" /> : <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                      <ImageIcon className="w-6 h-6 text-muted-foreground" />
                     </div>}
                   <div className="flex-1">
-                    <h3 className="font-semibold text-lg">{ad.name || 'Nutricionista'}</h3>
+                    <h3 className="font-semibold text-base">{ad.name || 'Nutricionista'}</h3>
                     {ad.logo_url && <img src={ad.logo_url} alt="Logo" className="w-12 h-12 object-contain mt-2" />}
                   </div>
                 </div>
@@ -772,7 +772,7 @@ const ServiNUTRI = () => {
         </div>
 
         {ads.length === 0 && <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg">Nenhum anúncio encontrado.</p>
+            <p className="text-muted-foreground text-base">Nenhum anúncio encontrado.</p>
           </div>}
       </div>
     </div>

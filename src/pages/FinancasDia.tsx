@@ -74,7 +74,7 @@ export default function FinancasDia() {
   return (
     <div className="min-h-screen bg-background pb-32">
       <Navbar />
-      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-4">
+      <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-3">
         {/* Header */}
         <div className="mb-2">
           <div className="glass-panel rounded-3xl px-4 py-3 flex items-center gap-3">
@@ -111,7 +111,7 @@ export default function FinancasDia() {
         {/* Add button */}
         <Button
           onClick={openNew}
-          className="w-full h-12 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-base font-semibold shadow-md shadow-pink-200"
+          className="w-full h-10 rounded-2xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-sm font-semibold shadow-md shadow-pink-200"
         >
           <Plus className="h-5 w-5 mr-2" />
           Adicionar lançamento

@@ -88,7 +88,7 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
   return (
     <div className="space-y-3 animate-fade-in">
       {/* Hero */}
-      <div className="bg-card/50 border border-primary/20 rounded-3xl p-5 shadow-bento">
+      <div className="bg-card/50 border border-primary/20 rounded-3xl p-4 shadow-bento">
         <h2 className="text-base font-semibold text-foreground mb-1">{recipe.nome}</h2>
         <p className="text-sm text-muted-foreground mb-4">{recipe.descricao}</p>
         <div className="grid grid-cols-3 gap-2 text-center">

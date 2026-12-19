@@ -87,7 +87,7 @@ export function BabyProfileCard({
           {profile ? (
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-base text-foreground">{profile.name}</p>
+                <p className="text-sm text-foreground">{profile.name}</p>
                 <p className="text-sm text-muted-foreground">{ageLabel(profile.birth_date)}</p>
               </div>
               <Button
@@ -101,7 +101,7 @@ export function BabyProfileCard({
             </div>
           ) : (
             <div className="text-center space-y-3">
-              <p className="text-base text-foreground">Configure o perfil do bebê</p>
+              <p className="text-sm text-foreground">Configure o perfil do bebê</p>
               <Button onClick={() => setOpen(true)} className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white">
                 Adicionar bebê
               </Button>
@@ -122,7 +122,7 @@ export function BabyProfileCard({
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Ex: Maria"
-                className="text-base h-12 rounded-xl"
+                className="text-base h-10 rounded-xl"
               />
             </div>
             <div className="space-y-2">
@@ -136,7 +136,7 @@ export function BabyProfileCard({
             <div className="space-y-2">
               <Label className="text-sm text-foreground/85">Sexo (opcional)</Label>
               <Select value={form.sex} onValueChange={(v) => setForm({ ...form, sex: v })}>
-                <SelectTrigger className="text-base h-12 rounded-xl">
+                <SelectTrigger className="text-base h-10 rounded-xl">
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>

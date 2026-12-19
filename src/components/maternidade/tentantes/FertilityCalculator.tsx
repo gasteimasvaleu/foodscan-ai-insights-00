@@ -51,7 +51,7 @@ export function FertilityCalculator() {
   return (
     <div className="space-y-4">
       <Card className="border-none glass-panel rounded-3xl">
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="pt-4 space-y-4">
           <div className="space-y-2">
             <Label className="text-sm text-foreground/85">1º dia da última menstruação</Label>
             <MatDatePicker value={startDate} onChange={setStartDate} />
@@ -65,7 +65,7 @@ export function FertilityCalculator() {
                 max={45}
                 value={cycleLength}
                 onChange={(e) => setCycleLength(Number(e.target.value) || 28)}
-                className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
+                className="text-base h-10 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
               />
               <span className="text-sm text-muted-foreground">dias</span>
             </div>

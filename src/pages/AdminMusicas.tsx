@@ -367,7 +367,7 @@ const AdminMusicas = () => {
   if (!isAdmin) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-background p-6">
-        <Shield className="w-10 h-10 text-muted-foreground" />
+        <Shield className="w-7 h-7 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">Acesso restrito a administradores.</p>
         <Button onClick={() => navigate("/")}>Voltar</Button>
       </div>
@@ -381,13 +381,13 @@ const AdminMusicas = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 pt-[calc(env(safe-area-inset-top)+1rem)] space-y-6">
+      <div className="max-w-4xl mx-auto p-4 pt-[calc(env(safe-area-inset-top)+1rem)] space-y-3">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-foreground">Músicas</h1>
+            <h1 className="text-lg font-semibold text-foreground">Músicas</h1>
             <p className="text-sm text-muted-foreground">
               Gerencie playlists e faixas MP3
             </p>
@@ -404,13 +404,13 @@ const AdminMusicas = () => {
           </div>
         ) : items.length === 0 ? (
           <Card>
-            <CardContent className="p-8 text-center text-muted-foreground">
-              <Music className="w-10 h-10 mx-auto mb-2 opacity-50" />
+            <CardContent className="p-5 text-center text-muted-foreground">
+              <Music className="w-7 h-7 mx-auto mb-2 opacity-50" />
               <p>Nenhuma playlist cadastrada ainda.</p>
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-3">
             {grouped.map(({ category, items: list }) =>
               list.length === 0 ? null : (
                 <div key={category.key} className="space-y-2">
@@ -429,7 +429,7 @@ const AdminMusicas = () => {
                                 <img src={thumb} alt={p.titulo} className="w-full h-full object-cover" />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center">
-                                  <Music className="w-6 h-6 text-primary" />
+                                  <Music className="w-5 h-5 text-primary" />
                                 </div>
                               )}
                             </div>
@@ -542,7 +542,7 @@ const AdminMusicas = () => {
                 </div>
               ) : (
                 <label className="flex flex-col items-center justify-center w-full aspect-video rounded-xl border-2 border-dashed border-muted-foreground/30 cursor-pointer hover:border-[#FD46A1] transition-colors bg-muted/40">
-                  <Upload className="w-6 h-6 text-muted-foreground mb-2" />
+                  <Upload className="w-5 h-5 text-muted-foreground mb-2" />
                   <span className="text-sm text-muted-foreground">
                     {uploadingCapa ? "Enviando..." : "Enviar imagem"}
                   </span>
@@ -603,14 +603,14 @@ const AdminMusicas = () => {
             <label className="flex flex-col items-center justify-center w-full py-6 rounded-xl border-2 border-dashed border-muted-foreground/30 cursor-pointer hover:border-[#FD46A1] transition-colors bg-muted/40">
               {uploadingTracks ? (
                 <>
-                  <Loader2 className="w-6 h-6 text-primary mb-2 animate-spin" />
+                  <Loader2 className="w-5 h-5 text-primary mb-2 animate-spin" />
                   <span className="text-sm text-muted-foreground">
                     Enviando {uploadProgress.done}/{uploadProgress.total}...
                   </span>
                 </>
               ) : (
                 <>
-                  <Upload className="w-6 h-6 text-muted-foreground mb-2" />
+                  <Upload className="w-5 h-5 text-muted-foreground mb-2" />
                   <span className="text-sm text-muted-foreground">
                     Adicionar faixas MP3
                   </span>

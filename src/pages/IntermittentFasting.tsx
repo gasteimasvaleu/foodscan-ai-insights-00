@@ -238,7 +238,7 @@ const IntermittentFasting = () => {
           {activeFast && <p className="text-center text-xs text-bento-on/60">Protocolo {activeFast.protocol}</p>}
           <div className="relative mx-auto mt-2 flex h-40 w-40 items-center justify-center">
             <svg width="160" height="160" className="rotate-[-90deg]"><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--bento-glass) / 0.1)" strokeWidth="7" /><circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(var(--metric-fasting))" strokeWidth="7" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} className="transition-all duration-500" /></svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="font-mono text-2xl font-semibold text-bento-on">{activeFast ? formatTime(elapsedSeconds) : formatTime(0)}</span><span className="mt-1 text-[10px] text-bento-on/50">Meta: {selectedProtocol.hours}h</span></div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="font-mono text-xl font-semibold text-bento-on">{activeFast ? formatTime(elapsedSeconds) : formatTime(0)}</span><span className="mt-1 text-[10px] text-bento-on/50">Meta: {selectedProtocol.hours}h</span></div>
           </div>
           {!activeFast ? <Button onClick={handleStart} className="mt-2 h-10 w-full rounded-full text-xs"><Play className="h-4 w-4" />Iniciar jejum</Button> : <Button onClick={handleStop} variant="destructive" className="mt-2 h-10 w-full rounded-full text-xs"><Square className="h-4 w-4" />Finalizar jejum</Button>}
         </AppSection>
@@ -250,7 +250,7 @@ const IntermittentFasting = () => {
         {activeFast && elapsedSeconds >= 24 * 3600 && <div role="alert" className="rounded-3xl border border-primary/30 bg-card p-4 text-xs leading-5 text-foreground shadow-bento">{HEALTH_WARNING}</div>}
 
         <AppSection title="Estatísticas">
-          <div className="grid grid-cols-3 divide-x divide-border/60 text-center"><div><Flame className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.streak}</p><p className="text-[10px] text-muted-foreground">Dias seguidos</p></div><div><Timer className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.avgHours}h</p><p className="text-[10px] text-muted-foreground">Média</p></div><div><TrendingUp className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-lg font-semibold text-foreground">{stats.longestHours}h</p><p className="text-[10px] text-muted-foreground">Recorde</p></div></div>
+          <div className="grid grid-cols-3 divide-x divide-border/60 text-center"><div><Flame className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-base font-semibold text-foreground">{stats.streak}</p><p className="text-[10px] text-muted-foreground">Dias seguidos</p></div><div><Timer className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-base font-semibold text-foreground">{stats.avgHours}h</p><p className="text-[10px] text-muted-foreground">Média</p></div><div><TrendingUp className="mx-auto h-4 w-4 text-metric-fasting" /><p className="mt-1.5 text-base font-semibold text-foreground">{stats.longestHours}h</p><p className="text-[10px] text-muted-foreground">Recorde</p></div></div>
         </AppSection>
         <p className="px-3 text-center text-[11px] leading-4 text-muted-foreground">{HEALTH_WARNING}</p>
       </main>

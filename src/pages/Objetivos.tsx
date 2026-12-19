@@ -42,7 +42,7 @@ const Objetivos = () => {
           <AppSection title="Progresso semanal" tone="dark">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <p className="text-2xl font-semibold leading-8 text-bento-on">{completedCount}<span className="text-base text-bento-on/50">/{totalCount}</span></p>
+                <p className="text-xl font-semibold leading-8 text-bento-on">{completedCount}<span className="text-base text-bento-on/50">/{totalCount}</span></p>
                 <p className="mt-1 text-xs text-bento-on/60">objetivos dentro da meta</p>
               </div>
               <span className="text-sm text-bento-on/70">{completion}%</span>
@@ -57,10 +57,10 @@ const Objetivos = () => {
         </Button>
 
         {loading ? (
-          <div className="rounded-3xl border border-border/60 bg-card py-10 text-center text-sm text-muted-foreground shadow-bento">Carregando...</div>
+          <div className="rounded-3xl border border-border/60 bg-card py-8 text-center text-sm text-muted-foreground shadow-bento">Carregando...</div>
         ) : progress.length === 0 ? (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-3xl border border-border/60 bg-card px-5 py-10 text-center shadow-bento">
-            <Target className="mx-auto h-9 w-9 text-primary/40" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-3xl border border-border/60 bg-card px-4 py-8 text-center shadow-bento">
+            <Target className="mx-auto h-7 w-7 text-primary/40" />
             <p className="mt-3 text-sm text-foreground">Nenhum objetivo configurado</p>
             <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-muted-foreground">Adicione um objetivo para acompanhar seu progresso durante a semana.</p>
           </motion.div>

@@ -113,7 +113,7 @@ export function BabyNames() {
                   ['any','Qualquer'],['short','Curto'],['medium','Médio'],['long','Longo'],
                 ]} />
               </div>
-              <Button onClick={generate} disabled={loading} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-12 rounded-xl">
+              <Button onClick={generate} disabled={loading} className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-10 rounded-xl">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Sparkles className="h-4 w-4 mr-2" />}
                 Sugerir nomes
               </Button>
@@ -128,8 +128,8 @@ export function BabyNames() {
                 <div className="flex gap-2">
                   <Input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && search()}
-                    placeholder="Digite um nome" className="text-base h-12 rounded-xl flex-1" />
-                  <Button onClick={search} disabled={loading} className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-12 px-4 rounded-xl">
+                    placeholder="Digite um nome" className="text-base h-10 rounded-xl flex-1" />
+                  <Button onClick={search} disabled={loading} className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white h-10 px-4 rounded-xl">
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
                   </Button>
                 </div>
@@ -206,7 +206,7 @@ function NameCard({ item, onFav }: { item: Suggestion | SearchResult; onFav: () 
     <div className="bg-white/[0.07] rounded-xl p-3 flex items-start gap-2">
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 flex-wrap">
-          <p className="text-base text-foreground">{item.name}</p>
+          <p className="text-sm text-foreground">{item.name}</p>
           <span className="text-xs text-[#FD46A1]">{item.gender === 'male' ? 'masc.' : item.gender === 'female' ? 'fem.' : 'unissex'}</span>
         </div>
         {item.origin && <p className="text-xs text-muted-foreground">Origem: {item.origin}</p>}

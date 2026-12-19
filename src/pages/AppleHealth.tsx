@@ -252,7 +252,7 @@ export default function AppleHealth() {
       <div className="min-h-screen bg-background pb-28">
         <Navbar />
         <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+4rem)]">
-          <div className="animate-pulse space-y-6">
+          <div className="animate-pulse space-y-3">
             <div className="h-8 w-64 bg-muted rounded" />
             <div className="h-96 bg-muted rounded" />
           </div>
@@ -266,10 +266,10 @@ export default function AppleHealth() {
       <div className="min-h-screen bg-background pb-28">
         <Navbar />
         <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+4rem)]">
-          <div className="max-w-md mx-auto space-y-8">
+          <div className="max-w-md mx-auto space-y-3">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
-              <p className="text-muted-foreground mb-8">Você precisa estar logado para acessar esta página</p>
+              <h1 className="text-lg font-semibold text-foreground mb-4">Acesso Restrito</h1>
+              <p className="text-muted-foreground mb-3">Você precisa estar logado para acessar esta página</p>
             </div>
             <AuthCard mode="login" />
           </div>
@@ -324,7 +324,7 @@ export default function AppleHealth() {
                 <Footprints className="h-5 w-5 text-metric-water" />
                 <span className="text-[13px] font-normal text-bento-on/70">Passos hoje</span>
               </div>
-              <div className="mb-1 text-3xl font-semibold text-bento-on">
+              <div className="mb-1 text-2xl font-semibold text-bento-on">
                 {isLoading ? '...' : dailySteps.toLocaleString('pt-BR')}
               </div>
               <Progress value={stepsPercent} className="mb-1 h-2 bg-bento-glass/10" />
@@ -337,7 +337,7 @@ export default function AppleHealth() {
             <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
                 <Flame className="w-5 h-5 mb-2 text-primary" />
-                <div className="text-2xl font-semibold text-primary">
+                <div className="text-xl font-semibold text-primary">
                   {isLoading ? '...' : dailyCalories.toLocaleString('pt-BR')}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">kcal ativas</p>
@@ -345,7 +345,7 @@ export default function AppleHealth() {
 
               <div className="rounded-3xl border border-border/60 bg-card p-4 shadow-bento">
                 <Scale className="w-5 h-5 mb-2 text-primary" />
-                <div className="text-2xl font-semibold text-primary">
+                <div className="text-xl font-semibold text-primary">
                   {isLoading ? '...' : weight !== null ? `${weight.toFixed(1)}` : '—'}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">{weight !== null ? 'kg' : 'Sem dados'}</p>
@@ -472,7 +472,7 @@ export default function AppleHealth() {
 
               {visibleWorkouts.length === 0 ? (
                 <div className="text-center py-6">
-                  <Watch className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
+                  <Watch className="w-7 h-7 text-muted-foreground/40 mx-auto mb-3" />
                   <p className="text-sm text-muted-foreground">
                     Nenhum treino recente encontrado.
                   </p>

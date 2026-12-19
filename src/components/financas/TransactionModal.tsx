@@ -272,14 +272,14 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
               placeholder="0,00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="text-base h-12 rounded-xl"
+              className="text-base h-10 rounded-xl"
             />
           </div>
 
           <div className="space-y-1.5">
             <Label className="text-xs text-muted-foreground">Categoria</Label>
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger className="text-base h-12 rounded-xl">
+              <SelectTrigger className="text-base h-10 rounded-xl">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -325,7 +325,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
                     type="button"
                     onClick={handleAiScan}
                     disabled={scanning || saving}
-                    className="w-full mt-2 h-11 rounded-xl bg-gradient-to-r from-[#FD46A1] to-[#FF6FB5] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:opacity-95 disabled:opacity-60"
+                    className="w-full mt-2 h-10 rounded-xl bg-gradient-to-r from-[#FD46A1] to-[#FF6FB5] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:opacity-95 disabled:opacity-60"
                   >
                     {scanning ? (
                       <>
@@ -346,7 +346,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
                   onClick={() => fileInputRef.current?.click()}
                   className="w-full rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/[0.07] hover:bg-white/[0.12] transition flex flex-col items-center justify-center gap-1.5 py-6 text-foreground/70"
                 >
-                  <ImagePlus className="h-6 w-6 text-[#FD46A1]" />
+                  <ImagePlus className="h-5 w-5 text-[#FD46A1]" />
                   <span className="text-sm font-medium">Toque para adicionar foto</span>
                   <span className="text-[11px] text-muted-foreground">JPG/PNG até 5 MB</span>
                 </button>
@@ -367,7 +367,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
           <Button
             onClick={handleSave}
             disabled={saving}
-            className="w-full h-12 rounded-xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-base font-semibold"
+            className="w-full h-10 rounded-xl bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white text-sm font-semibold"
           >
             {saving ? (
               <>

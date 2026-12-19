@@ -31,7 +31,7 @@ export function FinanceTimeline({
 }: Props) {
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl bg-primary/10 border border-white/10 p-8 text-center">
+      <div className="rounded-3xl bg-primary/10 border border-white/10 p-5 text-center">
         <p className="text-sm text-muted-foreground">{emptyLabel}</p>
       </div>
     );

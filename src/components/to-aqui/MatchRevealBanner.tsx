@@ -110,11 +110,11 @@ export default function MatchRevealBanner({
     <div className="my-3 mx-auto max-w-xs">
       <div className="rounded-2xl bg-gradient-to-br from-[#FD46A1] to-[#FF8AC4] text-white p-4 shadow-lg text-center">
         <div className="flex items-center justify-center gap-3 mb-2">
-          <div className="w-12 h-12 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-bold text-lg">
+          <div className="w-9 h-9 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-semibold text-base">
             {senderAlias.slice(0, 1).toUpperCase()}
           </div>
-          <span className="text-2xl">💞</span>
-          <div className="w-12 h-12 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-bold text-lg">
+          <span className="text-xl">💞</span>
+          <div className="w-9 h-9 rounded-full bg-white/30 ring-4 ring-white/80 animate-pulse flex items-center justify-center font-semibold text-base">
             {receiverAlias.slice(0, 1).toUpperCase()}
           </div>
         </div>

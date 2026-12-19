@@ -47,13 +47,13 @@ const EntregadorEntregas = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Minhas Entregas" backTo="/mercado-facil/entregador" showCart={false} />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <section>
           <div className="bg-primary/15 rounded-2xl px-3 py-2 mb-2">
-            <h3 className="text-base text-[#FD46A1]">Em andamento</h3>
+            <h3 className="text-sm text-[#FD46A1]">Em andamento</h3>
           </div>
           {ativas.length === 0 ? (
-            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 text-center text-sm text-foreground/60">
               Você não tem entregas em andamento.
             </div>
           ) : (
@@ -110,7 +110,7 @@ const EntregadorEntregas = () => {
         {entregador.status === "aprovado" && entregador.disponivel && (
           <section>
             <div className="bg-primary/15 rounded-2xl px-3 py-2 mb-2 flex items-center gap-2">
-              <h3 className="text-base text-[#FD46A1]">Disponíveis para aceitar</h3>
+              <h3 className="text-sm text-[#FD46A1]">Disponíveis para aceitar</h3>
               {disponiveis.length > 0 && (
                 <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.07] text-[#FD46A1]">
                   {disponiveis.length}
@@ -118,7 +118,7 @@ const EntregadorEntregas = () => {
               )}
             </div>
             {disponiveis.length === 0 ? (
-              <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+              <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 text-center text-sm text-foreground/60">
                 Nenhuma entrega disponível agora. Assim que aparecer, ela cai aqui.
               </div>
             ) : (
@@ -139,7 +139,7 @@ const EntregadorEntregas = () => {
                           )}
                           <span className="text-xs text-foreground/60">{tempoRelativo(e.created_at)}</span>
                         </div>
-                        <span className="text-lg font-bold text-[#FD46A1] whitespace-nowrap">
+                        <span className="text-sm font-semibold text-[#FD46A1] whitespace-nowrap">
                           {e.taxa_centavos > 0 ? formatBRL(e.taxa_centavos) : "A combinar"}
                         </span>
                       </div>

@@ -75,9 +75,9 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
 
   return (
     <>
-      <div className="mb-8 rounded-3xl overflow-hidden bg-white/[0.07] backdrop-blur-md border border-white/10 shadow-xl">
+      <div className="mb-3 rounded-3xl overflow-hidden bg-white/[0.07] backdrop-blur-md border border-white/10 shadow-xl">
         {/* Cover */}
-        <div className="relative aspect-[3/1] w-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4]">
+        <div className="relative aspect-[4/1] w-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4]">
           {profile.cover_url && (
             <img src={profile.cover_url} alt="Capa" className="w-full h-full object-cover" />
           )}
@@ -92,22 +92,22 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
         {/* Body */}
         <div className="px-5 pb-5">
           {/* Avatar overlay */}
-          <div className="flex items-end justify-between -mt-14 mb-3">
+          <div className="flex items-end justify-between -mt-10 mb-2">
             <div className="relative">
-              <Avatar className="w-28 h-28 border-4 border-popover bg-secondary shadow-lg">
+              <Avatar className="w-20 h-20 border-4 border-popover bg-secondary shadow-lg">
                 <AvatarImage src={profile.avatar_url || ""} />
-                <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-3xl">
+                <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-2xl">
                   {profile.name.charAt(0).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              <label className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#FD46A1] flex items-center justify-center cursor-pointer border-2 border-white/10 shadow-md">
+              <label className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#FD46A1] flex items-center justify-center cursor-pointer border-2 border-white/10 shadow-md">
                 <Camera className="w-3.5 h-3.5 text-white" />
                 <input type="file" accept="image/*" className="hidden"
                   disabled={uploading === "avatar"}
                   onChange={(e) => handleUpload(e, "avatar")} />
               </label>
               {isPro && (
-                <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4] flex items-center justify-center border-2 border-white/10 shadow-md">
+                <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4] flex items-center justify-center border-2 border-white/10 shadow-md">
                   <Crown className="w-3.5 h-3.5 text-white" />
                 </div>
               )}
@@ -120,8 +120,8 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
           </div>
 
           {/* Name + email */}
-          <h2 className="text-xl text-foreground truncate">{profile.name}</h2>
-          <p className="text-sm text-muted-foreground truncate">{profile.email_public || email}</p>
+          <h2 className="text-base font-semibold text-foreground truncate">{profile.name}</h2>
+          <p className="text-xs text-muted-foreground truncate">{profile.email_public || email}</p>
 
           {/* Location */}
           {location && (
@@ -166,9 +166,9 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
 
 function StatChip({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
-    <div className="bg-primary/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
+    <div className="bg-primary/10 rounded-2xl py-2 px-2 flex flex-col items-center justify-center text-center">
       <Icon className="w-4 h-4 text-[#FD46A1] mb-1" />
-      <p className="text-base text-foreground leading-tight">{value}</p>
+      <p className="text-sm font-semibold text-foreground leading-tight">{value}</p>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">{label}</p>
     </div>
   );

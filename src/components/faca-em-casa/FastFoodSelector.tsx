@@ -11,7 +11,7 @@ interface Props {
 export const FastFoodSelector = ({ options, onSelect, onCancel }: Props) => {
   return (
     <div className="space-y-3 animate-fade-in">
-      <div className="bg-card/40 border border-primary/20 rounded-3xl p-5 shadow-bento">
+      <div className="bg-card/40 border border-primary/20 rounded-3xl p-4 shadow-bento">
         <h3 className="font-bold text-foreground mb-1">Qual desses é o seu prato?</h3>
         <p className="text-sm text-muted-foreground">
           Encontramos algumas possibilidades. Toque na opção correta.

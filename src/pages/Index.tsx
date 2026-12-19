@@ -66,7 +66,7 @@ const Index = () => {
         <Navbar />
         <div className="min-h-screen bg-gradient-primary font-inter pb-0 pt-4">
           <div className="container mx-auto py-0 px-[13px]">
-            <div className="max-w-4xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-3">
               <AuthCard />
             </div>
           </div>

@@ -190,7 +190,7 @@ export function PostCard({ post, userId, userLiked, onLikeToggle, onPostDeleted 
       <div className="flex items-center gap-1 px-2 pt-2.5">
         <button onClick={handleLike} aria-label="Curtir" className="p-1.5">
           <Heart
-            size={26}
+            size={22}
             className={cn(
               "transition-colors",
               liked ? "fill-destructive text-destructive" : "text-foreground"
@@ -206,7 +206,7 @@ export function PostCard({ post, userId, userLiked, onLikeToggle, onPostDeleted 
           aria-label="Comentar"
           className="p-1.5"
         >
-          <MessageCircle size={26} className="text-foreground" />
+          <MessageCircle size={22} className="text-foreground" />
         </button>
         {!isOwner && (
           <button onClick={handleSendDM} aria-label="Enviar mensagem" className="p-1.5">

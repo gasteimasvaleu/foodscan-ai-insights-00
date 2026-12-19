@@ -141,8 +141,8 @@ const LojistaConfigLoja = () => {
   return (
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={loja ? "Editar loja" : "Cadastrar loja"} backTo="/mercado-facil/lojista" showCart={false} />
-      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-4">
-        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
+      <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-3">
+        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-4 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
           <div className="space-y-2">
             <Label>Nome da loja *</Label>
             <Input value={nome} onChange={(e) => setNome(e.target.value)} className="text-base" />
@@ -216,7 +216,7 @@ const LojistaConfigLoja = () => {
                   </>
                 ) : (
                   <>
-                    <Camera className={`w-10 h-10 ${fotoUrl ? "opacity-90" : "text-[#FD46A1]/60"}`} />
+                    <Camera className={`w-7 h-7 ${fotoUrl ? "opacity-90" : "text-[#FD46A1]/60"}`} />
                     <span className={`text-sm ${fotoUrl ? "" : "opacity-70"}`}>
                       {fotoUrl ? "Trocar foto" : "Toque para enviar a foto da loja"}
                     </span>
@@ -236,11 +236,11 @@ const LojistaConfigLoja = () => {
           </div>
         </div>
 
-        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
+        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-4 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
           <h2 className="text-base">Entrega</h2>
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
-              <Label className="text-base">Aceitar entregador do app</Label>
+              <Label className="text-sm">Aceitar entregador do app</Label>
               <p className="text-xs text-foreground/60 leading-snug mt-1">
                 Permite acionar entregadores cadastrados na sua cidade. Se desligado, você fará a entrega por conta própria.
               </p>
@@ -264,7 +264,7 @@ const LojistaConfigLoja = () => {
           )}
           {aceitaEntregador && (
             <div className="space-y-2">
-              <Label className="text-base">Quem chama o entregador?</Label>
+              <Label className="text-sm">Quem chama o entregador?</Label>
               <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-primary/10">
                 <button
                   type="button"
@@ -296,7 +296,7 @@ const LojistaConfigLoja = () => {
         <Button
           onClick={handleSave}
           disabled={saving || uploading}
-          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-12 text-base"
+          className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 rounded-2xl h-10 text-sm"
         >
           {saving ? "Salvando..." : "Salvar"}
         </Button>

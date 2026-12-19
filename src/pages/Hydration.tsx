@@ -249,8 +249,8 @@ export default function Hydration() {
           <div className="container max-w-4xl mx-auto px-[13px] pb-4">
             <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
-                <p className="text-muted-foreground mb-8">Você precisa estar logado para acessar a hidratação.</p>
+                <h1 className="text-lg font-semibold text-foreground mb-4">Acesso Restrito</h1>
+                <p className="text-muted-foreground mb-3">Você precisa estar logado para acessar a hidratação.</p>
               </div>
               <AuthCard mode="login" />
             </div>
@@ -269,7 +269,7 @@ export default function Hydration() {
 
           <AppSection title="Progresso de hidratação" tone="blue" aside={<span className="text-xs text-bento-on">{hydrationPercentRaw.toFixed(0)}%</span>}>
             <div className="flex items-end justify-between gap-3">
-              <div><p className="text-2xl font-semibold leading-8 text-bento-on">{Math.round(hydrationTodayMl)} <span className="text-sm font-normal text-bento-on/60">ml</span></p><p className="mt-1 text-xs text-bento-on/60">impacto hidratante hoje</p></div>
+              <div><p className="text-xl font-semibold leading-8 text-bento-on">{Math.round(hydrationTodayMl)} <span className="text-sm font-normal text-bento-on/60">ml</span></p><p className="mt-1 text-xs text-bento-on/60">impacto hidratante hoje</p></div>
               <p className="text-right text-xs text-bento-on/60">Meta: {hydrationGoalMl} ml</p>
             </div>
             <BentoProgress value={hydrationPercentBar} label="Progresso de hidratação" />
@@ -291,14 +291,14 @@ export default function Hydration() {
           <AppSection title="Bebidas consumidas hoje" contentClassName="divide-y divide-border/60">
             {todayRecords.length === 0 ? <p className="py-4 text-center text-sm text-muted-foreground">Nenhuma bebida registrada hoje.</p> : todayRecords.map(record => {
               const catalogItem = hydrationCatalog.find(beverage => beverage.key === record.beverage_key);
-              return <div key={record.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-metric-water/10 text-lg">{catalogItem?.icon ?? '🥤'}</div><div className="min-w-0 flex-1"><p className="truncate text-sm text-foreground">{record.beverage_name}</p><p className="mt-0.5 text-xs text-muted-foreground">{record.volume_ml} ml · {record.calories} kcal</p></div><div className="shrink-0 text-right"><p className="text-[11px] text-muted-foreground">{new Date(record.consumed_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p><Button type="button" variant="ghost" size="sm" onClick={() => handleDeleteRecord(record.id)} disabled={deletingRecordId === record.id} className="-mr-2 h-8 px-2 text-[11px] text-destructive hover:text-destructive"><Trash2 className="h-3.5 w-3.5" />{deletingRecordId === record.id ? 'Removendo' : 'Remover'}</Button></div></div>;
+              return <div key={record.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-metric-water/10 text-base">{catalogItem?.icon ?? '🥤'}</div><div className="min-w-0 flex-1"><p className="truncate text-sm text-foreground">{record.beverage_name}</p><p className="mt-0.5 text-xs text-muted-foreground">{record.volume_ml} ml · {record.calories} kcal</p></div><div className="shrink-0 text-right"><p className="text-[11px] text-muted-foreground">{new Date(record.consumed_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p><Button type="button" variant="ghost" size="sm" onClick={() => handleDeleteRecord(record.id)} disabled={deletingRecordId === record.id} className="-mr-2 h-8 px-2 text-[11px] text-destructive hover:text-destructive"><Trash2 className="h-3.5 w-3.5" />{deletingRecordId === record.id ? 'Removendo' : 'Remover'}</Button></div></div>;
             })}
           </AppSection>
         </main>
 
         <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] left-1/2 z-40 w-full max-w-md -translate-x-1/2 px-4">
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild><Button className="h-11 w-full rounded-full text-sm shadow-bento"><Plus className="h-4 w-4" />Adicionar bebida</Button></DialogTrigger>
+            <DialogTrigger asChild><Button className="h-10 w-full rounded-full text-sm shadow-bento"><Plus className="h-4 w-4" />Adicionar bebida</Button></DialogTrigger>
             <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-2 border-primary bg-background/70 p-4 shadow-xl backdrop-blur-md sm:p-6">
               <DialogHeader className="pr-8"><DialogTitle>Registrar bebida</DialogTitle></DialogHeader>
               <div className="space-y-4 pr-1 sm:pr-0">

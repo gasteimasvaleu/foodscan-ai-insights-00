@@ -64,7 +64,7 @@ const ToAquiVenue = () => {
     <div className={PAGE_BG}>
       <Navbar />
       <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
-        <div className="px-[13px] max-w-4xl mx-auto space-y-4">
+        <div className="px-[13px] max-w-4xl mx-auto space-y-3">
           <div className="relative bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)]">
             <div className="relative h-32 bg-gradient-to-br from-[#FD46A1] to-primary/20">
               {venue.photo_url && (
@@ -90,8 +90,8 @@ const ToAquiVenue = () => {
             </div>
 
             <div className="px-4 pb-4">
-              <div className="flex items-end justify-between gap-3 -mt-16 relative z-10">
-                <div className="w-28 h-28 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-5xl shadow-md overflow-hidden">
+              <div className="flex items-end justify-between gap-3 -mt-10 relative z-10">
+                <div className="w-20 h-20 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-3xl shadow-md overflow-hidden">
                   {venue.photo_url ? (
                     <img src={venue.photo_url} alt={venue.name} className="w-full h-full object-cover" />
                   ) : (
@@ -107,7 +107,7 @@ const ToAquiVenue = () => {
                 </Button>
               </div>
 
-              <h1 className="text-2xl font-bold text-foreground mt-3">{venue.name}</h1>
+              <h1 className="text-lg font-semibold text-foreground mt-3">{venue.name}</h1>
               <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
                 <MapPin className="h-4 w-4" />
                 {venue.address ? `${venue.address} · ${venue.city}` : venue.city}

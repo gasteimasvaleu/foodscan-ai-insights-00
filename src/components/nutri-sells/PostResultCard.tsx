@@ -129,14 +129,14 @@ export const PostResultCard = ({
       <div className={`relative ${isVertical ? "aspect-[9/16] max-w-[280px] mx-auto" : "aspect-square"} w-full rounded-2xl overflow-hidden bg-card/30 border border-[#FD46A1]/15 flex items-center justify-center`}>
         {loadingImage ? (
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
-            <Loader2 className="w-8 h-8 animate-spin text-[#FD46A1]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#FD46A1]" />
             <span className="text-sm">Gerando imagem…</span>
           </div>
         ) : result.image_url ? (
           <img src={result.image_url} alt="Post gerado" className="w-full h-full object-cover" />
         ) : (
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
-            <ImageIcon className="w-10 h-10" />
+            <ImageIcon className="w-7 h-7" />
             <span className="text-sm">Sem imagem</span>
           </div>
         )}
@@ -182,7 +182,7 @@ export const PostResultCard = ({
         <div className="rounded-2xl bg-card/30 border border-[#FD46A1]/15 p-3 space-y-3">
           {!recipe ? (
             <Button
-              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-2xl h-11"
+              className="w-full bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-2xl h-10"
               onClick={handleGenerateRecipe}
               disabled={loadingRecipe || !theme?.trim()}
             >

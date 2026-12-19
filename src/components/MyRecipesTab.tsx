@@ -142,7 +142,7 @@ export const MyRecipesTab = () => {
       ) : (recipes?.length ?? 0) === 0 ? (
         <div className="text-center py-12">
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4 mx-auto">
-            <ChefHat size={36} className="text-primary" />
+            <ChefHat size={28} className="text-primary" />
           </div>
           <p className="text-base text-foreground mb-1">Nenhuma receita salva</p>
           <p className="text-sm text-muted-foreground max-w-xs mx-auto">

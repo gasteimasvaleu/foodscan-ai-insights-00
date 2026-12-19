@@ -159,7 +159,7 @@ const AdminAlimentosComunidade = () => {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full text-center">
           <CardHeader>
-            <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
+            <Shield className="mx-auto h-8 w-8 text-destructive mb-2" />
             <CardTitle>Acesso negado</CardTitle>
             <CardDescription>Você não tem permissão para acessar esta área.</CardDescription>
           </CardHeader>
@@ -173,13 +173,13 @@ const AdminAlimentosComunidade = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-4xl mx-auto p-4 space-y-4 pt-[calc(env(safe-area-inset-top)+1rem)]">
+      <div className="max-w-4xl mx-auto p-4 space-y-3 pt-[calc(env(safe-area-inset-top)+1rem)]">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-xl font-bold text-foreground">Alimentos da comunidade</h1>
+            <h1 className="text-lg font-semibold text-foreground">Alimentos da comunidade</h1>
             <p className="text-xs text-muted-foreground">Sugestões geradas a partir das refeições registradas</p>
           </div>
         </div>

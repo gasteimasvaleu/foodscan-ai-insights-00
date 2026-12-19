@@ -4,21 +4,21 @@ import { Brain, Sparkles } from 'lucide-react';
 
 export const LoadingState = () => {
   return (
-    <div className="glass-panel rounded-3xl p-12 text-center animate-scale-in">
-      <div className="space-y-8">
+    <div className="glass-panel rounded-3xl p-8 text-center animate-scale-in">
+      <div className="space-y-4">
         {/* Animated Icon */}
         <div className="relative">
           <div className="bg-primary/15 rounded-full w-24 h-24 flex items-center justify-center mx-auto animate-pulse-glow">
-            <Brain className="w-12 h-12 text-primary animate-pulse" />
+            <Brain className="w-8 h-8 text-primary animate-pulse" />
           </div>
           <div className="absolute top-0 right-0">
-            <Sparkles className="w-6 h-6 text-primary-500 animate-bounce" />
+            <Sparkles className="w-5 h-5 text-primary-500 animate-bounce" />
           </div>
         </div>
 
         {/* Loading Text */}
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-foreground">
+          <h3 className="text-base font-semibold text-foreground">
             Analisando seu prato...
           </h3>
           <p className="text-muted-foreground max-w-md mx-auto">
