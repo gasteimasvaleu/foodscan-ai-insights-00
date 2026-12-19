@@ -70,7 +70,7 @@ export default function GuessIdentityDialog({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && (setGuess(""), onClose())}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/80 backdrop-blur-md border-2 border-primary shadow-xl">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-[#FD46A1] flex items-center gap-2">
             <Search className="w-5 h-5" /> Já sei quem é você
@@ -89,7 +89,7 @@ export default function GuessIdentityDialog({
             className="text-base"
             autoFocus
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Cooldown de 5 min entre tentativas com a mesma pessoa.
           </p>
           <Button

@@ -116,11 +116,11 @@ const AdminToAqui = () => {
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <div className="flex-1 bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <MapPin className="w-6 h-6 text-white" />
+          <div className="flex-1 glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <MapPin className="size-[18px]" />
             </div>
-            <h1 className="text-lg font-bold text-primary">Tô Aqui — Moderação</h1>
+            <h1 className="text-lg font-semibold text-foreground">Tô Aqui — Moderação</h1>
           </div>
         </div>
 
@@ -143,10 +143,10 @@ const AdminToAqui = () => {
                   return (
                     <li
                       key={v.id}
-                      className="bg-white rounded-3xl overflow-hidden shadow-sm border border-border"
+                      className="bg-card rounded-3xl overflow-hidden shadow-sm border border-border"
                     >
                       <div className="flex gap-3 p-3">
-                        <div className="w-24 h-24 shrink-0 rounded-2xl bg-[#FFD1E7] overflow-hidden flex items-center justify-center text-3xl">
+                        <div className="w-24 h-24 shrink-0 rounded-2xl bg-primary/15 overflow-hidden flex items-center justify-center text-3xl">
                           {v.photo_url ? (
                             <img src={v.photo_url} alt={v.name} className="w-full h-full object-cover" loading="lazy" />
                           ) : (
@@ -155,14 +155,14 @@ const AdminToAqui = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="text-base text-gray-900 truncate">{v.name}</h3>
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-[#FFD1E7] text-primary shrink-0">
+                            <h3 className="text-base text-foreground truncate">{v.name}</h3>
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary shrink-0">
                               {cat?.label}
                             </span>
                           </div>
                           <p className="text-xs text-muted-foreground mt-0.5">{v.city}</p>
                           {v.description && (
-                            <p className="text-xs text-gray-600 mt-1 line-clamp-2">{v.description}</p>
+                            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{v.description}</p>
                           )}
                           <p className="text-[10px] text-muted-foreground mt-1">
                             {new Date(v.created_at).toLocaleString("pt-BR")} · {v.is_active ? "ativo" : "inativo"}

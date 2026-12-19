@@ -140,18 +140,17 @@ export const DailyFastingSummaryCard = ({ variant = 'slide' }: DailyFastingSumma
     return (
       <BentoCard
         title="Jejum"
-        accent="fasting"
+        tone="violet"
         aside={!loading && isFasting ? protocol : undefined}
         onClick={() => navigate('/jejum')}
         aria-label="Abrir Jejum Intermitente"
         footer={
           isFasting ? (
-            <BentoAction accent="fasting" onClick={stopFast} disabled={busy}>Encerrar jejum</BentoAction>
+            <BentoAction onClick={stopFast} disabled={busy}>Encerrar jejum</BentoAction>
           ) : (
             QUICK_PROTOCOLS.map((p) => (
               <BentoAction
                 key={p.label}
-                accent="fasting"
                 onClick={(e) => startFast(e, p)}
                 disabled={loading || busy}
                 aria-label={`Iniciar jejum ${p.label}`}
@@ -170,7 +169,7 @@ export const DailyFastingSummaryCard = ({ variant = 'slide' }: DailyFastingSumma
               {isFasting ? formatTime(elapsedHours) : 'Sem jejum'}
             </BentoValue>
             <BentoSupport>{isFasting ? (goalReached ? 'Meta atingida' : phase.label) : 'Toque para iniciar'}</BentoSupport>
-            <BentoProgress value={isFasting ? percentage : 0} accent="fasting" label="Progresso do jejum" />
+            <BentoProgress value={isFasting ? percentage : 0} label="Progresso do jejum" />
           </>
         )}
       </BentoCard>

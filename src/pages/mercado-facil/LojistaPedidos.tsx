@@ -185,11 +185,11 @@ const LojistaPedidos = () => {
       <MFHeader title="Pedidos" backTo="/mercado-facil/lojista" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         {!loja ? (
-          <div className="bg-[#FFD1E7] rounded-3xl p-6 text-center text-sm">
+          <div className="glass-panel rounded-3xl p-6 text-center text-sm">
             Cadastre sua loja primeiro para começar a receber pedidos.
           </div>
         ) : pedidos.length === 0 ? (
-          <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+          <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
             Nenhum pedido registrado ainda.
           </div>
         ) : (
@@ -197,7 +197,7 @@ const LojistaPedidos = () => {
             const entrega = entregasPorPedido.get(p.id);
             const entregaAtiva = entrega && ["disponivel", "aceita", "coletada"].includes(entrega.status);
             return (
-            <div key={p.id} className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-2">
+            <div key={p.id} className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-2">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-xs text-foreground/60">
@@ -224,7 +224,7 @@ const LojistaPedidos = () => {
                     aria-label="Excluir pedido"
                     disabled={deletingId === p.id}
                     onClick={() => setConfirmDeleteId(p.id)}
-                    className="p-1.5 rounded-full text-foreground/40 hover:text-[#FD46A1] hover:bg-[#FFD1E7]/60 transition-colors disabled:opacity-50"
+                    className="p-1.5 rounded-full text-foreground/40 hover:text-[#FD46A1] hover:bg-primary/10 transition-colors disabled:opacity-50"
                   >
                     {deletingId === p.id ? (
                       <Loader2 size={14} className="animate-spin" />
@@ -276,13 +276,13 @@ const LojistaPedidos = () => {
                 type="button"
                 onClick={() => setOpenStatusId(openStatusId === p.id ? null : p.id)}
                 aria-expanded={openStatusId === p.id}
-                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-[#FD46A1]/30 bg-white text-left"
+                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-[#FD46A1]/30 bg-card text-left"
               >
                 <span className="flex items-center gap-2 text-base text-foreground">
                   <Package size={16} className="text-[#FD46A1]" />
                   Ver status do pedido
                   {entrega && (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-[#FFD1E7] text-[#FD46A1]">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-[#FD46A1]">
                       {ENTREGA_STATUS_LABEL[entrega.status]}
                     </span>
                   )}
@@ -304,7 +304,7 @@ const LojistaPedidos = () => {
                       Nenhuma entrega registrada ainda. Use o botão "Entrega" acima para registrar.
                     </p>
                   ) : (
-                    <div className="bg-[#FFD1E7]/40 rounded-2xl p-3 space-y-2">
+                    <div className="bg-primary/10 rounded-2xl p-3 space-y-2">
                       <div className="flex items-start gap-2">
                         <MapPin size={14} className="text-[#FD46A1] mt-0.5 shrink-0" />
                         <p className="text-sm flex-1">{entrega.endereco_entrega}</p>
@@ -372,13 +372,13 @@ const LojistaPedidos = () => {
       </main>
 
       <Dialog open={!!openEntrega} onOpenChange={(o) => !o && setOpenEntrega(null)}>
-        <DialogContent className="bg-white/70 backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-md w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto">
+        <DialogContent className="bg-popover backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-md w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Acionar entrega</DialogTitle>
             <DialogDescription>Escolha quem fará a entrega deste pedido.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FFD1E7]/40">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-primary/10">
               <button
                 type="button"
                 onClick={() => setModoEntrega("app")}
@@ -410,7 +410,7 @@ const LojistaPedidos = () => {
                 : "Você fará a entrega por conta própria. Atualize o status no card do pedido conforme avança."}
             </p>
 
-            <div className="bg-[#FFD1E7]/40 rounded-2xl p-3 space-y-2">
+            <div className="bg-primary/10 rounded-2xl p-3 space-y-2">
               {openEntrega?.cliente_nome && (
                 <p className="text-xs text-foreground/70">
                   Pedido de <span className="font-medium text-foreground">{openEntrega.cliente_nome}</span>
@@ -503,7 +503,7 @@ const LojistaPedidos = () => {
       </Dialog>
 
       <AlertDialog open={!!confirmDeleteId} onOpenChange={(o) => !o && setConfirmDeleteId(null)}>
-        <AlertDialogContent className="bg-white/90 backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-sm w-[calc(100%-2rem)]">
+        <AlertDialogContent className="bg-popover backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-sm w-[calc(100%-2rem)]">
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir pedido?</AlertDialogTitle>
             <AlertDialogDescription>

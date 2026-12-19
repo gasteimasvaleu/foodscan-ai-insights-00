@@ -33,18 +33,18 @@ const HEALTHKIT_DISMISSED_KEY = 'healthkit_prompt_dismissed';
 const HIDDEN_WORKOUTS_KEY = 'healthkit_hidden_workouts';
 
 const SOURCE_STYLES: Record<string, { color: string; bg: string; icon: typeof Smartphone }> = {
-  'Strava': { color: 'text-orange-600', bg: 'bg-orange-50', icon: Activity },
-  'Garmin Connect': { color: 'text-blue-600', bg: 'bg-blue-50', icon: Watch },
-  'Garmin': { color: 'text-blue-600', bg: 'bg-blue-50', icon: Watch },
-  'Nike Run Club': { color: 'text-green-600', bg: 'bg-green-50', icon: Activity },
-  'Apple Watch': { color: 'text-green-600', bg: 'bg-emerald-50', icon: Watch },
+  'Strava': { color: 'text-orange-300', bg: 'bg-orange-500/15', icon: Activity },
+  'Garmin Connect': { color: 'text-blue-300', bg: 'bg-blue-500/15', icon: Watch },
+  'Garmin': { color: 'text-blue-300', bg: 'bg-blue-500/15', icon: Watch },
+  'Nike Run Club': { color: 'text-volt', bg: 'bg-volt/15', icon: Activity },
+  'Apple Watch': { color: 'text-volt', bg: 'bg-volt/15', icon: Watch },
 };
 
 const getSourceStyle = (sourceName: string) => {
   for (const [key, style] of Object.entries(SOURCE_STYLES)) {
     if (sourceName.toLowerCase().includes(key.toLowerCase())) return style;
   }
-  return { color: 'text-[#FD46A1]', bg: 'bg-pink-50', icon: Smartphone };
+  return { color: 'text-[#FD46A1]', bg: 'bg-pink-500/15', icon: Smartphone };
 };
 
 const formatDuration = (minutes: number) => {
@@ -268,8 +268,8 @@ export default function AppleHealth() {
         <div className="container max-w-4xl mx-auto px-[13px] py-8 pt-[calc(env(safe-area-inset-top)+4rem)]">
           <div className="max-w-md mx-auto space-y-8">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
-              <p className="text-gray-600 mb-8">Você precisa estar logado para acessar esta página</p>
+              <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
+              <p className="text-muted-foreground mb-8">Você precisa estar logado para acessar esta página</p>
             </div>
             <AuthCard mode="login" />
           </div>
@@ -378,10 +378,10 @@ export default function AppleHealth() {
                   </div>
 
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 text-xs font-medium px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-1.5 bg-blue-500/15 dark:bg-blue-950/30 text-blue-300 dark:text-blue-400 text-xs font-medium px-2.5 py-1 rounded-full">
                       <Footprints className="w-3.5 h-3.5" /> {fmtSteps}
                     </div>
-                    <div className="flex items-center gap-1.5 bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 text-xs font-medium px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-1.5 bg-orange-500/15 dark:bg-orange-950/30 text-orange-300 dark:text-orange-400 text-xs font-medium px-2.5 py-1 rounded-full">
                       <Flame className="w-3.5 h-3.5" /> {totalCal.toLocaleString('pt-BR')} kcal
                     </div>
                   </div>
@@ -426,7 +426,7 @@ export default function AppleHealth() {
                         <Tooltip
                           cursor={{ fill: 'hsl(var(--muted) / 0.4)' }}
                           contentStyle={{
-                            background: 'rgba(255,255,255,0.85)',
+                            background: 'hsl(var(--popover))',
                             backdropFilter: 'blur(8px)',
                             border: '1px solid hsl(var(--border))',
                             borderRadius: 12,
@@ -503,7 +503,7 @@ export default function AppleHealth() {
                           }
                         }}
                       >
-                        <div className={`p-2 rounded-lg bg-white/70 shadow-sm`}>
+                        <div className={`p-2 rounded-lg bg-white/[0.07] shadow-sm`}>
                           <IconComponent className={`w-5 h-5 ${style.color}`} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -552,8 +552,8 @@ export default function AppleHealth() {
                 <AccordionItem value="strava" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-orange-600" />
-                      <span className="text-sm font-semibold text-orange-600">Strava</span>
+                      <Activity className="w-4 h-4 text-orange-300" />
+                      <span className="text-sm font-semibold text-orange-300">Strava</span>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
@@ -570,8 +570,8 @@ export default function AppleHealth() {
                 <AccordionItem value="garmin" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
-                      <Watch className="w-4 h-4 text-blue-600" />
-                      <span className="text-sm font-semibold text-blue-600">Garmin Connect</span>
+                      <Watch className="w-4 h-4 text-blue-300" />
+                      <span className="text-sm font-semibold text-blue-300">Garmin Connect</span>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
@@ -588,8 +588,8 @@ export default function AppleHealth() {
                 <AccordionItem value="nike" className="border rounded-full px-3 border-border/60 bg-background">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-green-600" />
-                      <span className="text-sm font-semibold text-green-600">Nike Run Club</span>
+                      <Activity className="w-4 h-4 text-volt" />
+                      <span className="text-sm font-semibold text-volt">Nike Run Club</span>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
@@ -615,7 +615,7 @@ export default function AppleHealth() {
                       <li>Toque em <strong>Acesso e Dispositivos</strong></li>
                       <li>Verifique que o app (Strava, Garmin, etc.) aparece com permissões <strong>ativas</strong></li>
                       <li className="flex items-start gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-volt mt-0.5 shrink-0" />
                         <span>Após um treino, volte aqui e toque em <strong>"Atualizar"</strong></span>
                       </li>
                     </ol>
@@ -625,7 +625,7 @@ export default function AppleHealth() {
             </div>
 
             <Dialog open={!!selectedWorkout} onOpenChange={(open) => !open && setSelectedWorkout(null)}>
-              <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-md flex-col rounded-2xl border-2 border-primary bg-white/70 shadow-xl backdrop-blur-md">
+              <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-md flex-col rounded-2xl border-2 border-primary bg-popover shadow-xl backdrop-blur-md">
                 {selectedWorkout && (
                   <>
                     <DialogHeader>

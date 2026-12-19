@@ -22,7 +22,7 @@ export function VenuePhotoHeader({
   const initial = name?.trim()?.[0]?.toUpperCase();
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm overflow-hidden">
+    <div className="bg-card rounded-3xl shadow-sm overflow-hidden">
       <input
         ref={fileRef}
         type="file"
@@ -35,7 +35,7 @@ export function VenuePhotoHeader({
         }}
       />
 
-      <div className="relative h-32 bg-gradient-to-br from-[#FD46A1] to-[#FFD1E7]">
+      <div className="relative h-32 bg-gradient-to-br from-[#FD46A1] to-primary/20">
         {photoUrl && (
           <img
             src={photoUrl}
@@ -58,7 +58,7 @@ export function VenuePhotoHeader({
       <div className="px-4 pb-4">
         <div className="flex items-end justify-between gap-3 -mt-16 relative z-10">
           <div className="relative">
-            <div className="w-28 h-28 rounded-full bg-[#FFD1E7] border-4 border-white flex items-center justify-center text-5xl shadow-md overflow-hidden">
+            <div className="w-28 h-28 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-5xl shadow-md overflow-hidden">
               {photoUrl ? (
                 <img src={photoUrl} alt="" className="w-full h-full object-cover" />
               ) : (
@@ -80,7 +80,7 @@ export function VenuePhotoHeader({
             </button>
           </div>
         </div>
-        <p className="text-xs text-gray-500 mt-3">
+        <p className="text-xs text-muted-foreground mt-3">
           Toque na câmera para {photoUrl ? "trocar" : "enviar"} a foto. JPG ou PNG, até 5 MB.
         </p>
       </div>

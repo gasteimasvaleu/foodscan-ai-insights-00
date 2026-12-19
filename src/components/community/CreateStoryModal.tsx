@@ -147,13 +147,13 @@ export function CreateStoryModal({ open, onOpenChange, userId, onCreated }: Prop
         onOpenChange(v);
       }}
     >
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary">
         <DialogHeader>
           <DialogTitle>Novo story</DialogTitle>
         </DialogHeader>
 
         {/* Mode toggle */}
-        <div className="flex gap-2 p-1 rounded-xl bg-white/50 border border-primary/20">
+        <div className="flex gap-2 p-1 rounded-xl bg-white/[0.07] border border-primary/20">
           <button
             type="button"
             onClick={() => switchMode("image")}

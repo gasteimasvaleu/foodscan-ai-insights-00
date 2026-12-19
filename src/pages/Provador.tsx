@@ -204,12 +204,12 @@ export default function Provador() {
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]">
         {/* Header */}
         <div className="mb-5 animate-fade-in">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Shirt className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Shirt className="size-[18px]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-lg font-bold text-primary leading-tight">Provador Virtual</h1>
+              <h1 className="text-lg font-semibold text-foreground leading-tight">Provador Virtual</h1>
             </div>
           </div>
         </div>
@@ -267,8 +267,8 @@ export default function Provador() {
 
         {resultUrl && (
           <div className="space-y-4 animate-fade-in">
-            <div className="rounded-3xl overflow-hidden bg-[#FFD1E7]/40 border border-primary/10 shadow-xl max-w-sm mx-auto">
-              <div className="aspect-square w-full bg-white">
+            <div className="rounded-3xl overflow-hidden bg-primary/10 border border-primary/10 shadow-xl max-w-sm mx-auto">
+              <div className="aspect-square w-full bg-card">
                 <img
                   src={resultUrl}
                   alt="Resultado do provador"

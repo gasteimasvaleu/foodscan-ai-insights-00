@@ -20,6 +20,7 @@ export const StepsSummaryCard = () => {
 
   return (
     <BentoCard
+      tone="lime"
       title="Passos"
       aside={connected ? `${Math.round(percentage)}%` : undefined}
       onClick={open}
@@ -32,7 +33,7 @@ export const StepsSummaryCard = () => {
     >
       <BentoValue>{connected ? (isLoading ? '…' : dailySteps.toLocaleString('pt-BR')) : '—'}</BentoValue>
       <BentoSupport>{connected ? `de ${STEP_GOAL.toLocaleString('pt-BR')} passos` : 'Não conectado'}</BentoSupport>
-      <BentoProgress value={percentage} label="Passos do dia" />
+      <BentoProgress value={percentage} label="Passos do dia" accent="volt" />
     </BentoCard>
   );
 };

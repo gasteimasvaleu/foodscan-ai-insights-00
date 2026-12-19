@@ -60,7 +60,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl max-h-[85vh] overflow-hidden [&>button:last-child]:hidden"
+        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/[0.07] backdrop-blur-md border-2 border-[#FD46A1] shadow-xl max-h-[85vh] overflow-hidden [&>button:last-child]:hidden"
       >
         <button
           type="button"
@@ -84,7 +84,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Tomate"
-              className="text-base bg-white"
+              className="text-base bg-card"
               maxLength={80}
             />
           </div>
@@ -97,13 +97,13 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
                 inputMode="decimal"
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="text-base bg-white"
+                className="text-base bg-card"
               />
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-sm text-foreground/70">Unidade</label>
               <Select value={unit} onValueChange={setUnit}>
-                <SelectTrigger className="text-base bg-white">
+                <SelectTrigger className="text-base bg-card">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -120,7 +120,7 @@ export const AddItemModal = ({ open, onOpenChange, onAdd }: AddItemModalProps) =
           <div className="flex flex-col gap-2">
             <label className="text-sm text-foreground/70">Categoria</label>
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger className="text-base bg-white">
+              <SelectTrigger className="text-base bg-card">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

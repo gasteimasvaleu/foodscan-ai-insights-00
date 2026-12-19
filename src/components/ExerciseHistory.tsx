@@ -81,10 +81,10 @@ export function ExerciseHistory() {
 
   const getIntensityColor = (intensity: string) => {
     switch (intensity) {
-      case 'Leve': return 'bg-pink-100 text-pink-800';
-      case 'Moderada': return 'bg-pink-100 text-pink-800';
-      case 'Intensa': return 'bg-pink-100 text-pink-800';
-      default: return 'bg-pink-100 text-pink-800';
+      case 'Leve': return 'bg-pink-500/15 text-pink-300';
+      case 'Moderada': return 'bg-pink-500/15 text-pink-300';
+      case 'Intensa': return 'bg-pink-500/15 text-pink-300';
+      default: return 'bg-pink-500/15 text-pink-300';
     }
   };
 
@@ -93,7 +93,7 @@ export function ExerciseHistory() {
       <Card className="bg-card backdrop-blur-sm rounded-3xl shadow-bento border border-white/20">
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-pink-500/10 text-pink-600">
+            <div className="p-2 rounded-full bg-pink-500/10 text-pink-300">
               <Clock className="h-5 w-5" />
             </div>
             Histórico de Exercícios
@@ -149,7 +149,7 @@ export function ExerciseHistory() {
           {exercises.map((exercise, index) => (
             <div 
               key={exercise.id} 
-              className="flex items-center justify-between p-4 border border-white/20 rounded-xl bg-[#F9FAFB] hover:bg-pink-50 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group animate-fade-in"
+              className="flex items-center justify-between p-4 border border-white/20 rounded-xl bg-white/[0.06] hover:bg-pink-500/15 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group animate-fade-in"
               style={{animationDelay: `${index * 0.1}s`}}
             >
               <div className="flex-1">
@@ -162,13 +162,13 @@ export function ExerciseHistory() {
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2 group-hover:text-foreground transition-colors">
                      <div className="p-1 rounded-full bg-pink-500/10">
-                       <Clock className="h-3 w-3 text-pink-500" />
+                       <Clock className="h-3 w-3 text-pink-400" />
                     </div>
                     <span className="font-medium">{exercise.duration_minutes} min</span>
                   </div>
                   <div className="flex items-center gap-2 group-hover:text-foreground transition-colors">
                      <div className="p-1 rounded-full bg-pink-500/10">
-                       <Flame className="h-3 w-3 text-pink-500" />
+                       <Flame className="h-3 w-3 text-pink-400" />
                     </div>
                     <span className="font-medium">{exercise.calories_burned} cal</span>
                   </div>

@@ -24,7 +24,7 @@ export function MFEntregaProgress({ status }: { status: Status }) {
     >
       <div className="relative">
         {/* Trilha */}
-        <div className="absolute top-3 left-3 right-3 h-1 rounded-full bg-[#FFD1E7]" />
+        <div className="absolute top-3 left-3 right-3 h-1 rounded-full bg-primary/15" />
         {/* Preenchimento */}
         <div
           className="absolute top-3 left-3 h-1 rounded-full bg-[#FD46A1] transition-all duration-500 ease-out"
@@ -47,7 +47,7 @@ export function MFEntregaProgress({ status }: { status: Status }) {
                     "w-6 h-6 rounded-full flex items-center justify-center text-[11px] border-2 transition-colors",
                     done || current
                       ? "bg-[#FD46A1] border-[#FD46A1] text-white"
-                      : "bg-white border-[#FD46A1]/30 text-foreground/40",
+                      : "bg-card border-[#FD46A1]/30 text-foreground/40",
                     current ? "animate-pulse" : "",
                   ].join(" ")}
                 >

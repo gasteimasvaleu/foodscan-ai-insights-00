@@ -36,9 +36,9 @@ export const DailyGoals = ({ goals, meals, hydrationTotals, onEditGoals, onOpenA
   const remaining = Math.max(goals.calories - combinedConsumed.calories, 0);
   const caloriePercent = goals.calories > 0 ? Math.min((combinedConsumed.calories / goals.calories) * 100, 100) : 0;
   const macros = [
-    { label: 'Carboidratos', shortLabel: 'Carbo', consumed: combinedConsumed.carbohydrates, goal: goals.carbohydrates, color: 'bg-amber-400' },
-    { label: 'Proteínas', shortLabel: 'Proteína', consumed: combinedConsumed.proteins, goal: goals.proteins, color: 'bg-primary' },
-    { label: 'Gorduras', shortLabel: 'Gordura', consumed: combinedConsumed.fats, goal: goals.fats, color: 'bg-blue-400' },
+    { label: 'Carboidratos', shortLabel: 'Carbo', consumed: combinedConsumed.carbohydrates, goal: goals.carbohydrates, color: 'bg-bento-on' },
+    { label: 'Proteínas', shortLabel: 'Proteína', consumed: combinedConsumed.proteins, goal: goals.proteins, color: 'bg-bento-on' },
+    { label: 'Gorduras', shortLabel: 'Gordura', consumed: combinedConsumed.fats, goal: goals.fats, color: 'bg-bento-on' },
   ];
 
   return (
@@ -63,7 +63,7 @@ export const DailyGoals = ({ goals, meals, hydrationTotals, onEditGoals, onOpenA
       </div>
 
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-bento-glass/15">
-        <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${caloriePercent}%` }} />
+        <div className="h-full rounded-full bg-volt transition-all duration-500" style={{ width: `${caloriePercent}%` }} />
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-3 border-t border-bento-glass/10 pt-3 max-[359px]:gap-2">
@@ -102,7 +102,7 @@ export const DailyGoals = ({ goals, meals, hydrationTotals, onEditGoals, onOpenA
             className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-bento-glass/15 px-2 text-[11px] font-semibold text-bento-on transition-transform active:scale-95"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Assistente de Metas
+            <span className="whitespace-nowrap">Assistente<span className="max-[359px]:hidden"> de Metas</span></span>
           </button>
         )}
       </div>

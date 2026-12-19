@@ -37,7 +37,7 @@ export const WidgetPromoModal = ({ shouldTrigger }: WidgetPromoModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) handleDismiss(); }}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
         <DialogHeader className="items-center text-center">
           <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2">
             <Smartphone className="h-8 w-8 text-primary" />

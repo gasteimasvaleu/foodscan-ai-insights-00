@@ -332,7 +332,7 @@ const DailyControl = () => {
           <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500 mx-auto"></div>
-              <p className="mt-4 text-gray-600">Carregando...</p>
+              <p className="mt-4 text-muted-foreground">Carregando...</p>
             </div>
           </div>
         </div>
@@ -345,10 +345,10 @@ const DailyControl = () => {
           <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <div className="max-w-md mx-auto space-y-8">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-gray-800 mb-4">
+                <h1 className="text-3xl font-bold text-foreground mb-4">
                   Acesso Restrito
                 </h1>
-                <p className="text-gray-600 mb-8">
+                <p className="text-muted-foreground mb-8">
                   Você precisa estar logado para acessar o controle diário.
                 </p>
               </div>
@@ -368,11 +368,11 @@ const DailyControl = () => {
           
           <div className="max-w-4xl mx-auto space-y-3">
             <div className="animate-fade-in">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/30 bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 px-4 py-3 shadow-lg backdrop-blur-xl">
-                <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2.5 shadow-lg">
-                  <BarChart3 className="h-5 w-5 text-primary-foreground" />
+              <div className="flex items-center gap-3 rounded-3xl glass-panel px-4 py-3">
+                <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+                  <BarChart3 className="size-[18px]" />
                 </div>
-                <h1 className="text-xl font-bold text-primary">Controle Diário</h1>
+                <h1 className="text-lg font-semibold text-foreground">Controle Diário</h1>
               </div>
             </div>
 

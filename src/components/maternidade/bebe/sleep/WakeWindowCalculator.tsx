@@ -50,14 +50,14 @@ export function WakeWindowCalculator() {
   const d = age ? DATA[age] : null;
 
   return (
-    <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+    <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
       <CardHeader className="pl-5 pb-2"><CardTitle className="text-base font-semibold">Janelas de vigília</CardTitle></CardHeader>
       <CardContent className="pl-5 space-y-4">
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-foreground/85">
           Quanto tempo seu bebê deve ficar acordado entre as sonecas.
         </p>
         <div className="space-y-2">
-          <Label className="text-sm text-gray-700">Idade do bebê</Label>
+          <Label className="text-sm text-foreground/85">Idade do bebê</Label>
           <SectionPicker
             title="Idade do bebê"
             placeholder="Selecione"
@@ -75,11 +75,11 @@ export function WakeWindowCalculator() {
               <Box label="Máxima" value={fmt(d.max)} />
               <Box label="Sonecas/dia" value={String(d.naps)} />
             </div>
-            <div className="bg-white/60 rounded-xl p-3 space-y-1">
-              <p className="text-sm text-gray-800">Dicas para {d.range}</p>
+            <div className="bg-white/[0.07] rounded-xl p-3 space-y-1">
+              <p className="text-sm text-foreground">Dicas para {d.range}</p>
               <ul className="space-y-1">
                 {d.tips.map((t, i) => (
-                  <li key={i} className="text-sm text-gray-700 flex gap-2">
+                  <li key={i} className="text-sm text-foreground/85 flex gap-2">
                     <span className="text-[#FD46A1]">•</span>
                     <span>{t}</span>
                   </li>
@@ -95,9 +95,9 @@ export function WakeWindowCalculator() {
 
 function Box({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-[#FFD1E7] rounded-xl px-2 py-3 text-center">
-      <p className="text-xs text-gray-600">{label}</p>
-      <p className="text-sm text-gray-900">{value}</p>
+    <div className="bg-primary/15 rounded-xl px-2 py-3 text-center">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-sm text-foreground">{value}</p>
     </div>
   );
 }

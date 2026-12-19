@@ -160,7 +160,7 @@ export default function WorkoutPlan() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)]">
+        <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)]">
           <div className="max-w-4xl mx-auto">Carregando...</div>
         </div>
       </>
@@ -170,16 +170,16 @@ export default function WorkoutPlan() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
+      <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="flex flex-col gap-4">
-            <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-              <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                <Dumbbell className="w-6 h-6 text-white" />
+            <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+              <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+                <Dumbbell className="size-[18px]" />
               </div>
-              <h1 className="text-xl font-bold text-[#FD46A1]">Ficha de Treino</h1>
+              <h1 className="text-lg font-semibold text-foreground">Ficha de Treino</h1>
             </div>
-            <Button className="w-full" onClick={() => navigate("/profile")}>
+            <Button variant="outline" className="w-full" onClick={() => navigate("/profile")}>
               Voltar
             </Button>
           </div>
@@ -195,7 +195,7 @@ export default function WorkoutPlan() {
 
             {DAYS.map((day) => (
               <TabsContent key={day.value} value={day.value}>
-                <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+                <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
                   <CardHeader className="pl-5">
                     <CardTitle>{day.label.toUpperCase()}</CardTitle>
                     <CardDescription>
@@ -206,14 +206,14 @@ export default function WorkoutPlan() {
                     {currentWorkout?.exercises.map((exercise, index) => (
                       <div
                         key={index}
-                        className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-4 space-y-3"
+                        className="rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-4 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-semibold text-sm">{exercise.name}</span>
                               {exercise.muscleGroup && (
-                                <Badge className="text-[10px] px-1.5 py-0 bg-[#FFD1E7]/60 text-[#FD46A1] border border-[#FD46A1]/20 hover:bg-[#FFD1E7]/60">
+                                <Badge className="text-[10px] px-1.5 py-0 bg-primary/10 text-[#FD46A1] border border-[#FD46A1]/20 hover:bg-primary/10">
                                   {exercise.muscleGroup}
                                 </Badge>
                               )}
@@ -228,7 +228,7 @@ export default function WorkoutPlan() {
                             variant="ghost"
                             size="icon"
                             onClick={() => deleteExercise(index)}
-                            className="shrink-0 h-8 w-8 text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+                            className="shrink-0 h-8 w-8 text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-primary/10"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>

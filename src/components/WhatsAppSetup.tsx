@@ -111,7 +111,7 @@ export const WhatsAppSetup = ({ userId }: { userId: string }) => {
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <MessageCircle className="h-6 w-6 text-green-600" />
+          <MessageCircle className="h-6 w-6 text-volt" />
           <CardTitle>Conectar WhatsApp</CardTitle>
         </div>
         <CardDescription>
@@ -132,7 +132,7 @@ export const WhatsAppSetup = ({ userId }: { userId: string }) => {
                 disabled={isConnected}
               />
               {isConnected ? (
-                <CheckCircle className="h-10 w-10 text-green-600" />
+                <CheckCircle className="h-10 w-10 text-volt" />
               ) : (
                 <XCircle className="h-10 w-10 text-muted-foreground" />
               )}

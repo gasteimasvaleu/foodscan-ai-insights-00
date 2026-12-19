@@ -38,7 +38,7 @@ export const ProductCarousel = ({
       </div>
 
       {products.length === 0 ? (
-        <div className="bg-white/60 rounded-2xl p-6 text-center">
+        <div className="bg-white/[0.07] rounded-2xl p-6 text-center">
           <p className="text-sm text-muted-foreground">{emptyMessage}</p>
         </div>
       ) : (

@@ -201,9 +201,9 @@ export default function ToAquiActivity() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7FAFB]">
+    <div className="min-h-screen flex flex-col bg-background">
       <div
-        className="flex items-center gap-3 px-4 py-3 border-b bg-white shadow-sm sticky top-0 z-20"
+        className="flex items-center gap-3 px-4 py-3 border-b bg-background/80 backdrop-blur-xl shadow-sm sticky top-0 z-20"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.75rem)" }}
       >
         <div className="bg-[#FD46A1] p-2 rounded-xl">
@@ -211,7 +211,7 @@ export default function ToAquiActivity() {
         </div>
         <div className="flex-1 min-w-0">
           <h1 className="text-base font-bold text-[#FD46A1] truncate">Minha atividade</h1>
-          <p className="text-xs text-gray-500 truncate">{venue?.name ?? "Venue"}</p>
+          <p className="text-xs text-muted-foreground truncate">{venue?.name ?? "Venue"}</p>
         </div>
         <Button
           variant="ghost"
@@ -223,7 +223,7 @@ export default function ToAquiActivity() {
         </Button>
       </div>
 
-      <div className="px-3 pt-3 pb-2 flex gap-2 overflow-x-auto shrink-0 bg-white border-b justify-center">
+      <div className="px-3 pt-3 pb-2 flex gap-2 overflow-x-auto shrink-0 bg-card border-b justify-center">
         {([
           { k: "all", l: "Tudo" },
           { k: "received", l: "Recebidas" },
@@ -236,7 +236,7 @@ export default function ToAquiActivity() {
             className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition border ${
               filter === f.k
                 ? "bg-[#FD46A1] text-white border-[#FD46A1]"
-                : "bg-white text-gray-600 border-gray-200"
+                : "bg-card text-muted-foreground border-white/10"
             }`}
           >
             {f.l}
@@ -250,7 +250,7 @@ export default function ToAquiActivity() {
             <Loader2 className="animate-spin text-[#FD46A1]" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center text-gray-500 py-16 px-6">
+          <div className="text-center text-muted-foreground py-16 px-6">
             <Activity size={40} className="mx-auto mb-2 opacity-40" />
             <p className="text-sm">Nenhuma interação por aqui ainda.</p>
             <p className="text-xs mt-1">Mande um sinal no chat para começar 💘</p>
@@ -269,9 +269,9 @@ export default function ToAquiActivity() {
             return (
               <div
                 key={r.id}
-                className="bg-[#FFD1E7] rounded-3xl p-3 flex items-center gap-3"
+                className="bg-primary/15 rounded-3xl p-3 flex items-center gap-3"
               >
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-10 h-10 rounded-full bg-card flex items-center justify-center overflow-hidden shrink-0">
                   {!isAnon && info?.avatar_url ? (
                     <img src={info.avatar_url} alt={name} className="w-full h-full object-cover" />
                   ) : (
@@ -281,10 +281,10 @@ export default function ToAquiActivity() {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900 truncate">
+                  <p className="text-sm text-foreground truncate">
                     <span className="font-medium">{meta.emoji} {meta.label}</span>
                   </p>
-                  <p className="text-xs text-gray-600 truncate">
+                  <p className="text-xs text-muted-foreground truncate">
                     {isSent ? `Você → ${name}` : `${name} → você`} · {timeAgo(r.created_at)}
                   </p>
                 </div>
@@ -315,13 +315,13 @@ export default function ToAquiActivity() {
                     )}
                   </Button>
                 ) : (
-                  <span className="text-[11px] text-gray-500 shrink-0 px-1">Aguardando</span>
+                  <span className="text-[11px] text-muted-foreground shrink-0 px-1">Aguardando</span>
                 )}
                 <button
                   type="button"
                   onClick={() => setConfirmHide(r)}
                   aria-label="Remover da lista"
-                  className="shrink-0 h-7 w-7 rounded-full flex items-center justify-center text-gray-400 hover:text-[#FD46A1] hover:bg-white/60 transition"
+                  className="shrink-0 h-7 w-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-[#FD46A1] hover:bg-white/[0.12] transition"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -332,7 +332,7 @@ export default function ToAquiActivity() {
       </div>
 
       <AlertDialog open={!!confirmHide} onOpenChange={(o) => !o && setConfirmHide(null)}>
-        <AlertDialogContent className="bg-white/70 backdrop-blur-md border-2 border-[#FD46A1]/40 rounded-3xl w-[calc(100%-2rem)] max-w-sm">
+        <AlertDialogContent className="bg-popover backdrop-blur-md border-2 border-[#FD46A1]/40 rounded-3xl w-[calc(100%-2rem)] max-w-sm">
           <AlertDialogHeader>
             <AlertDialogTitle>Remover essa interação?</AlertDialogTitle>
             <AlertDialogDescription>

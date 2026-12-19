@@ -111,24 +111,24 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
   return (
     <div className="space-y-4">
       {/* Intro */}
-      <Card className="border-none bg-[#FFD1E7]">
+      <Card className="border-none glass-panel">
         <CardContent className="pt-6">
-          <p className="text-base text-gray-700 leading-relaxed">{content.intro}</p>
+          <p className="text-base text-foreground/85 leading-relaxed">{content.intro}</p>
         </CardContent>
       </Card>
 
       {/* Checklist resumo do dia */}
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5 pb-2">
           <CardTitle className="text-base flex items-center justify-between font-semibold">
             <span>Como você está hoje?</span>
-            <Badge className="bg-[#FFD1E7] text-[#FD46A1] border-0">
+            <Badge className="bg-primary/15 text-[#FD46A1] border-0">
               {totalCount(todayEntry)} marcados
             </Badge>
           </CardTitle>
         </CardHeader>
         <CardContent className="pl-5">
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted-foreground">
             Marque os sintomas que está sentindo. Salvamos automaticamente para você acompanhar a evolução.
           </p>
         </CardContent>
@@ -136,13 +136,13 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
 
       {/* Banner de alerta */}
       {hasRedFlag && (
-        <Card className="border-2 border-red-300 bg-red-50">
+        <Card className="border-2 border-red-400/25 bg-red-500/15">
           <CardContent className="pt-5 space-y-3">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+              <AlertTriangle className="h-5 w-5 text-red-300 mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-red-700">Atenção: você marcou sinais de alerta</p>
-                <p className="text-xs text-red-600 mt-1">{content.redFlags.action}</p>
+                <p className="text-sm font-semibold text-red-300">Atenção: você marcou sinais de alerta</p>
+                <p className="text-xs text-red-300 mt-1">{content.redFlags.action}</p>
               </div>
             </div>
             <div className="flex gap-2">
@@ -151,7 +151,7 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
                   Fazer auto-avaliação
                 </Button>
               )}
-              <Button asChild variant="outline" size="sm" className="flex-1 border-red-300 text-red-700 hover:bg-red-100 rounded-xl">
+              <Button asChild variant="outline" size="sm" className="flex-1 border-red-400/25 text-red-300 hover:bg-red-500/15 rounded-xl">
                 <a href="tel:188"><Phone className="h-4 w-4 mr-1" />Ligar 188</a>
               </Button>
             </div>
@@ -165,12 +165,12 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
           const Icon = iconMap[cat.icon] || Heart;
           const selected = todayEntry[key];
           return (
-            <Card key={key} className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+            <Card key={key} className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
               <CardHeader className="pl-5 pb-2">
                 <CardTitle className="flex items-center justify-between text-base font-semibold">
                   <span>{cat.title}</span>
                   {selected.length > 0 && (
-                    <Badge className="bg-[#FFD1E7] text-[#FD46A1] border-0 text-xs">{selected.length}</Badge>
+                    <Badge className="bg-primary/15 text-[#FD46A1] border-0 text-xs">{selected.length}</Badge>
                   )}
                 </CardTitle>
               </CardHeader>
@@ -186,8 +186,8 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
                         onClick={() => toggle(key, item)}
                         className={`text-xs text-left px-3 py-1.5 rounded-lg border transition-all inline-flex items-center gap-1 ${
                           active
-                            ? 'bg-[#FFD1E7] border-[#FD46A1] text-[#FD46A1]'
-                            : 'bg-white border-pink-100 text-gray-700 hover:border-[#FD46A1]/50'
+                            ? 'bg-primary/15 border-[#FD46A1] text-[#FD46A1]'
+                            : 'bg-card border-pink-400/25 text-foreground/85 hover:border-[#FD46A1]/50'
                         }`}
                       >
                         {active && <Check className="h-3 w-3" />}
@@ -203,9 +203,9 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
       </div>
 
       {/* Sinais de alerta (chips separados) */}
-      <Card className="border-2 border-red-200 bg-red-50/60">
+      <Card className="border-2 border-red-400/25 bg-red-500/15">
         <CardHeader className="pb-2">
-          <CardTitle className="text-base text-red-700 font-semibold">{content.redFlags.title}</CardTitle>
+          <CardTitle className="text-base text-red-300 font-semibold">{content.redFlags.title}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2 justify-start">
@@ -219,8 +219,8 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
                   onClick={() => toggle('redFlags', item)}
                   className={`text-xs text-left px-3 py-1.5 rounded-lg border transition-all inline-flex items-center gap-1 ${
                     active
-                      ? 'bg-red-200 border-red-500 text-red-800'
-                      : 'bg-white border-red-200 text-red-700 hover:border-red-400'
+                      ? 'bg-red-500/15 border-red-500 text-red-300'
+                      : 'bg-card border-red-400/25 text-red-300 hover:border-red-400'
                   }`}
                 >
                   {active && <Check className="h-3 w-3" />}
@@ -238,13 +238,13 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
           <Check className="h-4 w-4 mr-2" />
           Salvar registro de hoje
         </Button>
-        <Button onClick={clearToday} variant="outline" className="border-pink-200 rounded-xl">
+        <Button onClick={clearToday} variant="outline" className="border-pink-400/25 rounded-xl">
           <Trash2 className="h-4 w-4" />
         </Button>
       </div>
 
       {/* Histórico 7 dias */}
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5 pb-2">
           <CardTitle className="text-base font-semibold">Últimos 7 dias</CardTitle>
         </CardHeader>
@@ -257,11 +257,11 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
                 <div
                   key={date}
                   className={`flex items-center justify-between p-2 rounded-xl border ${
-                    hasFlag ? 'bg-red-50 border-red-200' : total > 0 ? 'bg-[#FFD1E7]/50 border-pink-200' : 'bg-white border-pink-100'
+                    hasFlag ? 'bg-red-500/15 border-red-400/25' : total > 0 ? 'bg-primary/10 border-pink-400/25' : 'bg-card border-pink-400/25'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-700">
+                    <span className="text-sm text-foreground/85">
                       {new Date(date + 'T00:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })}
                     </span>
                     {date === today && (
@@ -269,8 +269,8 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    {hasFlag && <AlertTriangle className="h-4 w-4 text-red-600" />}
-                    <span className="text-xs text-gray-600">
+                    {hasFlag && <AlertTriangle className="h-4 w-4 text-red-300" />}
+                    <span className="text-xs text-muted-foreground">
                       {total === 0 ? 'sem registro' : `${total} sintoma${total > 1 ? 's' : ''}`}
                     </span>
                   </div>
@@ -282,7 +282,7 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
       </Card>
 
       {/* Timeline informativa */}
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5">
           <CardTitle className="text-base font-semibold">{content.timeline.title}</CardTitle>
         </CardHeader>
@@ -292,11 +292,11 @@ export function SymptomsSection({ content, onGoToEpds }: SymptomsSectionProps) {
               <div key={i} className="flex items-start gap-3">
                 <div className="flex flex-col items-center">
                   <div className="w-3 h-3 rounded-full bg-[#FD46A1]" />
-                  {i < content.timeline.items.length - 1 && <div className="w-0.5 h-12 bg-pink-200" />}
+                  {i < content.timeline.items.length - 1 && <div className="w-0.5 h-12 bg-pink-500/15" />}
                 </div>
                 <div className="pb-2">
-                  <Badge variant="secondary" className="mb-1 bg-[#FFD1E7] text-[#FD46A1]">{it.period}</Badge>
-                  <p className="text-sm text-gray-700">{it.description}</p>
+                  <Badge variant="secondary" className="mb-1 bg-primary/15 text-[#FD46A1]">{it.period}</Badge>
+                  <p className="text-sm text-foreground/85">{it.description}</p>
                 </div>
               </div>
             ))}

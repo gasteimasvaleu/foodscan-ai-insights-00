@@ -159,11 +159,11 @@ export default function QuizPlay() {
       <Navbar />
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-4">
         {/* Header card */}
-        <div className="w-full bg-[#FFD1E7] rounded-[32px] p-1 shadow-[0_20px_50px_rgba(253,70,161,0.15)]">
-          <div className="bg-white/40 rounded-[28px] p-5 flex flex-col gap-3 border border-white/50 backdrop-blur-sm">
+        <div className="w-full bg-primary/15 rounded-[32px] p-1 shadow-[0_20px_50px_rgba(253,70,161,0.15)]">
+          <div className="bg-white/[0.07] rounded-[28px] p-5 flex flex-col gap-3 border border-white/10 backdrop-blur-sm">
             <div className="flex justify-between items-start gap-2">
               {quizMeta?.theme && (
-                <span className="px-3 py-1 bg-white/90 text-[#FD46A1] text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm truncate max-w-[60%]">
+                <span className="px-3 py-1 bg-white/[0.07] text-[#FD46A1] text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm truncate max-w-[60%]">
                   {quizMeta.theme}
                 </span>
               )}
@@ -179,7 +179,7 @@ export default function QuizPlay() {
             )}
 
             <div className="space-y-2">
-              <Progress value={progress} className="h-2 bg-white/60 [&>div]:bg-[#FD46A1]" />
+              <Progress value={progress} className="h-2 bg-white/[0.07] [&>div]:bg-[#FD46A1]" />
               <div className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 text-[#FD46A1] font-semibold">
                   <Clock className="w-3.5 h-3.5" />
@@ -187,13 +187,13 @@ export default function QuizPlay() {
                 </span>
                 <span className="text-[#FD46A1]/60 font-medium">{Math.round(progress)}%</span>
               </div>
-              <Progress value={(timeLeft / timePerQ) * 100} className="h-1 bg-white/60 [&>div]:bg-[#FD46A1]" />
+              <Progress value={(timeLeft / timePerQ) * 100} className="h-1 bg-white/[0.07] [&>div]:bg-[#FD46A1]" />
             </div>
           </div>
         </div>
 
         {/* Question card */}
-        <Card className="bg-white rounded-[28px] border-0 shadow-sm">
+        <Card className="bg-card rounded-[28px] border-0 shadow-sm">
           <CardContent className="p-5">
             <div className="text-base mb-4">{q.prompt}</div>
             <div className="space-y-2">
@@ -208,8 +208,8 @@ export default function QuizPlay() {
                     disabled={!!feedback || submitting}
                     onClick={() => submit(i)}
                     className={`w-full justify-start text-left h-auto py-3 text-base whitespace-normal rounded-2xl ${
-                      isCorrect ? "bg-green-100 border-green-400" :
-                      isWrongChoice ? "bg-red-100 border-red-400" :
+                      isCorrect ? "bg-volt/15 border-green-400" :
+                      isWrongChoice ? "bg-red-500/15 border-red-400" :
                       isPicked ? "bg-[#FD46A1] text-white border-[#FD46A1] hover:bg-[#FD46A1]" : ""
                     }`}
                   >
@@ -220,7 +220,7 @@ export default function QuizPlay() {
             </div>
 
             {feedback && (
-              <div className="mt-4 p-3 rounded-2xl bg-[#FFD1E7]">
+              <div className="mt-4 p-3 rounded-2xl bg-primary/15">
                 <div className="text-base font-medium">
                   {feedback.is_correct ? `+${feedback.points_awarded} pontos` : "Resposta incorreta"}
                 </div>

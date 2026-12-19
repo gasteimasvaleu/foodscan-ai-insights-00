@@ -40,7 +40,7 @@ export const CreateListModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl [&>button:last-child]:hidden"
+        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/[0.07] backdrop-blur-md border-2 border-[#FD46A1] shadow-xl [&>button:last-child]:hidden"
       >
         <button
           type="button"
@@ -61,7 +61,7 @@ export const CreateListModal = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Compras da semana"
-              className="text-base bg-white"
+              className="text-base bg-card"
               maxLength={60}
             />
           </div>

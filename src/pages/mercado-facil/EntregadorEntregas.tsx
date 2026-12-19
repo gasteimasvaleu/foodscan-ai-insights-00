@@ -49,17 +49,17 @@ const EntregadorEntregas = () => {
       <MFHeader title="Minhas Entregas" backTo="/mercado-facil/entregador" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
         <section>
-          <div className="bg-[#FFD1E7] rounded-2xl px-3 py-2 mb-2">
+          <div className="bg-primary/15 rounded-2xl px-3 py-2 mb-2">
             <h3 className="text-base text-[#FD46A1]">Em andamento</h3>
           </div>
           {ativas.length === 0 ? (
-            <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
               Você não tem entregas em andamento.
             </div>
           ) : (
             <div className="space-y-3">
               {ativas.map((e) => (
-                <div key={e.id} className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
+                <div key={e.id} className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="text-sm flex-1 pr-2">{e.endereco_entrega}</p>
                     <span className="text-[#FD46A1] font-bold whitespace-nowrap">{e.taxa_centavos > 0 ? formatBRL(e.taxa_centavos) : "A combinar"}</span>
@@ -109,16 +109,16 @@ const EntregadorEntregas = () => {
 
         {entregador.status === "aprovado" && entregador.disponivel && (
           <section>
-            <div className="bg-[#FFD1E7] rounded-2xl px-3 py-2 mb-2 flex items-center gap-2">
+            <div className="bg-primary/15 rounded-2xl px-3 py-2 mb-2 flex items-center gap-2">
               <h3 className="text-base text-[#FD46A1]">Disponíveis para aceitar</h3>
               {disponiveis.length > 0 && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-white/70 text-[#FD46A1]">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.07] text-[#FD46A1]">
                   {disponiveis.length}
                 </span>
               )}
             </div>
             {disponiveis.length === 0 ? (
-              <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+              <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
                 Nenhuma entrega disponível agora. Assim que aparecer, ela cai aqui.
               </div>
             ) : (
@@ -128,12 +128,12 @@ const EntregadorEntregas = () => {
                   return (
                     <div
                       key={e.id}
-                      className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3 transition-shadow hover:shadow-md"
+                      className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3 transition-shadow hover:shadow-md"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2 flex-wrap">
                           {isNova && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FFD1E7] text-[#FD46A1] flex items-center gap-1">
+                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/15 text-[#FD46A1] flex items-center gap-1">
                               <Sparkles size={10} /> Nova
                             </span>
                           )}

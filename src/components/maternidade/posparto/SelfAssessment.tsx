@@ -91,22 +91,22 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
   };
 
   const colors = {
-    low: { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-700', icon: CheckCircle },
-    moderate: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700', icon: AlertCircle },
-    high: { bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-700', icon: AlertTriangle },
+    low: { bg: 'bg-volt/15', border: 'border-volt/30', text: 'text-volt', icon: CheckCircle },
+    moderate: { bg: 'bg-amber-500/15', border: 'border-amber-400/25', text: 'text-amber-300', icon: AlertCircle },
+    high: { bg: 'bg-red-500/15', border: 'border-red-400/25', text: 'text-red-300', icon: AlertTriangle },
   } as const;
 
   if (state === 'intro') {
     return (
       <div className="space-y-4">
-        <Card className="border-none bg-[#FFD1E7]">
+        <Card className="border-none glass-panel">
           <CardHeader>
             <CardTitle className="text-base font-semibold">{content.title}</CardTitle>
-            <CardDescription className="text-sm text-gray-700">{content.intro}</CardDescription>
+            <CardDescription className="text-sm text-foreground/85">{content.intro}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <p className="text-sm text-amber-700 flex items-start gap-2">
+            <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/25">
+              <p className="text-sm text-amber-300 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />{content.disclaimer}
               </p>
             </div>
@@ -117,7 +117,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
         </Card>
 
         {history.length > 0 && (
-          <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+          <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
             <CardHeader className="pl-5">
               <CardTitle className="text-base font-semibold">Histórico</CardTitle>
             </CardHeader>
@@ -130,7 +130,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
                     <div key={i} className={`flex items-center justify-between p-2 rounded-xl border ${c.bg} ${c.border}`}>
                       <div className="flex items-center gap-2">
                         <Icon className={`h-4 w-4 ${c.text}`} />
-                        <span className="text-sm text-gray-700">
+                        <span className="text-sm text-foreground/85">
                           {new Date(h.date).toLocaleDateString('pt-BR')}
                         </span>
                       </div>
@@ -153,11 +153,11 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
     const progress = ((currentQuestion + 1) / content.questions.length) * 100;
     return (
       <div className="space-y-4">
-        <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+        <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
           <CardHeader className="pl-5 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="outline">{currentQuestion + 1} / {content.questions.length}</Badge>
-              <span className="text-sm text-gray-600">{Math.round(progress)}%</span>
+              <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
             </div>
             <Progress value={progress} className="h-2" />
             <CardTitle className="text-base leading-relaxed font-semibold">{q.question}</CardTitle>
@@ -171,7 +171,7 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
               {q.options.map((opt, i) => (
                 <div
                   key={i}
-                  className={`flex items-center space-x-3 p-3 rounded-xl border cursor-pointer transition-colors ${currentAnswer === opt.score ? 'border-[#FD46A1] bg-[#FFD1E7]' : 'border-pink-100 hover:border-[#FD46A1]/50'}`}
+                  className={`flex items-center space-x-3 p-3 rounded-xl border cursor-pointer transition-colors ${currentAnswer === opt.score ? 'border-[#FD46A1] bg-primary/15' : 'border-pink-400/25 hover:border-[#FD46A1]/50'}`}
                   onClick={() => setCurrentAnswer(opt.score)}
                 >
                   <RadioGroupItem value={opt.score.toString()} id={`opt-${i}`} />
@@ -210,21 +210,21 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
           <CardTitle className={`text-base ${c.text}`}>{r.title}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <p className="text-sm text-gray-700">{r.description}</p>
-          <div className="p-3 rounded-xl bg-white/70 border">
+          <p className="text-sm text-foreground/85">{r.description}</p>
+          <div className="p-3 rounded-xl bg-white/[0.07] border">
             <p className="text-sm font-medium">{r.recommendation}</p>
           </div>
         </CardContent>
       </Card>
 
       {level === 'high' && (
-        <Card className="border-2 border-red-300 bg-red-50">
+        <Card className="border-2 border-red-400/25 bg-red-500/15">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-6 w-6 text-red-600" />
+              <AlertTriangle className="h-6 w-6 text-red-300" />
               <div>
-                <p className="text-sm font-semibold text-red-700">{emergencyContent.title}</p>
-                <p className="text-xs text-red-600">{emergencyContent.cvv}</p>
+                <p className="text-sm font-semibold text-red-300">{emergencyContent.title}</p>
+                <p className="text-xs text-red-300">{emergencyContent.cvv}</p>
               </div>
             </div>
           </CardContent>
@@ -248,9 +248,9 @@ export function SelfAssessment({ content, emergencyContent }: SelfAssessmentProp
         </Button>
       </div>
 
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardContent className="pl-5 pt-6">
-          <p className="text-xs text-gray-600 flex items-start gap-2">
+          <p className="text-xs text-muted-foreground flex items-start gap-2">
             <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />{content.disclaimer}
           </p>
         </CardContent>

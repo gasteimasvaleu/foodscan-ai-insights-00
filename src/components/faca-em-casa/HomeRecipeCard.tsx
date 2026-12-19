@@ -14,7 +14,7 @@ interface Props {
 }
 
 const Section = ({ title, children, icon }: { title: string; children: React.ReactNode; icon?: React.ReactNode }) => (
-  <div className="bg-white/80 rounded-2xl p-4 shadow border border-primary/10">
+  <div className="bg-white/[0.07] rounded-2xl p-4 shadow border border-primary/10">
     <h4 className="font-bold text-foreground mb-2 flex items-center gap-2">
       {icon}
       {title}
@@ -92,17 +92,17 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
         <h2 className="text-base font-semibold text-foreground mb-1">{recipe.nome}</h2>
         <p className="text-sm text-muted-foreground mb-4">{recipe.descricao}</p>
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="bg-white/70 rounded-2xl py-2 px-1">
+          <div className="bg-white/[0.07] rounded-2xl py-2 px-1">
             <Clock className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Tempo</p>
             <p className="text-xs font-bold">{recipe.tempoPreparo}</p>
           </div>
-          <div className="bg-white/70 rounded-2xl py-2 px-1">
+          <div className="bg-white/[0.07] rounded-2xl py-2 px-1">
             <ChefHat className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Dificuldade</p>
             <p className="text-xs font-bold">{recipe.dificuldade}</p>
           </div>
-          <div className="bg-white/70 rounded-2xl py-2 px-1">
+          <div className="bg-white/[0.07] rounded-2xl py-2 px-1">
             <Users className="w-4 h-4 mx-auto mb-1 text-primary" />
             <p className="text-[10px] text-muted-foreground">Porções</p>
             <p className="text-xs font-bold">{recipe.porcoes}</p>
@@ -180,7 +180,7 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
               {comp!.original?.gorduras && <p>🧈 {comp!.original.gorduras}</p>}
             </div>
             <div className="bg-emerald-500/10 rounded-lg p-2">
-              <p className="font-bold text-emerald-600 mb-1">Caseiro</p>
+              <p className="font-bold text-volt mb-1">Caseiro</p>
               <p>🔥 {comp!.caseiro?.calorias ?? "—"}</p>
               <p>💪 {comp!.caseiro?.proteinas ?? "—"}</p>
               <p>🍞 {comp!.caseiro?.carboidratos ?? "—"}</p>
@@ -201,7 +201,7 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
             ))}
           </ul>
           {versao?.economiaEstimada && (
-            <p className="text-xs text-emerald-700 bg-emerald-50 rounded-lg p-2 font-medium">
+            <p className="text-xs text-volt bg-volt/15 rounded-lg p-2 font-medium">
               💰 {versao.economiaEstimada}
             </p>
           )}
@@ -244,7 +244,7 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
       </Button>
 
       <Drawer open={showAddDrawer} onOpenChange={setShowAddDrawer}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
           <DrawerHeader>
             <DrawerTitle className="text-foreground">Adicionar ao Controle Diário</DrawerTitle>
           </DrawerHeader>
@@ -253,19 +253,19 @@ export const HomeRecipeCard = ({ recipe }: Props) => {
               <p className="text-sm font-semibold text-foreground">{recipe.nome}</p>
               <p className="text-xs text-muted-foreground mb-2">Valores por 1 porção</p>
               <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                <div className="bg-white/70 rounded-lg py-1">
+                <div className="bg-white/[0.07] rounded-lg py-1">
                   <p className="text-muted-foreground">Kcal</p>
                   <p className="font-bold">{perPortion.calories}</p>
                 </div>
-                <div className="bg-white/70 rounded-lg py-1">
+                <div className="bg-white/[0.07] rounded-lg py-1">
                   <p className="text-muted-foreground">Prot</p>
                   <p className="font-bold">{perPortion.proteins}g</p>
                 </div>
-                <div className="bg-white/70 rounded-lg py-1">
+                <div className="bg-white/[0.07] rounded-lg py-1">
                   <p className="text-muted-foreground">Carb</p>
                   <p className="font-bold">{perPortion.carbohydrates}g</p>
                 </div>
-                <div className="bg-white/70 rounded-lg py-1">
+                <div className="bg-white/[0.07] rounded-lg py-1">
                   <p className="text-muted-foreground">Gord</p>
                   <p className="font-bold">{perPortion.fats}g</p>
                 </div>

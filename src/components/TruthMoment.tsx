@@ -11,17 +11,17 @@ interface TruthMomentProps {
 
 export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoading }) => {
   const getScoreIcon = () => {
-    if (score >= 8) return <Trophy className="w-8 h-8 text-yellow-500" />;
-    if (score >= 6) return <Star className="w-8 h-8 text-blue-500" />;
-    if (score >= 4) return <Zap className="w-8 h-8 text-orange-500" />;
-    return <Frown className="w-8 h-8 text-red-500" />;
+    if (score >= 8) return <Trophy className="w-8 h-8 text-yellow-400" />;
+    if (score >= 6) return <Star className="w-8 h-8 text-blue-400" />;
+    if (score >= 4) return <Zap className="w-8 h-8 text-orange-400" />;
+    return <Frown className="w-8 h-8 text-red-400" />;
   };
 
   const getScoreColor = () => {
-    if (score >= 8) return 'text-yellow-600 bg-yellow-100';
-    if (score >= 6) return 'text-blue-600 bg-blue-100';
-    if (score >= 4) return 'text-orange-600 bg-orange-100';
-    return 'text-red-600 bg-red-100';
+    if (score >= 8) return 'text-yellow-300 bg-yellow-500/15';
+    if (score >= 6) return 'text-blue-300 bg-blue-500/15';
+    if (score >= 4) return 'text-orange-300 bg-orange-500/15';
+    return 'text-red-300 bg-red-500/15';
   };
 
   const getTitle = () => {
@@ -34,10 +34,10 @@ export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoa
 
   if (isLoading) {
     return (
-      <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20 mt-6">
+      <div className="glass-panel rounded-3xl p-4 mt-6">
         <div className="text-center py-8">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto mb-4"></div>
-          <p className="text-gray-600">Analisando seu desempenho... 🤔</p>
+          <p className="text-muted-foreground">Analisando seu desempenho... 🤔</p>
         </div>
       </div>
     );
@@ -46,20 +46,20 @@ export const TruthMoment: React.FC<TruthMomentProps> = ({ score, feedback, isLoa
   if (!feedback) return null;
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20 mt-6 animate-scale-in">
+    <div className="glass-panel rounded-3xl p-4 mt-6 animate-scale-in">
       <div className="text-center mb-6 animate-fade-in">
         <div className="flex justify-center mb-4 transform transition-transform duration-300 hover:scale-110">
           {getScoreIcon()}
         </div>
-        <h3 className="text-3xl font-bold text-gray-800 mb-3">{getTitle()}</h3>
+        <h3 className="text-3xl font-bold text-foreground mb-3">{getTitle()}</h3>
         <div className={`inline-flex items-center px-6 py-3 rounded-full ${getScoreColor()} shadow-lg transform transition-transform duration-200 hover:scale-105`}>
           <span className="text-3xl font-bold">Nota: {score}/10</span>
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 shadow-inner">
+      <div className="bg-gradient-to-br from-white/[0.06] to-white/[0.06] rounded-2xl p-6 shadow-inner">
         <div className="prose prose-gray max-w-none">
-          <p className="text-gray-800 leading-relaxed whitespace-pre-wrap text-lg font-medium">
+          <p className="text-foreground leading-relaxed whitespace-pre-wrap text-lg font-medium">
             {feedback}
           </p>
         </div>

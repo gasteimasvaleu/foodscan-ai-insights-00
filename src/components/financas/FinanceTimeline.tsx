@@ -31,7 +31,7 @@ export function FinanceTimeline({
 }: Props) {
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl bg-[#FFD1E7]/30 border border-[#FFD1E7] p-8 text-center">
+      <div className="rounded-3xl bg-primary/10 border border-white/10 p-8 text-center">
         <p className="text-sm text-muted-foreground">{emptyLabel}</p>
       </div>
     );
@@ -48,11 +48,11 @@ export function FinanceTimeline({
       <ul className="space-y-3">
         {items.map((tx) => {
           const isReceita = tx.kind === "receita";
-          const nodeColor = isReceita ? "bg-emerald-500" : "bg-[#FD46A1]";
+          const nodeColor = isReceita ? "bg-volt" : "bg-[#FD46A1]";
           const glow = isReceita
             ? "shadow-[0_0_12px_rgba(16,185,129,0.6)]"
             : "shadow-[0_0_12px_rgba(253,70,161,0.6)]";
-          const valueColor = isReceita ? "text-emerald-600" : "text-[#FD46A1]";
+          const valueColor = isReceita ? "text-volt" : "text-[#FD46A1]";
 
           const clickable = !!onItemClick;
 
@@ -83,8 +83,8 @@ export function FinanceTimeline({
                     : undefined
                 }
                 className={cn(
-                  "rounded-2xl bg-white/70 backdrop-blur-md border border-white/60 shadow-sm p-3 flex items-center gap-3 transition",
-                  clickable && "cursor-pointer hover:bg-white/90 hover:shadow-md active:scale-[0.99]"
+                  "rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/10 shadow-sm p-3 flex items-center gap-3 transition",
+                  clickable && "cursor-pointer hover:bg-white/[0.12] hover:shadow-md active:scale-[0.99]"
                 )}
               >
                 {tx.receipt_url && (
@@ -92,7 +92,7 @@ export function FinanceTimeline({
                     src={tx.receipt_url}
                     alt="Comprovante"
                     loading="lazy"
-                    className="w-10 h-10 rounded-lg object-cover border border-[#FFD1E7] shrink-0"
+                    className="w-10 h-10 rounded-lg object-cover border border-white/10 shrink-0"
                   />
                 )}
                 <div className="flex-1 min-w-0">
@@ -131,7 +131,7 @@ export function FinanceTimeline({
                         className="h-8 w-8"
                         onClick={() => onDelete(tx)}
                       >
-                        <Trash2 className="h-4 w-4 text-red-500" />
+                        <Trash2 className="h-4 w-4 text-red-400" />
                       </Button>
                     )}
                   </div>

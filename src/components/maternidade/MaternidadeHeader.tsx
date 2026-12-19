@@ -3,11 +3,11 @@ import { Baby } from 'lucide-react';
 export const MaternidadeHeader = () => {
   return (
     <div className="mb-2 animate-fade-in">
-      <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-        <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-          <Baby className="w-6 h-6 text-white" />
+      <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+        <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+          <Baby className="size-[18px]" />
         </div>
-        <h1 className="text-lg font-bold text-[#FD46A1]">Maternidade</h1>
+        <h1 className="text-lg font-semibold text-foreground">Maternidade</h1>
       </div>
     </div>
   );

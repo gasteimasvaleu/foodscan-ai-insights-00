@@ -24,20 +24,20 @@ export const ApiKeyForm: React.FC<ApiKeyFormProps> = ({ onApiKeyUpdated }) => {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-muted-foreground mb-4">
           Clique no botão abaixo para configurar sua API key da OpenAI de forma segura:
         </p>
         
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
-          <p className="text-sm text-blue-700 mb-2">
+        <div className="bg-blue-500/15 border border-blue-400/25 rounded-lg p-4 text-center">
+          <p className="text-sm text-blue-300 mb-2">
             Para configurar a API Key, acesse o painel do Supabase e adicione a variável <code>OPENAI_API_KEY</code> nas configurações de secrets.
           </p>
-          <p className="text-xs text-blue-600">
+          <p className="text-xs text-blue-300">
             Após configurar, todas as funções passarão a usar a nova chave automaticamente.
           </p>
         </div>
         
-        <div className="mt-4 text-xs text-gray-500">
+        <div className="mt-4 text-xs text-muted-foreground">
           <p>✅ Totalmente seguro - a chave fica protegida no Supabase</p>
           <p>✅ Usado por todas as Edge Functions automaticamente</p>
           <p>✅ Nunca exposta no frontend</p>

@@ -64,7 +64,7 @@ const Loja = () => {
           <p className="text-sm text-foreground/60">Loja não encontrada.</p>
         ) : (
           <>
-            <div className="bg-white border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-sm">
+            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-sm">
               <div className="relative h-28 bg-gradient-to-r from-[#FD46A1] to-[#FF8FC4] overflow-hidden">
                 {(loja.banner_url || loja.foto_url) && (
                   <img
@@ -75,7 +75,7 @@ const Loja = () => {
                 )}
               </div>
               <div className="px-4 pb-4 -mt-12 relative z-10">
-                <div className="w-24 h-24 rounded-full border-4 border-white bg-[#FFD1E7] overflow-hidden shadow-md">
+                <div className="w-24 h-24 rounded-full border-4 border-popover bg-secondary overflow-hidden shadow-md">
                   {loja.foto_url ? (
                     <img src={loja.foto_url} alt={loja.nome} className="w-full h-full object-cover" />
                   ) : (
@@ -92,17 +92,17 @@ const Loja = () => {
                   </p>
                 )}
                 <div className="grid grid-cols-3 gap-3 mt-4">
-                  <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                  <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                     <span className="text-lg font-bold text-foreground">{produtos.length}</span>
                     <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">PRODUTOS</span>
                   </div>
-                  <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                  <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                     <span className="text-lg font-bold text-foreground">
                       {new Set(produtos.map((p) => p.categoria_id).filter(Boolean)).size}
                     </span>
                     <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">CATEGORIAS</span>
                   </div>
-                  <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                  <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                     <span className="text-lg font-bold text-foreground">
                       {produtos.filter((p) => p.preco_promo_centavos).length}
                     </span>
@@ -112,7 +112,7 @@ const Loja = () => {
               </div>
             </div>
 
-            <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-3 flex items-center gap-2">
+            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-3 flex items-center gap-2">
               <Search className="w-5 h-5 text-[#FD46A1] shrink-0 ml-1" />
               <input
                 type="text"
@@ -124,7 +124,7 @@ const Loja = () => {
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="w-7 h-7 rounded-full bg-[#FFD1E7] flex items-center justify-center text-[#FD46A1] shrink-0"
+                  className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center text-[#FD46A1] shrink-0"
                   aria-label="Limpar busca"
                 >
                   <X className="w-4 h-4" />

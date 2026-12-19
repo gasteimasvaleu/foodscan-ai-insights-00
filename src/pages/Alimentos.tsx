@@ -102,11 +102,11 @@ const Alimentos = () => {
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)]">
         {/* Header */}
         <div className="mb-4">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Apple className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Apple className="size-[18px]" />
             </div>
-            <h1 className="text-lg font-bold text-primary">Alimentos brasileiros</h1>
+            <h1 className="text-lg font-semibold text-foreground">Alimentos brasileiros</h1>
           </div>
         </div>
 
@@ -125,7 +125,7 @@ const Alimentos = () => {
           <button
             type="button"
             onClick={() => setIsCategoryDrawerOpen(true)}
-            className="w-full bg-[#FFD1E7] rounded-full px-4 py-2.5 flex items-center justify-between text-sm text-foreground"
+            className="w-full bg-primary/15 rounded-full px-4 py-2.5 flex items-center justify-between text-sm text-foreground"
           >
             <span className="truncate">
               Categoria: {FOOD_CATEGORIES.find(c => c.value === category)?.label ?? "Todas"}
@@ -148,14 +148,14 @@ const Alimentos = () => {
             {foods.map(f => (
               <Card
                 key={f.id}
-                className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] p-3 pl-5 flex items-center gap-3 cursor-pointer hover:bg-white transition-colors before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]"
+                className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] p-3 pl-5 flex items-center gap-3 cursor-pointer hover:bg-white/[0.12] transition-colors before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]"
                 onClick={() => openFood(f)}
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <p className="text-base text-foreground truncate">{f.name}</p>
                     {f.source === "community" && (
-                      <span className="flex-shrink-0 text-[10px] uppercase tracking-wide font-semibold text-[#FD46A1] bg-white/70 rounded-full px-2 py-0.5 border border-white">
+                      <span className="flex-shrink-0 text-[10px] uppercase tracking-wide font-semibold text-[#FD46A1] bg-white/[0.07] rounded-full px-2 py-0.5 border border-white/10">
                         Comunidade
                       </span>
                     )}
@@ -178,7 +178,7 @@ const Alimentos = () => {
 
       {/* Dialog de detalhes */}
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-sm mx-auto rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-sm mx-auto rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold pr-8">{selected?.name}</DialogTitle>
             <DialogClose className="absolute right-3 top-3 rounded-full bg-[#FD46A1] text-white p-1.5 hover:bg-[#FD46A1]/90">
@@ -201,19 +201,19 @@ const Alimentos = () => {
                 </p>
               </div>
               <div className="grid grid-cols-4 gap-2 text-center">
-                <div className="bg-[#FFD1E7] rounded-2xl p-2">
+                <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">kcal</p>
                   <p className="text-base text-foreground">{macros.kcal}</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl p-2">
+                <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">P</p>
                   <p className="text-base text-foreground">{macros.p}g</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl p-2">
+                <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">C</p>
                   <p className="text-base text-foreground">{macros.c}g</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl p-2">
+                <div className="bg-primary/15 rounded-2xl p-2">
                   <p className="text-xs text-muted-foreground">G</p>
                   <p className="text-base text-foreground">{macros.f}g</p>
                 </div>
@@ -233,7 +233,7 @@ const Alimentos = () => {
 
       {/* Drawer Categoria */}
       <Drawer open={isCategoryDrawerOpen} onOpenChange={setIsCategoryDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
           <DrawerHeader className="px-0 pt-3 pb-2 text-center">
             <DrawerTitle className="text-base font-semibold">Escolha a categoria</DrawerTitle>
           </DrawerHeader>
@@ -249,7 +249,7 @@ const Alimentos = () => {
                 className={`w-full rounded-2xl px-4 py-3 text-sm text-left transition-colors ${
                   category === c.value
                     ? "bg-[#FD46A1] text-white"
-                    : "bg-[#FFD1E7] text-foreground"
+                    : "bg-primary/15 text-foreground"
                 }`}
               >
                 {c.label}

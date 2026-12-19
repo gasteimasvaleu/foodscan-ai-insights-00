@@ -135,6 +135,7 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
     return (
       <BentoCard
         size="wide"
+        tone="graph"
         title="Balanço calórico"
         aside="7 dias"
         onClick={() => navigate('/graficos-progresso')}
@@ -149,12 +150,12 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
             <BentoSupport>
               {!hasAnyActivity ? 'Sem registros ainda' : totalBalance === 0 ? 'Equilibrado' : isDeficit ? 'Déficit na semana' : 'Superávit na semana'}
             </BentoSupport>
-            <p className="mt-2 flex items-center gap-3 text-[11px] leading-4 text-muted-foreground">
+            <p className="mt-2.5 flex items-center gap-3 text-[11px] leading-4 text-bento-on/75">
               <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Consumo</span>
-              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-primary/30" />Gasto</span>
+              <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-volt" />Gasto</span>
             </p>
           </div>
-          <div className="h-[76px] min-w-0 flex-1">
+          <div className="h-[96px] min-w-0 flex-1">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 2, right: 0, left: 0, bottom: 0 }} barCategoryGap="22%" barGap={1}>
                 <XAxis
@@ -163,11 +164,11 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
                   tickLine={false}
                   height={16}
                   tickFormatter={(d: string) => d.charAt(0)}
-                  tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                  tick={{ fontSize: 10, fill: 'hsl(var(--bento-on-color) / 0.7)' }}
                   interval={0}
                 />
-                <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={[2, 2, 0, 0]} />
-                <Bar dataKey="burned" fill="hsl(var(--primary) / 0.3)" radius={[2, 2, 0, 0]} />
+                <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={4} />
+                <Bar dataKey="burned" fill="hsl(var(--volt))" radius={4} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -180,7 +181,7 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
       <button
         onClick={() => navigate('/graficos-progresso')}
         className={cn(
-          'relative bg-gradient-to-b from-[#FFD1E7] to-white border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl',
+          'relative bg-gradient-to-b from-primary/20 to-white/[0.04] border border-[#FD46A1]/40 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl',
           'text-left active:scale-[0.98] transition-all'
         )}
       >

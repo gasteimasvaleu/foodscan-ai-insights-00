@@ -89,19 +89,19 @@ const Auth = () => {
 
       <div className="pt-32 pb-12 px-4">
         <div className="container mx-auto max-w-md">
-          <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl shadow-xl border border-white/20">
+          <Card className="glass-panel rounded-3xl">
             <CardHeader className="text-center">
               {!registered ? (
                 <>
                   {token && (
                     <div className="flex flex-col items-center gap-2 mb-2">
-                      <Crown className="w-10 h-10 text-yellow-500 drop-shadow-lg" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full">
+                      <Crown className="w-10 h-10 text-yellow-400 drop-shadow-lg" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-yellow-300 bg-yellow-500/15 px-3 py-1 rounded-full">
                         Acesso VIP
                       </span>
                     </div>
                   )}
-                  <CardTitle className="text-2xl font-bold text-primary-600">
+                  <CardTitle className="text-2xl font-bold text-primary">
                     {token ? 'Você recebeu um Acesso VIP!' : 'Crie sua conta'}
                   </CardTitle>
                   {token && (
@@ -112,8 +112,8 @@ const Auth = () => {
                 </>
               ) : (
                 <div className="flex flex-col items-center gap-3">
-                  <CheckCircle2 className="w-14 h-14 text-green-500" />
-                  <CardTitle className="text-2xl font-bold text-primary-600">
+                  <CheckCircle2 className="w-14 h-14 text-volt" />
+                  <CardTitle className="text-2xl font-bold text-primary">
                     Cadastro realizado!
                   </CardTitle>
                 </div>

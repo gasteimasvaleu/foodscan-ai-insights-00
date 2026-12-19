@@ -355,7 +355,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </form>
 
         <Drawer open={isActivityDrawerOpen} onOpenChange={handleActivityDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Tipo de Atividade</DrawerTitle>
             </DrawerHeader>
@@ -391,7 +391,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isDurationDrawerOpen} onOpenChange={handleDurationDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Duração (minutos)</DrawerTitle>
             </DrawerHeader>
@@ -427,7 +427,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isWeightDrawerOpen} onOpenChange={handleWeightDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Peso (kg)</DrawerTitle>
             </DrawerHeader>
@@ -463,7 +463,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isAgeDrawerOpen} onOpenChange={handleAgeDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Idade</DrawerTitle>
             </DrawerHeader>
@@ -499,7 +499,7 @@ export function ExerciseForm({ onExerciseAdded }: ExerciseFormProps) {
         </Drawer>
 
         <Drawer open={isIntensityDrawerOpen} onOpenChange={handleIntensityDrawerOpenChange}>
-          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento">
+          <DrawerContent className="max-h-[78vh] w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento">
             <DrawerHeader className="border-b border-border/60">
               <DrawerTitle className="text-foreground">Intensidade do Exercício</DrawerTitle>
             </DrawerHeader>

@@ -28,7 +28,7 @@ const Maternidade = () => {
   if (!authReady || !user) return null;
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
+    <div className="min-h-screen bg-background/80 backdrop-blur-xl pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
       <Navbar />
 
       <main className="px-[13px] pb-4 max-w-4xl mx-auto space-y-4">

@@ -67,9 +67,8 @@ export const StreakBadge = () => {
     <button
       onClick={() => navigate('/conquistas')}
       className={cn(
-        'w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-full',
-        'bg-white/70 backdrop-blur-md border border-[#FD46A1]/20 shadow-sm',
-        'hover:bg-white/85 active:scale-[0.98] transition-all'
+        'w-full flex items-center justify-between gap-3 pl-2 pr-4 py-2 rounded-full',
+        'glass-panel active:scale-[0.98] transition-transform'
       )}
       aria-label="Ver suas conquistas"
     >
@@ -78,8 +77,8 @@ export const StreakBadge = () => {
           className={cn(
             'w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0',
             hasStreak
-              ? 'bg-gradient-to-br from-orange-400 to-[#FD46A1]'
-              : 'bg-muted'
+              ? 'bg-volt'
+              : 'bg-white/10'
           )}
           style={{
             transform: pop ? 'scale(1.3)' : 'scale(1)',
@@ -89,7 +88,7 @@ export const StreakBadge = () => {
           <Flame
             className={cn(
               'w-5 h-5',
-              hasStreak ? 'text-white' : 'text-muted-foreground'
+              hasStreak ? 'text-volt-foreground' : 'text-muted-foreground'
             )}
             fill={hasStreak ? 'currentColor' : 'none'}
           />
@@ -97,7 +96,7 @@ export const StreakBadge = () => {
         <div className="text-left min-w-0">
           {hasStreak ? (
             <>
-              <p className="text-base font-bold text-foreground leading-tight">
+              <p className="text-sm font-semibold text-foreground leading-tight">
                 {current} {current === 1 ? 'dia' : 'dias'} seguidos
               </p>
               {longest > current && (
@@ -108,7 +107,7 @@ export const StreakBadge = () => {
             </>
           ) : (
             <>
-              <p className="text-base font-semibold text-foreground leading-tight">
+              <p className="text-sm font-semibold text-foreground leading-tight">
                 Comece sua sequência hoje
               </p>
               <p className="text-[11px] text-muted-foreground leading-tight">

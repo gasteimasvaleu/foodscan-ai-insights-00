@@ -23,7 +23,7 @@ export const ShoppingListCard = ({ list, itemsTotal, itemsPurchased, onOpen, onD
       </button>
       <AlertDialog>
         <AlertDialogTrigger asChild><button type="button" aria-label={`Excluir ${list.name}`} className="ml-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"><Trash2 className="h-4 w-4" /></button></AlertDialogTrigger>
-        <AlertDialogContent className="rounded-3xl border-2 border-primary bg-white/80 backdrop-blur-md"><AlertDialogHeader><AlertDialogTitle>Excluir lista?</AlertDialogTitle><AlertDialogDescription>A lista “{list.name}” e todos os seus itens serão removidos. Essa ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel className="rounded-full">Cancelar</AlertDialogCancel><AlertDialogAction onClick={onDelete} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+        <AlertDialogContent className="rounded-3xl border-2 border-primary bg-popover backdrop-blur-md"><AlertDialogHeader><AlertDialogTitle>Excluir lista?</AlertDialogTitle><AlertDialogDescription>A lista “{list.name}” e todos os seus itens serão removidos. Essa ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel className="rounded-full">Cancelar</AlertDialogCancel><AlertDialogAction onClick={onDelete} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
       </AlertDialog>
     </article>
   );

@@ -56,11 +56,11 @@ export function PreconceptionChecklist({ content }: Props) {
 
   return (
     <div className="space-y-4">
-      <Card className="border-none bg-[#FFD1E7]">
+      <Card className="border-none glass-panel">
         <CardContent className="pt-6 space-y-3">
-          <p className="text-base text-gray-700 leading-relaxed">{content.intro}</p>
+          <p className="text-base text-foreground/85 leading-relaxed">{content.intro}</p>
           <div className="space-y-1">
-            <div className="flex justify-between text-xs text-gray-700">
+            <div className="flex justify-between text-xs text-foreground/85">
               <span>Progresso</span>
               <span>{done}/{total}</span>
             </div>
@@ -70,7 +70,7 @@ export function PreconceptionChecklist({ content }: Props) {
       </Card>
 
       {content.groups.map((g) => (
-        <Card key={g.title} className="border-none bg-[#FFD1E7]">
+        <Card key={g.title} className="border-none glass-panel">
           <CardHeader>
             <CardTitle className="text-base font-semibold">{g.title}</CardTitle>
           </CardHeader>
@@ -79,7 +79,7 @@ export function PreconceptionChecklist({ content }: Props) {
               {g.items.map((it) => (
                 <label
                   key={it.key}
-                  className="flex items-start gap-3 p-3 rounded-2xl bg-white cursor-pointer"
+                  className="flex items-start gap-3 p-3 rounded-2xl bg-card cursor-pointer"
                 >
                   <Checkbox
                     checked={checked.has(it.key)}
@@ -87,8 +87,8 @@ export function PreconceptionChecklist({ content }: Props) {
                     className="mt-0.5"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm text-gray-800">{it.label}</p>
-                    <p className="text-xs text-gray-600 mt-0.5">{it.description}</p>
+                    <p className="text-sm text-foreground">{it.label}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{it.description}</p>
                   </div>
                 </label>
               ))}

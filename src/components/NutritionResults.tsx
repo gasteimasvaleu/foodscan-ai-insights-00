@@ -115,14 +115,14 @@ export const NutritionResults: React.FC<NutritionResultsProps> = ({ nutritionDat
   };
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+    <div className="glass-panel rounded-3xl p-8">
       <div className="flex items-center space-x-3 mb-6">
-        <div className="bg-blue-100 rounded-full p-3">
-          <Utensils className="w-6 h-6 text-blue-600" />
+        <div className="bg-blue-500/15 rounded-full p-3">
+          <Utensils className="w-6 h-6 text-blue-300" />
         </div>
         <div>
-          <h3 className="text-2xl font-bold text-gray-800">{nutritionData.nome_alimento}</h3>
-          <p className="text-gray-600">{nutritionData.descricao}</p>
+          <h3 className="text-2xl font-bold text-foreground">{nutritionData.nome_alimento}</h3>
+          <p className="text-muted-foreground">{nutritionData.descricao}</p>
         </div>
       </div>
 
@@ -134,29 +134,29 @@ export const NutritionResults: React.FC<NutritionResultsProps> = ({ nutritionDat
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+        <div className="bg-white/[0.06] rounded-2xl p-4 text-center">
+          <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
             Calorias
           </h4>
-          <div className="text-2xl font-bold text-red-600">{calories} kcal</div>
+          <div className="text-2xl font-bold text-red-300">{calories} kcal</div>
         </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+        <div className="bg-white/[0.06] rounded-2xl p-4 text-center">
+          <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
             Carboidratos
           </h4>
-          <div className="text-2xl font-bold text-orange-600">{carbohydrates} g</div>
+          <div className="text-2xl font-bold text-orange-300">{carbohydrates} g</div>
         </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+        <div className="bg-white/[0.06] rounded-2xl p-4 text-center">
+          <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
             Proteínas
           </h4>
-          <div className="text-2xl font-bold text-blue-600">{proteins} g</div>
+          <div className="text-2xl font-bold text-blue-300">{proteins} g</div>
         </div>
-        <div className="bg-gray-50 rounded-2xl p-4 text-center">
-          <h4 className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+        <div className="bg-white/[0.06] rounded-2xl p-4 text-center">
+          <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
             Gorduras
           </h4>
-          <div className="text-2xl font-bold text-yellow-600">{fats} g</div>
+          <div className="text-2xl font-bold text-yellow-300">{fats} g</div>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ export const NutritionResults: React.FC<NutritionResultsProps> = ({ nutritionDat
         >
           {isSaving ? (
             <div className="flex items-center">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white/10 mr-2"></div>
               Salvando...
             </div>
           ) : (

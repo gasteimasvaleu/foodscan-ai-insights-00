@@ -35,7 +35,7 @@ export const ProductDetailsModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-hidden"
+        className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/[0.07] backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-hidden"
       >
         <div className="overflow-y-auto max-h-[85vh] flex flex-col">
           {/* Imagem */}

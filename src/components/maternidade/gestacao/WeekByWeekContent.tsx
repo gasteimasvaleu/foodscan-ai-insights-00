@@ -12,7 +12,7 @@ export const WeekByWeekContent = () => {
 
   return (
     <Tabs value={active} onValueChange={(v) => setActive(v as keyof WeeksData)}>
-      <TabsList className="grid w-full grid-cols-3 h-auto bg-white/70 backdrop-blur-md p-1 rounded-2xl">
+      <TabsList className="grid w-full grid-cols-3 h-auto bg-white/[0.07] backdrop-blur-md p-1 rounded-2xl">
         {TRIMESTERS.map((k) => (
           <TabsTrigger
             key={k}
@@ -27,48 +27,48 @@ export const WeekByWeekContent = () => {
 
       {TRIMESTERS.map((k) => (
         <TabsContent key={k} value={k} className="mt-4">
-          <div className="bg-[#FFD1E7] rounded-3xl p-4 space-y-3">
+          <div className="glass-panel rounded-3xl p-4 space-y-3">
             <div>
-              <h3 className="text-base text-gray-800">{data[k].title}</h3>
-              <p className="text-xs text-gray-600">{data[k].description}</p>
+              <h3 className="text-base text-foreground">{data[k].title}</h3>
+              <p className="text-xs text-muted-foreground">{data[k].description}</p>
             </div>
 
             <Accordion type="single" collapsible className="space-y-2">
               {data[k].weeks.map((w) => (
-                <AccordionItem key={w.week} value={`w-${w.week}`} className="bg-white/60 backdrop-blur-md rounded-2xl border-0 px-3">
+                <AccordionItem key={w.week} value={`w-${w.week}`} className="bg-white/[0.07] backdrop-blur-md rounded-2xl border-0 px-3">
                   <AccordionTrigger className="hover:no-underline py-3">
                     <div className="flex items-center gap-3 w-full">
                       <div className="w-10 h-10 rounded-full bg-[#FD46A1] text-white flex items-center justify-center text-sm font-semibold shrink-0">
                         {w.week}
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-sm font-medium text-gray-800">Semana {w.week}</p>
-                        <p className="text-xs text-gray-600">{w.babySize} • {w.babyLength}</p>
+                        <p className="text-sm font-medium text-foreground">Semana {w.week}</p>
+                        <p className="text-xs text-muted-foreground">{w.babySize} • {w.babyLength}</p>
                       </div>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-3 pb-2">
-                      <div className="bg-white/70 rounded-2xl p-3">
+                      <div className="bg-white/[0.07] rounded-2xl p-3">
                         <p className="text-xs font-medium text-[#FD46A1] mb-1">Desenvolvimento</p>
-                        <p className="text-sm text-gray-700">{w.development}</p>
+                        <p className="text-sm text-foreground/85">{w.development}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-amber-600 mb-1">Sintomas comuns</p>
+                        <p className="text-xs font-medium text-amber-300 mb-1">Sintomas comuns</p>
                         <div className="flex flex-wrap gap-1.5">
                           {w.symptoms.map((s, i) => (
-                            <span key={i} className="text-[11px] bg-amber-100 text-amber-700 rounded-full px-2 py-0.5">
+                            <span key={i} className="text-[11px] bg-amber-500/15 text-amber-300 rounded-full px-2 py-0.5">
                               {s}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-emerald-600 mb-1">Dicas</p>
+                        <p className="text-xs font-medium text-volt mb-1">Dicas</p>
                         <ul className="space-y-1">
                           {w.tips.map((t, i) => (
-                            <li key={i} className="text-sm text-gray-700 flex gap-2">
-                              <span className="text-emerald-500">•</span>
+                            <li key={i} className="text-sm text-foreground/85 flex gap-2">
+                              <span className="text-volt">•</span>
                               <span>{t}</span>
                             </li>
                           ))}

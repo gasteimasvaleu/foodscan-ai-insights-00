@@ -246,7 +246,7 @@ export const ChatInputBar = React.forwardRef<HTMLDivElement, ChatInputBarProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-3xl border border-[#FD46A1]/30 bg-white/80 backdrop-blur-md shadow-lg p-2 transition-all",
+          "rounded-3xl border border-[#FD46A1]/30 bg-white/[0.07] backdrop-blur-md shadow-lg p-2 transition-all",
           isRecording && "border-red-400/70",
           fixedBottom && "fixed bottom-0 left-0 right-0 mx-3 mb-[calc(env(safe-area-inset-bottom)+0.5rem)] z-30",
           className,
@@ -283,14 +283,14 @@ export const ChatInputBar = React.forwardRef<HTMLDivElement, ChatInputBarProps>(
             <button
               type="button"
               onClick={() => stopRecording(true)}
-              className="text-gray-500 p-1.5 rounded-full hover:bg-gray-100"
+              className="text-muted-foreground p-1.5 rounded-full hover:bg-white/[0.06]"
               aria-label="Cancelar gravação"
             >
               <X className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 flex-1 justify-center">
               <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-              <span className="font-mono text-sm text-gray-700 tabular-nums">
+              <span className="font-mono text-sm text-foreground/85 tabular-nums">
                 {formatTime(recordingTime)}
               </span>
               <div className="flex items-center gap-[2px] h-6">
@@ -318,7 +318,7 @@ export const ChatInputBar = React.forwardRef<HTMLDivElement, ChatInputBarProps>(
             placeholder={isTranscribing ? "Transcrevendo..." : placeholder}
             rows={1}
             disabled={disabled || isTranscribing}
-            className="w-full resize-none bg-transparent px-2 py-2 text-base text-gray-800 placeholder:text-gray-400 outline-none border-0 focus:ring-0 max-h-40"
+            className="w-full resize-none bg-transparent px-2 py-2 text-base text-foreground placeholder:text-muted-foreground outline-none border-0 focus:ring-0 max-h-40"
             style={{ minHeight: "40px" }}
           />
         )}

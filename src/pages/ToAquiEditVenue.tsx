@@ -148,7 +148,7 @@ const ToAquiEditVenue = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center text-gray-500">
+        <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center text-muted-foreground">
           <Loader2 className="animate-spin inline" />
         </div>
       </div>
@@ -160,7 +160,7 @@ const ToAquiEditVenue = () => {
       <div className="min-h-screen bg-background">
         <Navbar />
         <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center">
-          <p className="text-gray-600">Você não pode editar este venue.</p>
+          <p className="text-muted-foreground">Você não pode editar este venue.</p>
           <Button onClick={() => navigate("/to-aqui/owner")} className="mt-3">
             Voltar
           </Button>
@@ -174,24 +174,24 @@ const ToAquiEditVenue = () => {
       <Navbar />
       <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto">
         <div className="animate-fade-in mb-4">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Pencil className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Pencil className="size-[18px]" />
             </div>
-            <h1 className="text-lg font-bold text-primary">Editar venue</h1>
+            <h1 className="text-lg font-semibold text-foreground">Editar venue</h1>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => navigate("/to-aqui/owner")}
               aria-label="Voltar"
-              className="ml-auto text-primary hover:bg-white/40 rounded-full"
+              className="ml-auto text-primary hover:bg-white/[0.12] rounded-full"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 bg-white rounded-3xl p-5 shadow-sm border border-[#FD46A1]/30">
+        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-5 shadow-sm border border-[#FD46A1]/30">
           <VenuePhotoHeader
             photoUrl={form.photo_url || null}
             categoryEmoji={VENUE_CATEGORIES.find((c) => c.value === form.category)?.emoji}
@@ -202,7 +202,7 @@ const ToAquiEditVenue = () => {
           />
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Nome *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Nome *</label>
             <Input
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -211,7 +211,7 @@ const ToAquiEditVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Categoria *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Categoria *</label>
             <div className="grid grid-cols-2 gap-2">
               {VENUE_CATEGORIES.map((c) => (
                 <button
@@ -221,7 +221,7 @@ const ToAquiEditVenue = () => {
                   className={`px-3 py-2 rounded-2xl text-sm transition ${
                     form.category === c.value
                       ? "bg-[#FD46A1] text-white"
-                      : "bg-[#FFD1E7]/50 text-gray-700"
+                      : "bg-primary/10 text-foreground/85"
                   }`}
                 >
                   {c.emoji} {c.label}
@@ -231,7 +231,7 @@ const ToAquiEditVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Cidade *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Cidade *</label>
             <Input
               value={form.city}
               onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -240,7 +240,7 @@ const ToAquiEditVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Endereço</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Endereço</label>
             <Input
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -249,7 +249,7 @@ const ToAquiEditVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Descrição</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Descrição</label>
             <Textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -259,7 +259,7 @@ const ToAquiEditVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Regras do chat</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Regras do chat</label>
             <Textarea
               value={form.rules}
               onChange={(e) => setForm({ ...form, rules: e.target.value })}
@@ -282,13 +282,13 @@ const ToAquiEditVenue = () => {
                 type="button"
                 variant="outline"
                 disabled={deleting}
-                className="w-full rounded-full text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
+                className="w-full rounded-full text-red-300 border-red-400/25 hover:bg-red-500/15 hover:text-red-300"
               >
                 <Trash2 className="h-4 w-4 mr-1" />
                 {deleting ? "Excluindo…" : "Excluir venue"}
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="bg-white/70 backdrop-blur-md rounded-3xl border-2 border-primary">
+            <AlertDialogContent className="bg-popover backdrop-blur-md rounded-3xl border-2 border-primary">
               <AlertDialogHeader>
                 <AlertDialogTitle>Excluir este venue?</AlertDialogTitle>
                 <AlertDialogDescription>

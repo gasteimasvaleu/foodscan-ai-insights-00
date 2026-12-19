@@ -56,7 +56,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
       <div className="space-y-2">
         <Label className="text-sm">Tipo de post</Label>
         <Select value={values.post_type} onValueChange={(v) => update("post_type", v)}>
-          <SelectTrigger className="bg-white text-base"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="bg-card text-base"><SelectValue /></SelectTrigger>
           <SelectContent>
             {POST_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
           </SelectContent>
@@ -69,7 +69,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
           value={values.theme}
           onChange={(e) => update("theme", e.target.value)}
           placeholder="Ex: benefícios da proteína no café da manhã"
-          className="bg-white min-h-[80px] text-base"
+          className="bg-card min-h-[80px] text-base"
           maxLength={240}
         />
       </div>
@@ -78,7 +78,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
         <div className="space-y-2">
           <Label className="text-sm">Tom</Label>
           <Select value={values.tone} onValueChange={(v) => update("tone", v)}>
-            <SelectTrigger className="bg-white text-base"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="bg-card text-base"><SelectValue /></SelectTrigger>
             <SelectContent>
               {TONES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
             </SelectContent>
@@ -87,7 +87,7 @@ export const PostGeneratorForm = ({ initial, loading, onSubmit }: Props) => {
         <div className="space-y-2">
           <Label className="text-sm">Público</Label>
           <Select value={values.audience} onValueChange={(v) => update("audience", v)}>
-            <SelectTrigger className="bg-white text-base"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="bg-card text-base"><SelectValue /></SelectTrigger>
             <SelectContent>
               {AUDIENCES.map((a) => <SelectItem key={a} value={a}>{a}</SelectItem>)}
             </SelectContent>

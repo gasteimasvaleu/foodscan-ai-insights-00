@@ -126,26 +126,26 @@ const ToAquiNewVenue = () => {
       <Navbar />
       <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-5">
         <div className="animate-fade-in">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Store className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Store className="size-[18px]" />
             </div>
-            <h1 className="text-lg font-bold text-primary">Novo venue</h1>
+            <h1 className="text-lg font-semibold text-foreground">Novo venue</h1>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => navigate(-1)}
               aria-label="Voltar"
-              className="ml-auto text-primary hover:bg-white/40 rounded-full"
+              className="ml-auto text-primary hover:bg-white/[0.12] rounded-full"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 bg-white rounded-3xl p-5 shadow-sm">
+        <form onSubmit={onSubmit} className="space-y-4 bg-card rounded-3xl p-5 shadow-sm">
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Nome *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Nome *</label>
             <Input
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -155,7 +155,7 @@ const ToAquiNewVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Categoria *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Categoria *</label>
             <div className="grid grid-cols-2 gap-2">
               {VENUE_CATEGORIES.map((c) => (
                 <button
@@ -165,7 +165,7 @@ const ToAquiNewVenue = () => {
                   className={`px-3 py-2 rounded-2xl text-sm transition ${
                     form.category === c.value
                       ? "bg-[#FD46A1] text-white"
-                      : "bg-[#FFD1E7]/50 text-gray-700"
+                      : "bg-primary/10 text-foreground/85"
                   }`}
                 >
                   {c.emoji} {c.label}
@@ -175,7 +175,7 @@ const ToAquiNewVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Cidade *</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Cidade *</label>
             <Input
               value={form.city}
               onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -185,7 +185,7 @@ const ToAquiNewVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Endereço</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Endereço</label>
             <Input
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -204,7 +204,7 @@ const ToAquiNewVenue = () => {
           />
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Descrição</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Descrição</label>
             <Textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -215,7 +215,7 @@ const ToAquiNewVenue = () => {
           </div>
 
           <div>
-            <label className="text-sm text-gray-700 mb-1 block">Regras do chat</label>
+            <label className="text-sm text-foreground/85 mb-1 block">Regras do chat</label>
             <Textarea
               value={form.rules}
               onChange={(e) => setForm({ ...form, rules: e.target.value })}
@@ -225,7 +225,7 @@ const ToAquiNewVenue = () => {
             />
           </div>
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Seu venue passará por uma análise rápida antes de ficar visível.
           </p>
 

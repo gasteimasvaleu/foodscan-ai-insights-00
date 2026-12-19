@@ -66,7 +66,7 @@ export function PostDetailModal({ postId, userId, onClose, onChanged }: Props) {
         if (!o) onClose();
       }}
     >
-      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-white/70 backdrop-blur-md border border-white/40 shadow-xl p-0">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-popover backdrop-blur-md border border-white/10 shadow-xl p-0">
         {loading || !post ? (
           <div className="flex justify-center py-16">
             <Loader2 className="animate-spin text-primary" size={28} />

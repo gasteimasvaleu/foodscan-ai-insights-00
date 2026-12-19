@@ -37,7 +37,7 @@ export function MFAddressConfirmDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[340px] w-[calc(100vw-2rem)] rounded-3xl border-2 border-[#FD46A1]/60 bg-white/70 backdrop-blur-md p-5 gap-3">
+      <DialogContent className="max-w-[340px] w-[calc(100vw-2rem)] rounded-3xl border-2 border-[#FD46A1]/60 bg-popover backdrop-blur-md p-5 gap-3">
         <DialogHeader className="space-y-1">
           <DialogTitle className="text-base text-foreground">{title}</DialogTitle>
           {contextLabel && (
@@ -45,14 +45,14 @@ export function MFAddressConfirmDialog({
           )}
         </DialogHeader>
 
-        <div className="rounded-2xl bg-[#FFD1E7]/40 border border-[#FD46A1]/30 p-3 space-y-2">
+        <div className="rounded-2xl bg-primary/10 border border-[#FD46A1]/30 p-3 space-y-2">
           <Row label="Cidade" value={cidadeUf || "—"} />
           <Row label="Endereço" value={endereco.trim() || "—"} />
           {telefone && <Row label="Telefone" value={telefone} />}
         </div>
 
         {missing && (
-          <p className="text-[11px] text-red-600">
+          <p className="text-[11px] text-red-300">
             Preencha cidade, UF e endereço antes de continuar.
           </p>
         )}
@@ -68,7 +68,7 @@ export function MFAddressConfirmDialog({
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="w-full rounded-2xl h-11 text-sm border-[#FD46A1]/50 text-[#FD46A1] hover:bg-[#FFD1E7]/40 hover:text-[#FD46A1]"
+            className="w-full rounded-2xl h-11 text-sm border-[#FD46A1]/50 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1]"
           >
             Editar endereço
           </Button>

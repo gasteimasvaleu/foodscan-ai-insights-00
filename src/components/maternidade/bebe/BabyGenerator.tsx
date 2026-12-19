@@ -57,10 +57,10 @@ export function BabyGenerator() {
 
   return (
     <div className="space-y-4">
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5 pb-2"><CardTitle className="text-base font-semibold">Como será o bebê?</CardTitle></CardHeader>
         <CardContent className="pl-5 space-y-3">
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-foreground/85">
             Envie uma foto da mãe e do pai e veja uma simulação criativa do bebê.
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -72,15 +72,15 @@ export function BabyGenerator() {
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Sparkles className="h-4 w-4 mr-2" />}
             Gerar bebê
           </Button>
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-muted-foreground text-center">
             Resultado lúdico gerado por IA, apenas para diversão. Não é uma previsão real.
           </p>
         </CardContent>
       </Card>
 
       {result && (
-        <Card className="border-none bg-[#FFD1E7] rounded-3xl">
-          <CardHeader className="pb-2"><CardTitle className="text-base text-gray-800 font-semibold">Resultado</CardTitle></CardHeader>
+        <Card className="border-none glass-panel rounded-3xl">
+          <CardHeader className="pb-2"><CardTitle className="text-base text-foreground font-semibold">Resultado</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             <img src={result} alt="Bebê gerado" className="w-full rounded-2xl" />
             <Button onClick={download} variant="outline" className="w-full rounded-xl">
@@ -110,8 +110,8 @@ function PhotoSlot({ label, url, onChange, upload }: {
 
   return (
     <div className="space-y-1">
-      <p className="text-sm text-gray-700 text-center">{label}</p>
-      <div className="aspect-square bg-white/60 rounded-2xl border-2 border-dashed border-[#FD46A1]/40 relative overflow-hidden flex items-center justify-center">
+      <p className="text-sm text-foreground/85 text-center">{label}</p>
+      <div className="aspect-square bg-white/[0.07] rounded-2xl border-2 border-dashed border-[#FD46A1]/40 relative overflow-hidden flex items-center justify-center">
         {url ? (
           <>
             <img src={url} alt={label} className="w-full h-full object-cover" />
@@ -121,7 +121,7 @@ function PhotoSlot({ label, url, onChange, upload }: {
           </>
         ) : (
           <button onClick={() => ref.current?.click()} disabled={busy}
-            className="flex flex-col items-center gap-1 text-gray-500 p-2">
+            className="flex flex-col items-center gap-1 text-muted-foreground p-2">
             {busy ? <Loader2 className="h-6 w-6 animate-spin" /> : <Upload className="h-6 w-6" />}
             <span className="text-xs">Enviar foto</span>
           </button>

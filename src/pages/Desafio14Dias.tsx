@@ -179,7 +179,7 @@ export default function Desafio14Dias() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="relative rounded-3xl bg-white border-2 border-[#FD46A1]/20 shadow-[0_8px_30px_-10px_rgba(253,70,161,0.25)] p-6 overflow-hidden"
+            className="relative rounded-3xl bg-card border-2 border-[#FD46A1]/20 shadow-[0_8px_30px_-10px_rgba(253,70,161,0.25)] p-6 overflow-hidden"
           >
             {/* Soft decorative blob */}
             <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#FD46A1]/10 blur-3xl" />
@@ -209,7 +209,7 @@ export default function Desafio14Dias() {
                     <Flame className="h-11 w-11 text-white drop-shadow-md" strokeWidth={2.4} />
                   </motion.span>
                 </motion.div>
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white text-foreground text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-md whitespace-nowrap">
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-popover text-foreground text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-md whitespace-nowrap">
                   Exclusivo
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function Desafio14Dias() {
                 </p>
                 <span className="text-xs font-semibold text-muted-foreground">0 / 14</span>
               </div>
-              <div className="h-2 bg-[#FFD1E7]/50 rounded-full overflow-hidden">
+              <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: "0%" }}
@@ -240,7 +240,7 @@ export default function Desafio14Dias() {
             </div>
 
             {/* Footer hint */}
-            <div className="mt-5 pt-4 border-t border-[#FFD1E7]/60 flex items-start gap-2 relative">
+            <div className="mt-5 pt-4 border-t border-white/10 flex items-start gap-2 relative">
               <Sparkles className="h-4 w-4 text-[#FD46A1] mt-0.5 shrink-0" />
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Informe seu peso inicial abaixo para começar sua jornada de transformação!
@@ -248,7 +248,7 @@ export default function Desafio14Dias() {
             </div>
           </motion.div>
 
-          <Card className="bg-white rounded-3xl p-5 border-0 shadow-sm space-y-4">
+          <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm space-y-4">
             <div>
               <label className="text-base font-medium block mb-2">Seu peso inicial (kg)</label>
               <Input
@@ -327,7 +327,7 @@ export default function Desafio14Dias() {
       <Navbar />
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-32 space-y-4">
         {/* Header */}
-        <Card className="bg-[#FFD1E7] rounded-3xl p-6 border-0 shadow-none">
+        <Card className="glass-panel rounded-3xl p-6">
           <div className="flex items-center justify-between mb-3">
             <h1 className="text-xl font-bold text-[#FD46A1]">Desafio 14 dias</h1>
             <div className="flex items-center gap-1 text-[#FD46A1]">
@@ -335,7 +335,7 @@ export default function Desafio14Dias() {
               <span className="text-base font-semibold">{completedCount}/14</span>
             </div>
           </div>
-          <Progress value={percent} className="h-2 bg-white/60" />
+          <Progress value={percent} className="h-2 bg-white/[0.07]" />
           <p className="text-sm text-foreground/70 mt-3">
             {completedCount === 14 ? "Você concluiu o desafio! 🏆" : `Faltam ${14 - completedCount} dias`}
           </p>
@@ -343,14 +343,14 @@ export default function Desafio14Dias() {
 
         {/* Peso */}
         {profile.initial_weight != null && (
-          <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-[#FD46A1] via-[#FF8FC4] to-[#FFD1E7] shadow-lg shadow-[#FD46A1]/10">
-            <div className="rounded-[22px] bg-white/90 backdrop-blur-md p-5 overflow-hidden relative">
+          <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-[#FD46A1] via-[#FF8FC4] to-primary/20 shadow-lg shadow-[#FD46A1]/10">
+            <div className="rounded-[22px] bg-white/[0.07] backdrop-blur-md p-5 overflow-hidden relative">
               {/* Decorative blob */}
               <div aria-hidden className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#FD46A1]/10 blur-2xl" />
 
               <div className="flex items-center justify-between mb-4 relative">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-[#FFD1E7] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center">
                     <Scale size={16} className="text-[#FD46A1]" />
                   </div>
                   <p className="text-base text-foreground/80">Peso atual</p>
@@ -359,9 +359,9 @@ export default function Desafio14Dias() {
                   const Icon = delta < 0 ? TrendingDown : delta > 0 ? TrendingUp : Minus;
                   const color =
                     delta < 0
-                      ? "bg-green-100 text-green-700"
+                      ? "bg-volt/15 text-volt"
                       : delta > 0
-                      ? "bg-orange-100 text-orange-600"
+                      ? "bg-orange-500/15 text-orange-300"
                       : "bg-muted text-muted-foreground";
                   return (
                     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${color}`}>
@@ -395,7 +395,7 @@ export default function Desafio14Dias() {
         )}
 
         {/* Conquistas */}
-        <Card className="bg-white rounded-3xl p-5 border-0 shadow-sm">
+        <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm">
           <p className="text-base mb-3">Conquistas</p>
           <div className="grid grid-cols-3 gap-3">
             {achievements.map((a) => {
@@ -403,7 +403,7 @@ export default function Desafio14Dias() {
               return (
                 <div
                   key={a.id}
-                  className={`rounded-2xl p-3 text-center ${earned ? "bg-[#FFD1E7]" : "bg-muted opacity-50"}`}
+                  className={`rounded-2xl p-3 text-center ${earned ? "bg-primary/15" : "bg-muted opacity-50"}`}
                 >
                   <div className="text-3xl">{a.icon}</div>
                   <p className="text-xs mt-1 font-medium">{a.name}</p>
@@ -414,7 +414,7 @@ export default function Desafio14Dias() {
         </Card>
 
         {/* Dias */}
-        <Card className="bg-white rounded-3xl p-5 border-0 shadow-sm">
+        <Card className="bg-card rounded-3xl p-5 border-0 shadow-sm">
           <p className="text-base mb-3">Seus 14 dias</p>
           <div className="grid grid-cols-2 gap-3">
             {challengeData.map((d) => {
@@ -427,16 +427,16 @@ export default function Desafio14Dias() {
                   disabled={!unlocked}
                   className={`rounded-2xl p-3 text-left transition ${
                     done
-                      ? "bg-green-100 border border-green-300"
+                      ? "bg-volt/15 border border-volt/30"
                       : unlocked
-                        ? "bg-[#FFD1E7] hover:scale-[1.02]"
+                        ? "bg-primary/15 hover:scale-[1.02]"
                         : "bg-muted opacity-60"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-[#FD46A1]">Dia {d.day}</span>
                     {done ? (
-                      <CheckCircle2 size={16} className="text-green-600" />
+                      <CheckCircle2 size={16} className="text-volt" />
                     ) : !unlocked ? (
                       <Lock size={14} className="text-muted-foreground" />
                     ) : (
@@ -455,13 +455,13 @@ export default function Desafio14Dias() {
           <AlertDialogTrigger asChild>
             <Button
               variant="outline"
-              className="w-full h-12 rounded-2xl border-[#FD46A1]/30 text-[#FD46A1] hover:bg-[#FFD1E7]/40 hover:text-[#FD46A1] font-semibold"
+              className="w-full h-12 rounded-2xl border-[#FD46A1]/30 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1] font-semibold"
             >
               <RotateCcw size={16} className="mr-2" />
               Resetar desafio e começar de novo
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-3xl border-2 border-[#FD46A1]/30 bg-white/80 backdrop-blur-md shadow-xl">
+          <AlertDialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-3xl border-2 border-[#FD46A1]/30 bg-popover backdrop-blur-md shadow-xl">
             <AlertDialogHeader>
               <AlertDialogTitle>Resetar desafio?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -634,14 +634,14 @@ function DayView({
     <>
     <div className="space-y-4">
       {/* Header inspirado no card de Conquistas */}
-      <div className="relative overflow-hidden rounded-[32px] bg-white border border-[#FFD1E7] shadow-xl shadow-pink-100 p-6">
-        <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-[#FFD1E7] rounded-full blur-3xl opacity-50" />
+      <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-6">
+        <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-primary/15 rounded-full blur-3xl opacity-50" />
         <div className="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 bg-[#FD46A1] rounded-full blur-3xl opacity-10" />
 
         <button
           onClick={onClose}
           aria-label="Voltar aos 14 dias"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#FD46A1] shadow-sm hover:bg-white transition border border-[#FFD1E7]"
+          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#FD46A1] shadow-sm hover:bg-white transition border border-white/10"
         >
           <X size={18} />
         </button>
@@ -661,7 +661,7 @@ function DayView({
               <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FD46A1] to-[#ff7eb3] flex items-center justify-center shadow-lg shadow-pink-200">
                 <DayIcon className="h-12 w-12 text-white" fill="white" />
               </div>
-              <div className="absolute -bottom-2 -right-2 bg-white px-2 py-1 rounded-lg shadow-sm border border-gray-100 whitespace-nowrap">
+              <div className="absolute -bottom-2 -right-2 bg-popover px-2 py-1 rounded-lg shadow-sm border border-white/10 whitespace-nowrap">
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">
                   Streak: {streak}
                 </span>
@@ -685,7 +685,7 @@ function DayView({
                 {day} / 14
               </p>
             </div>
-            <div className="h-3 w-full bg-gray-100 rounded-full overflow-hidden p-0.5 border border-gray-50">
+            <div className="h-3 w-full bg-white/[0.06] rounded-full overflow-hidden p-0.5 border border-white/10">
               <div
                 className="h-full bg-gradient-to-r from-[#FD46A1] to-[#ff8cb8] rounded-full shadow-[0_0_8px_rgba(253,70,161,0.4)] transition-all duration-700"
                 style={{ width: `${dayProgress}%` }}
@@ -694,7 +694,7 @@ function DayView({
           </div>
 
           {/* Resumo / motivação */}
-          <div className="pt-4 mt-4 border-t border-gray-100">
+          <div className="pt-4 mt-4 border-t border-white/10">
             <p className="text-[13px] leading-relaxed text-muted-foreground font-medium">
               {data.summary}
               {weightDelta !== null && (
@@ -712,12 +712,12 @@ function DayView({
           )}
 
           {/* Mensagem */}
-          <Card className="bg-[#FFD1E7] rounded-2xl p-4 border-0 shadow-none">
+          <Card className="glass-panel rounded-2xl p-4">
             <p className="text-sm">{data.motivationalMessage}</p>
           </Card>
 
           {/* Cardápio */}
-          <Card className="bg-white rounded-2xl p-4 border shadow-none space-y-2">
+          <Card className="bg-card rounded-2xl p-4 border shadow-none space-y-2">
             <p className="text-base font-medium mb-1">Cardápio</p>
             <p className="text-sm">
               <strong className="text-[#FD46A1]">Café:</strong> {data.menu.breakfast}
@@ -731,7 +731,7 @@ function DayView({
           </Card>
 
           {/* Checklist em pills */}
-          <Card className="bg-white rounded-2xl p-4 border shadow-none">
+          <Card className="bg-card rounded-2xl p-4 border shadow-none">
             <div className="flex items-center justify-between mb-3">
               <p className="text-base font-medium">Checklist do dia</p>
               <span className="text-xs font-semibold text-[#FD46A1]">{checkedCount}/4</span>
@@ -747,7 +747,7 @@ function DayView({
                     className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition active:scale-95 ${
                       active
                         ? "bg-[#FD46A1] text-white shadow-sm"
-                        : "bg-[#FFD1E7]/50 text-[#FD46A1] border border-[#FFD1E7]"
+                        : "bg-primary/10 text-[#FD46A1] border border-white/10"
                     }`}
                   >
                     {active && <CheckCircle2 size={14} />}
@@ -759,14 +759,14 @@ function DayView({
           </Card>
 
           {/* Humor */}
-          <Card className="bg-white rounded-2xl p-4 border shadow-none">
+          <Card className="bg-card rounded-2xl p-4 border shadow-none">
             <p className="text-base font-medium mb-2">Como você se sente?</p>
             <div className="flex justify-between">
               {MOODS.map((m) => (
                 <button
                   key={m}
                   onClick={() => setChecks({ ...checks, mood: m })}
-                  className={`text-3xl p-2 rounded-2xl transition ${checks.mood === m ? "bg-[#FFD1E7] scale-110 shadow-sm" : "opacity-60 hover:opacity-100"}`}
+                  className={`text-3xl p-2 rounded-2xl transition ${checks.mood === m ? "bg-primary/15 scale-110 shadow-sm" : "opacity-60 hover:opacity-100"}`}
                 >
                   {m}
                 </button>
@@ -776,7 +776,7 @@ function DayView({
 
           {/* Peso + Notas em grid 2 colunas */}
           <div className="grid grid-cols-2 gap-3">
-            <Card className="bg-white rounded-2xl p-4 border shadow-none">
+            <Card className="bg-card rounded-2xl p-4 border shadow-none">
               <p className="text-sm font-medium mb-2">Peso de hoje</p>
               <Input
                 type="number"
@@ -788,7 +788,7 @@ function DayView({
                 className="text-base h-11 rounded-xl"
               />
             </Card>
-            <Card className="bg-white rounded-2xl p-4 border shadow-none">
+            <Card className="bg-card rounded-2xl p-4 border shadow-none">
               <p className="text-sm font-medium mb-2">Humor (opcional)</p>
               <p className="text-xs text-muted-foreground">
                 {checks.mood ? `Você marcou ${checks.mood}` : "Marque acima"}
@@ -797,7 +797,7 @@ function DayView({
           </div>
 
           {/* Notas */}
-          <Card className="bg-white rounded-2xl p-4 border shadow-none">
+          <Card className="bg-card rounded-2xl p-4 border shadow-none">
             <p className="text-base font-medium mb-2">Anotações</p>
             <Textarea
               placeholder="Como foi seu dia?"
@@ -808,7 +808,7 @@ function DayView({
           </Card>
 
           {/* Foto */}
-          <Card className="bg-white rounded-2xl p-4 border shadow-none space-y-3">
+          <Card className="bg-card rounded-2xl p-4 border shadow-none space-y-3">
             <div>
               <p className="text-base font-medium">Foto do progresso</p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -824,7 +824,7 @@ function DayView({
                   <img src={photoUrl} alt={`Progresso dia ${day}`} className="w-full max-h-72 object-cover" />
                 </div>
                 <div className="flex gap-2">
-                  <label className="flex-1 flex items-center justify-center gap-2 h-11 rounded-2xl bg-[#FFD1E7] text-[#FD46A1] text-sm font-medium cursor-pointer">
+                  <label className="flex-1 flex items-center justify-center gap-2 h-11 rounded-2xl bg-primary/15 text-[#FD46A1] text-sm font-medium cursor-pointer">
                     <Camera size={16} />
                     {uploading ? "Enviando..." : "Substituir"}
                     <input type="file" accept="image/*" onChange={uploadPhoto} className="hidden" />
@@ -839,7 +839,7 @@ function DayView({
                 </div>
               </div>
             ) : (
-              <label className="flex items-center justify-center gap-2 h-12 rounded-2xl bg-[#FFD1E7] text-[#FD46A1] font-medium cursor-pointer">
+              <label className="flex items-center justify-center gap-2 h-12 rounded-2xl bg-primary/15 text-[#FD46A1] font-medium cursor-pointer">
                 <Camera size={18} />
                 {uploading ? "Enviando..." : "Tirar / enviar foto"}
                 <input type="file" accept="image/*" onChange={uploadPhoto} className="hidden" />
@@ -860,13 +860,13 @@ function DayView({
           )}
 
           {/* Card de progresso + ação principal */}
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-[#FFD1E7] shadow-lg p-3 flex items-center gap-3">
+          <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl border border-white/10 shadow-lg p-3 flex items-center gap-3">
             <div className="flex-1">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs font-semibold text-[#FD46A1]">Dia {day}</span>
                 <span className="text-xs text-muted-foreground">{checkedCount}/4 itens</span>
               </div>
-              <div className="h-1.5 bg-[#FFD1E7]/60 rounded-full overflow-hidden">
+              <div className="h-1.5 bg-primary/10 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[#FD46A1] transition-all duration-300"
                   style={{ width: `${(checkedCount / 4) * 100}%` }}

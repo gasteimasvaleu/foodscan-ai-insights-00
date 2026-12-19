@@ -95,27 +95,27 @@ export function FeedingDiapers() {
 
   return (
     <div className="space-y-4">
-      <Card className="border-none bg-[#FFD1E7] rounded-3xl">
-        <CardHeader className="pb-2"><CardTitle className="text-base text-gray-800 font-semibold">Alimentação</CardTitle></CardHeader>
+      <Card className="border-none glass-panel rounded-3xl">
+        <CardHeader className="pb-2"><CardTitle className="text-base text-foreground font-semibold">Alimentação</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
             {Object.entries(FEED_KINDS).map(([k, label]) => (
               <button
                 key={k}
                 onClick={() => quickFeed(k)}
-                className="bg-white/70 rounded-xl py-3 text-sm text-gray-800 hover:bg-white"
+                className="bg-white/[0.07] rounded-xl py-3 text-sm text-foreground hover:bg-white/[0.12]"
               >
                 {label}
-                <span className="block text-xs text-gray-500">{feedCounts[k]} hoje</span>
+                <span className="block text-xs text-muted-foreground">{feedCounts[k]} hoje</span>
               </button>
             ))}
           </div>
           {feedings.length > 0 && (
             <div className="space-y-1">
               {feedings.slice(0, 5).map((f) => (
-                <div key={f.id} className="flex justify-between text-sm bg-white/60 rounded-lg px-3 py-2">
-                  <span className="text-gray-700">{fmtTime(f.fed_at)} · {FEED_KINDS[f.kind] || f.kind}</span>
-                  <span className="text-gray-800">
+                <div key={f.id} className="flex justify-between text-sm bg-white/[0.07] rounded-lg px-3 py-2">
+                  <span className="text-foreground/85">{fmtTime(f.fed_at)} · {FEED_KINDS[f.kind] || f.kind}</span>
+                  <span className="text-foreground">
                     {[f.amount_ml && `${f.amount_ml}ml`, f.duration_min && `${f.duration_min}min`].filter(Boolean).join(' · ') || '—'}
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export function FeedingDiapers() {
         </CardContent>
       </Card>
 
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5 pb-2"><CardTitle className="text-base font-semibold">Fraldas</CardTitle></CardHeader>
         <CardContent className="pl-5 space-y-3">
           <div className="grid grid-cols-3 gap-2">
@@ -133,19 +133,19 @@ export function FeedingDiapers() {
               <button
                 key={k}
                 onClick={() => quickDiaper(k)}
-                className="bg-[#FFD1E7]/60 rounded-xl py-3 text-sm text-gray-800 hover:bg-[#FFD1E7]"
+                className="bg-primary/10 rounded-xl py-3 text-sm text-foreground hover:bg-primary/15"
               >
                 {label}
-                <span className="block text-xs text-gray-500">{diaperCounts[k]} hoje</span>
+                <span className="block text-xs text-muted-foreground">{diaperCounts[k]} hoje</span>
               </button>
             ))}
           </div>
           {diapers.length > 0 && (
             <div className="space-y-1">
               {diapers.slice(0, 5).map((d) => (
-                <div key={d.id} className="flex justify-between text-sm bg-white/60 rounded-lg px-3 py-2">
-                  <span className="text-gray-700">{fmtTime(d.changed_at)}</span>
-                  <span className="text-gray-800">{DIAPER_KINDS[d.kind] || d.kind}</span>
+                <div key={d.id} className="flex justify-between text-sm bg-white/[0.07] rounded-lg px-3 py-2">
+                  <span className="text-foreground/85">{fmtTime(d.changed_at)}</span>
+                  <span className="text-foreground">{DIAPER_KINDS[d.kind] || d.kind}</span>
                 </div>
               ))}
             </div>
@@ -154,14 +154,14 @@ export function FeedingDiapers() {
       </Card>
 
       <Dialog open={feedDialog.open} onOpenChange={(o) => setFeedDialog({ ...feedDialog, open: o })}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base">{FEED_KINDS[feedDialog.kind] || 'Mamada'}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <SuffixField label="Volume" suffix="ml" value={form.amount_ml} onChange={(v) => setForm({ ...form, amount_ml: v })} />
             <SuffixField label="Duração" suffix="min" value={form.duration_min} onChange={(v) => setForm({ ...form, duration_min: v })} />
-            <p className="text-xs text-gray-500">Preencha o que fizer sentido — campos opcionais.</p>
+            <p className="text-xs text-muted-foreground">Preencha o que fizer sentido — campos opcionais.</p>
           </div>
           <DialogFooter>
             <Button onClick={saveFeed} disabled={saving} className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-xl">
@@ -179,15 +179,15 @@ function SuffixField({
 }: { label: string; suffix: string; value: string; onChange: (v: string) => void }) {
   return (
     <div className="space-y-2">
-      <Label className="text-sm text-gray-700">{label}</Label>
-      <div className="flex items-center gap-2 bg-background rounded-xl h-12 pr-4 border border-input">
+      <Label className="text-sm text-foreground/85">{label}</Label>
+      <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
         <Input
           type="number"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
         />
-        <span className="text-sm text-gray-500">{suffix}</span>
+        <span className="text-sm text-muted-foreground">{suffix}</span>
       </div>
     </div>
   );

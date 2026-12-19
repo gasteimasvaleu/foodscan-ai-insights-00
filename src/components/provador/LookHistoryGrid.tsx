@@ -61,7 +61,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
 
   if (history.length === 0) {
     return (
-      <div className="bg-[#FFD1E7]/40 border border-primary/10 rounded-2xl p-6 text-center text-sm text-muted-foreground">
+      <div className="bg-primary/10 border border-primary/10 rounded-2xl p-6 text-center text-sm text-muted-foreground">
         Seus looks gerados aparecerão aqui.
       </div>
     );
@@ -74,7 +74,7 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
           <button
             key={item.id}
             onClick={() => setSelected(item)}
-            className="aspect-square rounded-xl overflow-hidden bg-white border border-primary/10 shadow-sm hover:shadow-md transition active:scale-95"
+            className="aspect-square rounded-xl overflow-hidden bg-card border border-primary/10 shadow-sm hover:shadow-md transition active:scale-95"
           >
             <img
               src={item.result_url}
@@ -87,13 +87,13 @@ export default function LookHistoryGrid({ history, loading, onDelete }: Props) {
       </div>
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent className="bg-white/70 backdrop-blur-md border-primary/20 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm rounded-3xl">
+        <DialogContent className="bg-popover backdrop-blur-md border-primary/20 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-base font-normal">Seu look</DialogTitle>
           </DialogHeader>
           {selected && (
             <div className="space-y-4">
-              <div className="rounded-2xl overflow-hidden bg-white border border-primary/10">
+              <div className="rounded-2xl overflow-hidden bg-card border border-primary/10">
                 <img
                   src={selected.result_url}
                   alt="Look gerado"

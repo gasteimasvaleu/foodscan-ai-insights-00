@@ -61,11 +61,11 @@ export function RoutineGenerator() {
   };
 
   return (
-    <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+    <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
       <CardHeader className="pl-5 pb-2"><CardTitle className="text-base font-semibold">Gerador de rotina</CardTitle></CardHeader>
       <CardContent className="pl-5 space-y-4">
         <div className="space-y-2">
-          <Label className="text-sm text-gray-700">Idade</Label>
+          <Label className="text-sm text-foreground/85">Idade</Label>
           <SectionPicker
             title="Idade"
             placeholder="Selecione"
@@ -77,16 +77,16 @@ export function RoutineGenerator() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
-            <Label className="text-sm text-gray-700">Acordar</Label>
+            <Label className="text-sm text-foreground/85">Acordar</Label>
             <Input type="time" value={wake} onChange={(e) => setWake(e.target.value)} className="text-base h-12 rounded-xl appearance-none text-left" />
           </div>
           <div className="space-y-2">
-            <Label className="text-sm text-gray-700">Dormir</Label>
+            <Label className="text-sm text-foreground/85">Dormir</Label>
             <Input type="time" value={bed} onChange={(e) => setBed(e.target.value)} className="text-base h-12 rounded-xl appearance-none text-left" />
           </div>
         </div>
         <div className="space-y-2">
-          <Label className="text-sm text-gray-700">Sonecas (opcional)</Label>
+          <Label className="text-sm text-foreground/85">Sonecas (opcional)</Label>
           <SectionPicker
             title="Sonecas"
             placeholder="Sugerido p/ idade"
@@ -103,11 +103,11 @@ export function RoutineGenerator() {
         {items.length > 0 && (
           <div className="space-y-2">
             {items.map((it, i) => (
-              <div key={i} className="bg-white/60 rounded-xl px-3 py-2 flex gap-3">
+              <div key={i} className="bg-white/[0.07] rounded-xl px-3 py-2 flex gap-3">
                 <span className="text-sm text-[#FD46A1] w-12 shrink-0">{it.time}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">{it.activity}</p>
-                  <p className="text-xs text-gray-600">{it.note}</p>
+                  <p className="text-sm text-foreground">{it.activity}</p>
+                  <p className="text-xs text-muted-foreground">{it.note}</p>
                 </div>
               </div>
             ))}

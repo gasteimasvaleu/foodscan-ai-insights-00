@@ -24,18 +24,18 @@ export const PospartoPanel = () => {
     <div className="space-y-3">
       <a
         href="tel:188"
-        className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-red-50 border-2 border-red-200 active:scale-[0.99] transition"
+        className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-red-500/15 border-2 border-red-400/25 active:scale-[0.99] transition"
       >
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center">
-            <Phone className="w-4 h-4 text-red-600" />
+          <div className="w-9 h-9 rounded-full bg-red-500/15 flex items-center justify-center">
+            <Phone className="w-4 h-4 text-red-300" />
           </div>
           <div>
-            <p className="text-sm font-medium text-red-700">{c.emergency.title}</p>
-            <p className="text-xs text-red-600">{c.emergency.cvv}</p>
+            <p className="text-sm font-medium text-red-300">{c.emergency.title}</p>
+            <p className="text-xs text-red-300">{c.emergency.cvv}</p>
           </div>
         </div>
-        <span className="text-sm font-semibold text-red-700">Ligar 188</span>
+        <span className="text-sm font-semibold text-red-300">Ligar 188</span>
       </a>
 
       <SectionPicker options={options} value={tab} onChange={setTab} />

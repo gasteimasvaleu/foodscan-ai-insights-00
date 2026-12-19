@@ -230,7 +230,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-sm bg-white/70 backdrop-blur-md border-2 border-[#FD46A1]/30 rounded-3xl shadow-2xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-sm bg-popover backdrop-blur-md border-2 border-[#FD46A1]/30 rounded-3xl shadow-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-foreground">
             {initial ? "Editar lançamento" : "Novo lançamento"}
@@ -239,7 +239,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
 
         <div className="space-y-4">
           {/* Tipo */}
-          <div className="grid grid-cols-2 gap-2 p-1 bg-[#FFD1E7]/30 rounded-2xl">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-primary/10 rounded-2xl">
             <button
               onClick={() => setKind("receita")}
               className={cn(
@@ -282,7 +282,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
               <SelectTrigger className="text-base h-12 rounded-xl">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-white">
+              <SelectContent className="bg-popover">
                 {categoriesForKind(kind).map((c) => (
                   <SelectItem key={c} value={c}>
                     {c}
@@ -306,7 +306,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
               />
               {displayedReceipt ? (
                 <>
-                  <div className="relative rounded-2xl overflow-hidden border border-[#FFD1E7] bg-white">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card">
                     <img
                       src={displayedReceipt}
                       alt="Comprovante"
@@ -344,7 +344,7 @@ export function TransactionModal({ open, onOpenChange, dateKey, initial, onSave 
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/40 hover:bg-white/70 transition flex flex-col items-center justify-center gap-1.5 py-6 text-foreground/70"
+                  className="w-full rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/[0.07] hover:bg-white/[0.12] transition flex flex-col items-center justify-center gap-1.5 py-6 text-foreground/70"
                 >
                   <ImagePlus className="h-6 w-6 text-[#FD46A1]" />
                   <span className="text-sm font-medium">Toque para adicionar foto</span>

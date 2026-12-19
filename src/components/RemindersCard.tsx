@@ -152,7 +152,7 @@ export function RemindersCard({ userId }: RemindersCardProps) {
   };
 
   return (
-    <Card className="mb-8 bg-[#FFD1E7] rounded-3xl shadow-xl border border-white/20">
+    <Card className="mb-8 glass-panel rounded-3xl">
       <CardHeader>
         <CardTitle className="text-center text-2xl font-semibold">Lembretes</CardTitle>
         <CardDescription className="text-center">Gerencie seus lembretes de saúde e bem-estar</CardDescription>
@@ -162,15 +162,15 @@ export function RemindersCard({ userId }: RemindersCardProps) {
           {/* Adicionar Lembrete */}
           <Dialog open={addOpen} onOpenChange={(open) => { setAddOpen(open); if (!open) resetForm(); }}>
             <DialogTrigger asChild>
-              <div className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
-                <Plus className="h-8 w-8 text-pink-500 shrink-0" />
+              <div className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
+                <Plus className="h-8 w-8 text-pink-400 shrink-0" />
                 <div>
                   <p className="font-semibold">Adicionar Lembrete</p>
                   <p className="text-xs text-muted-foreground">Crie um novo lembrete</p>
                 </div>
               </div>
             </DialogTrigger>
-            <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+            <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Novo Lembrete</DialogTitle>
               </DialogHeader>
@@ -269,15 +269,15 @@ export function RemindersCard({ userId }: RemindersCardProps) {
           {reminders.length > 0 && (
             <Dialog open={viewOpen} onOpenChange={setViewOpen}>
               <DialogTrigger asChild>
-                <div className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
-                  <Eye className="h-8 w-8 text-pink-500 shrink-0" />
+                <div className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all">
+                  <Eye className="h-8 w-8 text-pink-400 shrink-0" />
                   <div>
                     <p className="font-semibold">Visualizar Lembretes</p>
                     <p className="text-xs text-muted-foreground">{reminders.length} lembrete{reminders.length !== 1 ? "s" : ""} ativo{reminders.length !== 1 ? "s" : ""}</p>
                   </div>
                 </div>
               </DialogTrigger>
-              <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+              <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Meus Lembretes</DialogTitle>
                 </DialogHeader>
@@ -287,9 +287,9 @@ export function RemindersCard({ userId }: RemindersCardProps) {
                     return (
                       <div
                         key={reminder.id}
-                        className="bg-[#F9FAFB] rounded-xl p-4 flex items-start gap-3"
+                        className="bg-white/[0.06] rounded-xl p-4 flex items-start gap-3"
                       >
-                        <Icon className="h-5 w-5 text-pink-500 mt-0.5 shrink-0" />
+                        <Icon className="h-5 w-5 text-pink-400 mt-0.5 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="font-semibold text-sm truncate">{reminder.title}</p>
                           <p className="text-xs text-muted-foreground">
@@ -302,7 +302,7 @@ export function RemindersCard({ userId }: RemindersCardProps) {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="shrink-0 h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50"
+                          className="shrink-0 h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-500/15"
                           onClick={() => handleDelete(reminder.id)}
                         >
                           <Trash2 className="h-4 w-4" />

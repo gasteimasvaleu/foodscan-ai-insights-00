@@ -45,7 +45,7 @@ const TryOnUpload: React.FC<TryOnUploadProps> = ({
 
       <div
         className={cn(
-          "relative w-full aspect-[3/4] rounded-3xl overflow-hidden border-2 border-dashed border-[#FA1690]/30 bg-[#FFD1E7]/40 flex items-center justify-center",
+          "relative w-full aspect-[3/4] rounded-3xl overflow-hidden border-2 border-dashed border-[#FA1690]/30 bg-primary/10 flex items-center justify-center",
           disabled && "opacity-60 pointer-events-none",
         )}
       >
@@ -63,7 +63,7 @@ const TryOnUpload: React.FC<TryOnUploadProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md text-sm font-semibold text-foreground shadow"
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full liquid-glass text-sm font-semibold text-foreground shadow"
             >
               Trocar
             </button>
@@ -74,7 +74,7 @@ const TryOnUpload: React.FC<TryOnUploadProps> = ({
             onClick={() => inputRef.current?.click()}
             className="flex flex-col items-center gap-3 text-[#FD46A1] px-6 py-8"
           >
-            <div className="w-14 h-14 rounded-full bg-white/80 flex items-center justify-center shadow">
+            <div className="w-14 h-14 rounded-full bg-white/[0.07] flex items-center justify-center shadow">
               <ImagePlus size={26} />
             </div>
             <span className="text-sm font-semibold">Enviar foto</span>

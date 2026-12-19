@@ -35,7 +35,7 @@ export function MatDatePicker({ value, onChange, placeholder = 'Selecionar data'
           type="button"
           variant="outline"
           className={cn(
-            'w-full h-12 rounded-xl bg-white text-base font-normal justify-between px-4 text-left border border-input',
+            'w-full h-12 rounded-xl bg-card text-base font-normal justify-between px-4 text-left border border-input',
             !date && 'text-muted-foreground',
             className,
           )}
@@ -46,7 +46,7 @@ export function MatDatePicker({ value, onChange, placeholder = 'Selecionar data'
           <CalendarIcon className="h-4 w-4 opacity-60 shrink-0 ml-2" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0 bg-white z-50" align="start">
+      <PopoverContent className="w-auto p-0 bg-popover z-50" align="start">
         <Calendar
           mode="single"
           locale={ptBR}

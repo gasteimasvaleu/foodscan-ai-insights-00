@@ -74,7 +74,7 @@ const Produto = () => {
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={produto.nome} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
-        <div className="aspect-square bg-[#FFD1E7] rounded-3xl overflow-hidden">
+        <div className="aspect-square bg-primary/15 rounded-3xl overflow-hidden">
           {produto.foto_url ? (
             <img src={produto.foto_url} alt={produto.nome} className="w-full h-full object-cover" />
           ) : (
@@ -82,7 +82,7 @@ const Produto = () => {
           )}
         </div>
 
-        <div className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+        <div className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
           <div className="pl-5 pr-4 py-4 space-y-3">
             <div className="space-y-1">
               <h2 className="text-base font-semibold leading-snug">{produto.nome}</h2>
@@ -95,7 +95,7 @@ const Produto = () => {
               )}
             </div>
 
-            <div className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-4">
+            <div className="rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-4">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-2xl font-bold text-[#FD46A1]">{formatBRL(preco)}</span>
                 {hasPromo && (

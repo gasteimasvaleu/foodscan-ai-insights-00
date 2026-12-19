@@ -84,7 +84,7 @@ export function EditProfileDialog({ open, onOpenChange, userId, initial, onSaved
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl">
+      <DialogContent className="left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-popover backdrop-blur-md border-2 border-[#FD46A1] shadow-xl">
         <DialogHeader>
           <DialogTitle>Editar Perfil</DialogTitle>
         </DialogHeader>

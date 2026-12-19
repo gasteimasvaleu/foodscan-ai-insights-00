@@ -50,15 +50,15 @@ export function FinanceCalendar({ month, onMonthChange, transactions, onSelectDa
   const next = () => onMonthChange(new Date(month.getFullYear(), month.getMonth() + 1, 1));
 
   return (
-    <div className="rounded-3xl bg-white border border-[#FFD1E7] shadow-sm shadow-pink-100 p-4">
+    <div className="rounded-3xl bg-card border border-white/10 shadow-sm shadow-black/20 p-4">
       <div className="flex items-center justify-between mb-3">
-        <Button variant="ghost" size="icon" onClick={prev} className="h-9 w-9 rounded-full hover:bg-[#FFD1E7]/40">
+        <Button variant="ghost" size="icon" onClick={prev} className="h-9 w-9 rounded-full hover:bg-primary/10">
           <ChevronLeft className="h-5 w-5 text-[#FD46A1]" />
         </Button>
         <div className="text-base font-semibold text-foreground capitalize">
           {MONTH_NAMES[month.getMonth()]} {month.getFullYear()}
         </div>
-        <Button variant="ghost" size="icon" onClick={next} className="h-9 w-9 rounded-full hover:bg-[#FFD1E7]/40">
+        <Button variant="ghost" size="icon" onClick={next} className="h-9 w-9 rounded-full hover:bg-primary/10">
           <ChevronRight className="h-5 w-5 text-[#FD46A1]" />
         </Button>
       </div>
@@ -82,13 +82,13 @@ export function FinanceCalendar({ month, onMonthChange, transactions, onSelectDa
               onClick={() => onSelectDay(cell.key!)}
               className={cn(
                 "aspect-square rounded-xl flex flex-col items-center justify-center gap-1 text-sm transition-all active:scale-95",
-                "hover:bg-[#FFD1E7]/40",
-                isToday && "ring-2 ring-[#FD46A1] bg-[#FFD1E7]/50 font-semibold"
+                "hover:bg-primary/10",
+                isToday && "ring-2 ring-[#FD46A1] bg-primary/10 font-semibold"
               )}
             >
               <span className="text-foreground">{cell.day}</span>
               <div className="flex gap-1 h-1.5">
-                {marks?.receita && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                {marks?.receita && <span className="w-1.5 h-1.5 rounded-full bg-volt" />}
                 {marks?.despesa && <span className="w-1.5 h-1.5 rounded-full bg-[#FD46A1]" />}
               </div>
             </button>
@@ -98,7 +98,7 @@ export function FinanceCalendar({ month, onMonthChange, transactions, onSelectDa
 
       <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" /> Receita
+          <span className="w-2 h-2 rounded-full bg-volt" /> Receita
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#FD46A1]" /> Despesa

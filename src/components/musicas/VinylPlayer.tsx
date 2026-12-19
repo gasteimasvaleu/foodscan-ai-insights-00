@@ -153,7 +153,7 @@ export const VinylPlayer = ({ playlist }: VinylPlayerProps) => {
             }`}
           >
             <div
-              className={`w-14 h-14 rounded-full bg-white/95 shadow-xl flex items-center justify-center transition-all ${
+              className={`w-14 h-14 rounded-full bg-white/[0.07] shadow-xl flex items-center justify-center transition-all ${
                 isPlaying
                   ? "opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100"
                   : "opacity-100 scale-100"
@@ -259,7 +259,7 @@ export const VinylPlayer = ({ playlist }: VinylPlayerProps) => {
             Nenhuma faixa nessa playlist ainda.
           </div>
         ) : (
-          <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-2 max-h-60 overflow-y-auto space-y-1">
+          <div className="bg-white/[0.07] backdrop-blur-sm rounded-2xl p-2 max-h-60 overflow-y-auto space-y-1">
             {faixas.map((f, i) => {
               const active = i === currentIndex;
               return (
@@ -270,7 +270,7 @@ export const VinylPlayer = ({ playlist }: VinylPlayerProps) => {
                     setIsPlaying(true);
                   }}
                   className={`w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl transition ${
-                    active ? "bg-[#FD46A1] text-white" : "hover:bg-white/70"
+                    active ? "bg-[#FD46A1] text-white" : "hover:bg-white/[0.12]"
                   }`}
                 >
                   <span className={`text-xs font-mono w-6 ${active ? "text-white/80" : "text-muted-foreground"}`}>

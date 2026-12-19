@@ -117,6 +117,7 @@ export const DailyAssessmentSummaryCard = ({ variant = 'slide' }: DailyAssessmen
     return (
       <>
         <BentoCard
+          tone="graph"
           title="Peso"
           aside={
             loading || bDelta === null
@@ -152,7 +153,7 @@ export const DailyAssessmentSummaryCard = ({ variant = 'slide' }: DailyAssessmen
                   <polyline
                     points={line}
                     fill="none"
-                    stroke="hsl(var(--primary))"
+                    stroke="hsl(var(--volt))"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -340,7 +341,7 @@ interface WeightDialogProps {
 const WeightDialog = ({ open, onOpenChange, value, onChange, onSave, saving }: WeightDialogProps) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent
-      className="bg-white/70 backdrop-blur-md max-w-sm rounded-3xl"
+      className="w-[calc(100%-2rem)] max-w-sm"
       onClick={(e) => e.stopPropagation()}
     >
       <DialogHeader>
@@ -348,7 +349,7 @@ const WeightDialog = ({ open, onOpenChange, value, onChange, onSave, saving }: W
       </DialogHeader>
       <div className="space-y-3 pt-1">
         <label className="block">
-          <span className="text-sm text-slate-700">Peso atual (kg)</span>
+          <span className="text-sm text-muted-foreground">Peso atual (kg)</span>
           <Input
             type="number"
             inputMode="decimal"

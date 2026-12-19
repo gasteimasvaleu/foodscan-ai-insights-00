@@ -12,3 +12,9 @@
 
 ## Home bento
 - Home-specific bento layout pieces live in `src/components/home`; metric components keep their data/actions and default `slide` variant — separates layout from data and preserves the pre-bento restore path.
+
+## Tema escuro de vidro
+- O app tem um único tema, escuro: fundo `#202231` (`bg-background`) em todas as páginas. Nunca usar fundos claros (`bg-white`, `bg-gray-*`, `#FFD1E7`) nem `text-gray-*`/`text-black`; usar `text-foreground` e `text-muted-foreground`.
+- Cartões: `glass-panel` (neutro) ou `glow-card` + `glow-pink|blue|violet|lime|graph` (com cor). Só o que flutua sobre conteúdo (menu, folhas) usa `liquid-glass`, porque blur em muitos cartões trava a rolagem no Android.
+- Rosa choque (`primary`) é ação; verde-limão (`volt`) é progresso, item ativo e conquista. Texto sobre `bg-volt` usa `text-volt-foreground`.
+- Menu inferior: `src/components/BottomNav.tsx` (5 posições, câmera no centro); as demais áreas ficam em `src/components/MoreSheet.tsx` — toda rota nova do app entra lá.

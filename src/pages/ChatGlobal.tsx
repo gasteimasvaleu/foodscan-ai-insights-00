@@ -285,7 +285,7 @@ export default function ChatGlobal() {
     <div className="fixed inset-0 flex flex-col bg-background">
       {/* Header */}
       <div
-        className="flex items-center gap-3 px-4 py-3 border-b bg-white shadow-sm shrink-0"
+        className="flex items-center gap-3 px-4 py-3 border-b bg-background/80 backdrop-blur-xl shadow-sm shrink-0"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.75rem)" }}
       >
         <Button variant="ghost" size="icon" onClick={() => navigate("/comunidade")}>
@@ -335,7 +335,7 @@ export default function ChatGlobal() {
                       className={`rounded-2xl px-3 py-2 text-base break-words [overflow-wrap:anywhere] overflow-hidden ${
                         isMine
                           ? "bg-[#FD46A1] text-white rounded-br-md"
-                          : "bg-[#FFD1E7] text-gray-800 rounded-bl-md"
+                          : "bg-primary/15 text-foreground rounded-bl-md"
                       }`}
                     >
                       {m.image_url && (
@@ -376,7 +376,7 @@ export default function ChatGlobal() {
 
       {/* Input */}
       <div
-        className="border-t bg-white p-3 shrink-0"
+        className="border-t bg-background/80 backdrop-blur-xl p-3 shrink-0"
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
       >
         <ChatInputBar

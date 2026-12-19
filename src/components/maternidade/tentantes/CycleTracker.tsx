@@ -122,7 +122,7 @@ export function CycleTracker() {
   return (
     <div className="space-y-4">
       {stats && (
-        <Card className="border-none bg-[#FFD1E7]">
+        <Card className="border-none glass-panel">
           <CardContent className="pt-6 grid grid-cols-3 gap-2 text-center">
             <Stat label="Duração média" value={`${stats.avg}d`} />
             <Stat label="Variação" value={`±${stats.sd.toFixed(1)}d`} />
@@ -138,14 +138,14 @@ export function CycleTracker() {
         Registrar novo ciclo
       </Button>
 
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5">
           <CardTitle className="text-base font-semibold">Histórico</CardTitle>
           <CardDescription>Últimos ciclos registrados</CardDescription>
         </CardHeader>
         <CardContent className="pl-5">
           {cycles.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#FD46A1]/20 bg-[#FFD1E7]/20 p-4 text-center">
+            <div className="rounded-xl border border-dashed border-[#FD46A1]/20 bg-primary/10 p-4 text-center">
               <p className="text-sm text-muted-foreground">Nenhum ciclo registrado ainda.</p>
             </div>
           ) : (
@@ -156,13 +156,13 @@ export function CycleTracker() {
                 return (
                   <div
                     key={c.id}
-                    className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-4 space-y-3"
+                    className="rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-sm">{fmtDate(c.cycle_start_date)}</span>
-                          <Badge className="text-[10px] px-1.5 py-0 bg-[#FFD1E7]/60 text-[#FD46A1] border border-[#FD46A1]/20 hover:bg-[#FFD1E7]/60">
+                          <Badge className="text-[10px] px-1.5 py-0 bg-primary/10 text-[#FD46A1] border border-[#FD46A1]/20 hover:bg-primary/10">
                             Ciclo {c.cycle_length_days}d
                           </Badge>
                         </div>
@@ -180,7 +180,7 @@ export function CycleTracker() {
                         variant="ghost"
                         size="icon"
                         onClick={() => remove(c.id)}
-                        className="shrink-0 h-8 w-8 text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+                        className="shrink-0 h-8 w-8 text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-primary/10"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -189,12 +189,12 @@ export function CycleTracker() {
                     {visibleSymptoms.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {visibleSymptoms.map((s) => (
-                          <Badge key={s} variant="secondary" className="bg-white text-gray-700 text-[10px]">
+                          <Badge key={s} variant="secondary" className="bg-card text-foreground/85 text-[10px]">
                             {s}
                           </Badge>
                         ))}
                         {extraSymptoms > 0 && (
-                          <Badge variant="secondary" className="bg-white text-gray-700 text-[10px]">
+                          <Badge variant="secondary" className="bg-card text-foreground/85 text-[10px]">
                             +{extraSymptoms}
                           </Badge>
                         )}
@@ -216,21 +216,21 @@ export function CycleTracker() {
       </Card>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base">Novo ciclo</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">1º dia da menstruação</Label>
+              <Label className="text-sm text-foreground/85">1º dia da menstruação</Label>
               <MatDatePicker
                 value={form.cycle_start_date}
                 onChange={(v) => setForm({ ...form, cycle_start_date: v })}
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Duração do ciclo</Label>
-              <div className="flex items-center gap-2 bg-background rounded-xl h-12 pr-4 border border-input">
+              <Label className="text-sm text-foreground/85">Duração do ciclo</Label>
+              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
                 <Input
                   type="number"
                   min={20}
@@ -239,12 +239,12 @@ export function CycleTracker() {
                   onChange={(e) => setForm({ ...form, cycle_length_days: Number(e.target.value) || 28 })}
                   className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
                 />
-                <span className="text-sm text-gray-500">dias</span>
+                <span className="text-sm text-muted-foreground">dias</span>
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Duração da menstruação</Label>
-              <div className="flex items-center gap-2 bg-background rounded-xl h-12 pr-4 border border-input">
+              <Label className="text-sm text-foreground/85">Duração da menstruação</Label>
+              <div className="flex items-center gap-2 bg-white/[0.06] rounded-xl h-12 pr-4 border border-input">
                 <Input
                   type="number"
                   min={1}
@@ -253,11 +253,11 @@ export function CycleTracker() {
                   onChange={(e) => setForm({ ...form, period_length_days: Number(e.target.value) || 5 })}
                   className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
                 />
-                <span className="text-sm text-gray-500">dias</span>
+                <span className="text-sm text-muted-foreground">dias</span>
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Fluxo</Label>
+              <Label className="text-sm text-foreground/85">Fluxo</Label>
               <Select value={form.flow} onValueChange={(v) => setForm({ ...form, flow: v })}>
                 <SelectTrigger className="text-base h-12 rounded-xl">
                   <SelectValue />
@@ -270,7 +270,7 @@ export function CycleTracker() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Humor (opcional)</Label>
+              <Label className="text-sm text-foreground/85">Humor (opcional)</Label>
               <Input
                 value={form.mood}
                 onChange={(e) => setForm({ ...form, mood: e.target.value })}
@@ -279,7 +279,7 @@ export function CycleTracker() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Sintomas</Label>
+              <Label className="text-sm text-foreground/85">Sintomas</Label>
               <div className="flex flex-wrap gap-2">
                 {SYMPTOMS.map((s) => (
                   <button
@@ -289,7 +289,7 @@ export function CycleTracker() {
                     className={`text-xs px-3 py-1.5 rounded-lg border ${
                       form.symptoms.includes(s)
                         ? 'bg-[#FD46A1] text-white border-[#FD46A1]'
-                        : 'bg-white text-gray-700 border-gray-200'
+                        : 'bg-card text-foreground/85 border-white/10'
                     }`}
                   >
                     {s}
@@ -298,7 +298,7 @@ export function CycleTracker() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Notas</Label>
+              <Label className="text-sm text-foreground/85">Notas</Label>
               <Textarea
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -322,7 +322,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-base font-medium text-[#FD46A1]">{value}</p>
-      <p className="text-[10px] text-gray-600">{label}</p>
+      <p className="text-[10px] text-muted-foreground">{label}</p>
     </div>
   );
 }

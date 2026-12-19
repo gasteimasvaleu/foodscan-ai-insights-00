@@ -182,7 +182,7 @@ const Loja = () => {
               </Button>
             </div>
             {filteredResults.length === 0 ? (
-              <div className="bg-white/60 rounded-2xl p-8 text-center">
+              <div className="bg-white/[0.07] rounded-2xl p-8 text-center">
                 <p className="text-sm text-muted-foreground">
                   Nenhum produto encontrado.
                 </p>
@@ -223,7 +223,7 @@ const Loja = () => {
 
       {/* Drawer Categoria */}
       <Drawer open={isCategoryDrawerOpen} onOpenChange={setIsCategoryDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
           <DrawerHeader className="px-0 pt-3 pb-2 text-center">
             <DrawerTitle className="text-base font-semibold">
               Selecionar Categoria
@@ -272,7 +272,7 @@ const Loja = () => {
         open={isSubcategoryDrawerOpen}
         onOpenChange={setIsSubcategoryDrawerOpen}
       >
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
           <DrawerHeader className="px-0 pt-3 pb-2 text-center">
             <DrawerTitle className="text-base font-semibold">
               Selecionar Subcategoria

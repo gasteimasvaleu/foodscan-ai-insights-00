@@ -23,7 +23,7 @@ export const FastFoodSelector = ({ options, onSelect, onCancel }: Props) => {
           <button
             key={opt.id}
             onClick={() => onSelect(opt)}
-            className="text-left bg-white/80 border border-primary/15 rounded-2xl p-4 shadow hover:bg-white transition-colors flex items-center gap-3"
+            className="text-left bg-white/[0.07] border border-primary/15 rounded-2xl p-4 shadow hover:bg-white/[0.12] transition-colors flex items-center gap-3"
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1 flex-wrap">

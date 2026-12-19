@@ -35,19 +35,19 @@ export const DueDateCalculator = () => {
   const progress = Math.min(100, (currentWeek / 40) * 100);
 
   return (
-    <div className="bg-[#FFD1E7] rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-5 space-y-4">
       <div>
-        <h3 className="text-base text-gray-800">Calculadora de DPP</h3>
-        <p className="text-xs text-gray-600 mt-0.5">Calcule a data provável do parto</p>
+        <h3 className="text-base text-foreground">Calculadora de DPP</h3>
+        <p className="text-xs text-muted-foreground mt-0.5">Calcule a data provável do parto</p>
       </div>
 
       <div className="space-y-2">
-        <label className="text-sm text-gray-700">Data da última menstruação</label>
+        <label className="text-sm text-foreground/85">Data da última menstruação</label>
         <MatDatePicker
           value={lastPeriod}
           onChange={setLastPeriod}
           placeholder="Selecionar data"
-          className="bg-white/70 backdrop-blur-md border-white/60"
+          className="bg-white/[0.07] backdrop-blur-md border-white/10"
         />
       </div>
 
@@ -60,29 +60,29 @@ export const DueDateCalculator = () => {
       </Button>
 
       {dueDate && (
-        <div className="space-y-3 pt-3 border-t border-white/60">
+        <div className="space-y-3 pt-3 border-t border-white/10">
           <div className="text-center">
-            <p className="text-xs text-gray-600">Data Provável do Parto</p>
+            <p className="text-xs text-muted-foreground">Data Provável do Parto</p>
             <p className="text-xl font-semibold text-[#FD46A1]">
               {format(dueDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-2.5">
-              <p className="text-[10px] text-gray-600">Semana</p>
+            <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-2.5">
+              <p className="text-[10px] text-muted-foreground">Semana</p>
               <p className="font-semibold text-[#FD46A1]">{currentWeek}</p>
             </div>
-            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-2.5">
-              <p className="text-[10px] text-gray-600">Dias restantes</p>
+            <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-2.5">
+              <p className="text-[10px] text-muted-foreground">Dias restantes</p>
               <p className="font-semibold text-[#FD46A1]">{daysRemaining}</p>
             </div>
-            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-2.5">
-              <p className="text-[10px] text-gray-600">Trimestre</p>
+            <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-2.5">
+              <p className="text-[10px] text-muted-foreground">Trimestre</p>
               <p className="font-semibold text-[#FD46A1]">{trimester}º</p>
             </div>
           </div>
           <div className="space-y-1">
-            <div className="flex justify-between text-xs text-gray-700">
+            <div className="flex justify-between text-xs text-foreground/85">
               <span>Progresso</span>
               <span>{Math.round(progress)}%</span>
             </div>

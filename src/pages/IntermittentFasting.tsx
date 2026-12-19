@@ -233,7 +233,7 @@ const IntermittentFasting = () => {
         <AppPageHeader title="Jejum Intermitente" icon={Timer} />
         {user && <WhatsAppNotice userId={user.id} />}
 
-        <AppSection title="Timer de jejum" tone="dark" aside={activeFast ? <span className="flex items-center gap-1.5 text-[11px] text-bento-on/70"><span className={`h-1.5 w-1.5 rounded-full ${completed ? 'bg-metric-water' : 'bg-metric-fasting'}`} />{completed ? 'Meta atingida' : 'Em jejum'}</span> : undefined}>
+        <AppSection title="Timer de jejum" tone="violet" aside={activeFast ? <span className="flex items-center gap-1.5 text-[11px] text-bento-on/70"><span className={`h-1.5 w-1.5 rounded-full ${completed ? 'bg-metric-water' : 'bg-metric-fasting'}`} />{completed ? 'Meta atingida' : 'Em jejum'}</span> : undefined}>
           {!activeFast && <button type="button" onClick={() => { setPendingProtocol(selectedProtocol.label); setIsProtocolDrawerOpen(true); }} className="flex h-10 w-full items-center justify-between rounded-full border border-bento-glass/15 bg-bento-glass/10 px-4 text-xs text-bento-on"><span>Protocolo {selectedProtocol.label}</span><ChevronDown className="h-4 w-4" /></button>}
           {activeFast && <p className="text-center text-xs text-bento-on/60">Protocolo {activeFast.protocol}</p>}
           <div className="relative mx-auto mt-2 flex h-40 w-40 items-center justify-center">
@@ -256,7 +256,7 @@ const IntermittentFasting = () => {
       </main>
 
       <Drawer open={isProtocolDrawerOpen} onOpenChange={setIsProtocolDrawerOpen}>
-        <DrawerContent className="mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-primary bg-white/70 shadow-xl backdrop-blur-md"><DrawerHeader><DrawerTitle className="text-center text-foreground">Selecionar protocolo</DrawerTitle></DrawerHeader><div className="px-4"><WheelPicker value={pendingProtocol} onChange={setPendingProtocol} options={PROTOCOLS.map(p => ({ label: `${p.label} (${p.hours}h jejum)`, value: p.label }))} /></div><DrawerFooter className="flex-row gap-2"><Button variant="outline" className="h-10 flex-1 rounded-full" onClick={() => setIsProtocolDrawerOpen(false)}>Cancelar</Button><Button className="h-10 flex-1 rounded-full" onClick={() => { const proto = PROTOCOLS.find(p => p.label === pendingProtocol); if (proto) setSelectedProtocol(proto); setIsProtocolDrawerOpen(false); }}>Confirmar</Button></DrawerFooter></DrawerContent>
+        <DrawerContent className="mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-2 border-primary bg-popover shadow-xl backdrop-blur-md"><DrawerHeader><DrawerTitle className="text-center text-foreground">Selecionar protocolo</DrawerTitle></DrawerHeader><div className="px-4"><WheelPicker value={pendingProtocol} onChange={setPendingProtocol} options={PROTOCOLS.map(p => ({ label: `${p.label} (${p.hours}h jejum)`, value: p.label }))} /></div><DrawerFooter className="flex-row gap-2"><Button variant="outline" className="h-10 flex-1 rounded-full" onClick={() => setIsProtocolDrawerOpen(false)}>Cancelar</Button><Button className="h-10 flex-1 rounded-full" onClick={() => { const proto = PROTOCOLS.find(p => p.label === pendingProtocol); if (proto) setSelectedProtocol(proto); setIsProtocolDrawerOpen(false); }}>Confirmar</Button></DrawerFooter></DrawerContent>
       </Drawer>
     </div>
   );

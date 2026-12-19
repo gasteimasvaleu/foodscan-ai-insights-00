@@ -3,105 +3,67 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema único escuro: fundo #202231 com painéis de vidro. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    color-scheme: dark;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --background: 232.9 21% 15.9%;
+    --foreground: 240 20% 97%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: 233 17% 21.5%;
+    --card-foreground: 240 20% 97%;
 
-    --primary: 337 98% 64%;
+    --popover: 233 19% 19.5%;
+    --popover-foreground: 240 20% 97%;
+
+    --primary: 330 98% 63.3%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 233 15% 27%;
+    --secondary-foreground: 240 20% 97%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 233 15% 26%;
+    --muted-foreground: 235 14% 73%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 233 15% 29%;
+    --accent-foreground: 240 20% 97%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Verde-limão: progresso, item ativo e conquistas. Rosa: ações. */
+    --volt: 73 100% 62%;
+    --volt-foreground: 72 60% 9%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 233 13% 30%;
+    --input: 233 13% 33%;
+    --ring: 330 98% 63.3%;
+
+    --radius: 0.875rem;
 
     /* Home bento */
-    --bento-dark: 230 22% 16%;
+    --bento-dark: 233 22% 13%;
     --bento-dark-foreground: 0 0% 100%;
     --bento-on-color: 0 0% 100%;
     --bento-glass: 0 0% 100%;
-    --shadow-bento: 0 1px 2px hsl(230 30% 15% / 0.04), 0 10px 24px -14px hsl(230 30% 15% / 0.16);
-    --metric-water: 199 89% 44%;
-    --metric-fasting: 262 72% 58%;
-    --gradient-bento-dark: linear-gradient(145deg, hsl(230 22% 18%), hsl(230 20% 12%));
+    --shadow-bento: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.2), 0 18px 36px -24px rgb(0 0 0 / 0.65);
+    --metric-water: 199 92% 64%;
+    --metric-fasting: 258 92% 78%;
+    --gradient-bento-dark: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.045));
 
     /* Splash Screen Colors */
     --primary-glow: 330 100% 50%;
     --gradient-primary: linear-gradient(135deg, hsl(336 100% 40%), hsl(330 100% 50%), hsl(340 100% 45%));
     --gradient-animated: linear-gradient(135deg, hsl(336 100% 40%), hsl(330 100% 50%), hsl(340 100% 45%));
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 232.9 21% 14%;
+    --sidebar-foreground: 240 20% 92%;
+    --sidebar-primary: 330 98% 63.3%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 233 15% 26%;
+    --sidebar-accent-foreground: 240 20% 97%;
+    --sidebar-border: 233 13% 30%;
+    --sidebar-ring: 330 98% 63.3%;
   }
 }
 
@@ -178,7 +140,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: #F7FAFB;
+      background-color: #202231;
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
@@ -315,4 +277,125 @@
 @keyframes spinner-line-width {
   from, 20%, 70%, to { --spinner-line-width: 1rem; }
   50% { --spinner-line-width: 0.1rem; }
+}
+
+/* ─── Vidro ─────────────────────────────────────────────────────────────
+   .glass-panel: cartões da página. Sem backdrop-filter de propósito: atrás
+   deles só há a cor do fundo, e dezenas de blurs travam a rolagem no Android.
+   .liquid-glass: barras e folhas que flutuam sobre conteúdo (blur de verdade). */
+@layer components {
+  .glass-panel {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.05));
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: var(--shadow-bento);
+  }
+
+  .liquid-glass {
+    background: linear-gradient(180deg, rgb(58 61 85 / 0.74), rgb(36 38 55 / 0.82));
+    border: 1px solid rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05),
+      0 18px 40px -16px rgb(0 0 0 / 0.65),
+      0 2px 8px rgb(0 0 0 / 0.25);
+  }
+
+  /* Cartão com cor: degradê vertical da cor e núcleo escuro desfocado no meio. */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--glow-top) 0%, var(--glow-base) 36%, var(--glow-base) 74%, var(--glow-bottom) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      0 20px 40px -26px var(--glow-base);
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 7%;
+    right: 7%;
+    top: 7%;
+    bottom: -8%;
+    border-radius: 60px;
+    background: var(--glow-core);
+    filter: blur(26px);
+    pointer-events: none;
+  }
+  .glow-pink   { --glow-top: #ff86c0; --glow-base: #fd2f95; --glow-bottom: #ff6ab2; --glow-core: #33041f; }
+  .glow-blue   { --glow-top: #66b1ff; --glow-base: #1f7cf0; --glow-bottom: #5aa9ff; --glow-core: #04122c; }
+  .glow-violet { --glow-top: #a58cff; --glow-base: #6a45f5; --glow-bottom: #8f78ff; --glow-core: #110734; }
+  .glow-lime   { --glow-top: #b4d624; --glow-base: #86a800; --glow-bottom: #b9dc22; --glow-core: #121700; }
+  .glow-graph  { --glow-top: #8b8da6; --glow-base: #3b3d53; --glow-bottom: #55586f; --glow-core: #12131e; }
+
+  .glow-chip {
+    background: rgb(255 255 255 / 0.13);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+
+  /* ─── Menu inferior líquido ─── */
+  .liquid-nav {
+    bottom: max(10px, calc(env(safe-area-inset-bottom) - 8px));
+    width: min(calc(100vw - 24px), 420px);
+  }
+  .nav-bar {
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .liquid-control {
+    transition: color 220ms ease, transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+    -webkit-user-drag: none;
+  }
+  .liquid-control:active { transform: scale(0.94); }
+  .nav-bubble {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    z-index: 0;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.08));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      0 6px 16px -8px rgb(0 0 0 / 0.5);
+    transition:
+      transform 460ms cubic-bezier(0.34, 1.36, 0.5, 1),
+      width 460ms cubic-bezier(0.34, 1.36, 0.5, 1),
+      top 220ms ease, bottom 220ms ease,
+      opacity 200ms ease, background 200ms ease;
+  }
+  .nav-bubble[data-visible] { opacity: 1; }
+  .nav-bubble[data-pressed] {
+    top: -3px;
+    bottom: -3px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.12));
+    transition:
+      transform 90ms linear,
+      top 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      bottom 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 120ms ease, background 200ms ease;
+  }
+  .liquid-glass-sunset {
+    color: #fff;
+    background: linear-gradient(160deg, #ff8ac4 0%, #fd46a1 45%, #f0147f 100%);
+    border-color: rgb(255 255 255 / 0.35);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.55),
+      inset 0 -6px 12px rgb(160 0 80 / 0.35),
+      0 10px 24px -6px rgb(253 70 161 / 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-bubble, .nav-bubble[data-pressed], .liquid-control { transition-duration: 1ms; }
+  }
 }

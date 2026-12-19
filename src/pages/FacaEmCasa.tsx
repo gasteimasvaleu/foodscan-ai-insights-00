@@ -239,7 +239,7 @@ const FacaEmCasa = () => {
 
       {/* Histórico */}
       <Drawer open={historyOpen} onOpenChange={setHistoryOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/80 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-6 max-h-[80vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-6 max-h-[80vh]">
           <DrawerHeader className="px-0 pt-3 pb-2">
             <DrawerTitle className="text-base font-semibold">Suas receitas salvas</DrawerTitle>
           </DrawerHeader>

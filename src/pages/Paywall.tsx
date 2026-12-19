@@ -60,11 +60,11 @@ const Paywall = () => {
       <PaywallScreen
         contextBadge={
           reasonMessage || featureLabel ? (
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl px-4 py-2.5 text-center shadow-sm border border-white/40">
+            <div className="bg-white/[0.07] backdrop-blur-md rounded-2xl px-4 py-2.5 text-center shadow-sm border border-white/10">
               {featureLabel && (
                 <p className="text-[11px] text-muted-foreground mb-0.5">{featureLabel}</p>
               )}
-              <p className="text-xs font-medium text-gray-800 leading-snug">
+              <p className="text-xs font-medium text-foreground leading-snug">
                 {reasonMessage || 'Desbloqueie todos os recursos com o Pro.'}
               </p>
             </div>

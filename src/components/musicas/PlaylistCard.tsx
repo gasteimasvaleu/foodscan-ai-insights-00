@@ -34,7 +34,7 @@ export const PlaylistCard = ({ playlist, onClick }: PlaylistCardProps) => {
   return (
     <button
       onClick={onClick}
-      className="w-full text-left bg-[#FFD1E7] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] transition-transform"
+      className="w-full text-left bg-primary/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] transition-transform"
     >
       <div className="aspect-video w-full bg-primary/10 relative">
         {thumb ? (

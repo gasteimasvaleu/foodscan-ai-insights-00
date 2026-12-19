@@ -525,14 +525,14 @@ const ServiNUTRI = () => {
                 {userAds.map(ad => <Card key={ad.id} className="relative rounded-2xl border-border/60 shadow-sm">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3 mb-3">
-                        {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-12 h-12 rounded-full object-cover" /> : <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
-                            <ImageIcon className="w-6 h-6 text-gray-400" />
+                        {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-12 h-12 rounded-full object-cover" /> : <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                            <ImageIcon className="w-6 h-6 text-muted-foreground" />
                           </div>}
                         <div className="flex-1">
                           <h4 className="font-medium text-sm">{ad.name || 'Nutricionista'}</h4>
                           {ad.logo_url && <img src={ad.logo_url} alt="Logo" className="w-8 h-8 object-contain mt-1" />}
                         </div>
-                        <Button variant="outline" size="icon" className="h-8 w-8 text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => handleDeleteAd(ad.id)} disabled={deleteLoading === ad.id}>
+                        <Button variant="outline" size="icon" className="h-8 w-8 text-red-300 hover:text-red-300 hover:bg-red-500/15" onClick={() => handleDeleteAd(ad.id)} disabled={deleteLoading === ad.id}>
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
@@ -707,8 +707,8 @@ const ServiNUTRI = () => {
           {ads.map(ad => <Card key={ad.id} className="rounded-3xl border-border/60 shadow-bento">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3 mb-4">
-                  {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-16 h-16 rounded-full object-cover" /> : <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
-                      <ImageIcon className="w-8 h-8 text-gray-400" />
+                  {ad.photo_url ? <img src={ad.photo_url} alt="Foto do nutricionista" className="w-16 h-16 rounded-full object-cover" /> : <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center">
+                      <ImageIcon className="w-8 h-8 text-muted-foreground" />
                     </div>}
                   <div className="flex-1">
                     <h3 className="font-semibold text-lg">{ad.name || 'Nutricionista'}</h3>

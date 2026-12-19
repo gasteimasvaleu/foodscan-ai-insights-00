@@ -44,7 +44,7 @@ const LojistaDashboard = () => {
         {loading ? (
           <p className="text-sm text-foreground/60">Carregando...</p>
         ) : !loja ? (
-          <div className="bg-[#FFD1E7] rounded-3xl p-6 text-center space-y-3">
+          <div className="glass-panel rounded-3xl p-6 text-center space-y-3">
             <Store size={36} className="mx-auto text-[#FD46A1]" />
             <h2 className="text-base font-semibold">Cadastre sua loja</h2>
             <p className="text-sm text-foreground/70">
@@ -56,7 +56,7 @@ const LojistaDashboard = () => {
           </div>
         ) : (
           <>
-            <div className="bg-white rounded-3xl overflow-hidden shadow-sm">
+            <div className="bg-card rounded-3xl overflow-hidden shadow-sm">
               {/* Banner */}
               <div
                 className="relative h-28 bg-gradient-to-r from-[#FD46A1] to-[#FF7AB8]"
@@ -78,7 +78,7 @@ const LojistaDashboard = () => {
               {/* Avatar + Editar */}
               <div className="flex items-end justify-between px-4">
                 <div className="relative -mt-10">
-                  <div className="w-20 h-20 rounded-full border-4 border-white bg-[#FFD1E7] overflow-hidden flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full border-4 border-popover bg-secondary overflow-hidden flex items-center justify-center">
                     {loja.foto_url ? (
                       <img src={loja.foto_url} alt={loja.nome} className="w-full h-full object-cover" />
                     ) : (
@@ -89,7 +89,7 @@ const LojistaDashboard = () => {
                   </div>
                   <Link
                     to="/mercado-facil/lojista/loja"
-                    className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#FD46A1] border-2 border-white flex items-center justify-center text-white"
+                    className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#FD46A1] border-2 border-white/10 flex items-center justify-center text-white"
                     aria-label="Editar foto"
                   >
                     <Camera size={12} />
@@ -112,17 +112,17 @@ const LojistaDashboard = () => {
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-2 px-4 py-4 mt-2">
-                <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                   <Package size={18} className="text-[#FD46A1]" />
                   <p className="text-lg font-bold mt-1">{produtosCount}</p>
                   <p className="text-[10px] tracking-wider text-foreground/60 uppercase">Produtos</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                   <ListOrdered size={18} className="text-[#FD46A1]" />
                   <p className="text-lg font-bold mt-1">{pedidosCount}</p>
                   <p className="text-[10px] tracking-wider text-foreground/60 uppercase">Pedidos</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+                <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                   <Store size={18} className="text-[#FD46A1]" />
                   <p className="text-sm font-bold mt-1">{loja.ativa ? "Ativa" : "Inativa"}</p>
                   <p className="text-[10px] tracking-wider text-foreground/60 uppercase">Status</p>
@@ -133,7 +133,7 @@ const LojistaDashboard = () => {
 
             <Link
               to="/mercado-facil/lojista/produtos"
-              className="flex items-center gap-3 bg-white border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
+              className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
             >
               <div className="w-12 h-12 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
                 <Package size={22} className="text-[#FD46A1]" />
@@ -146,7 +146,7 @@ const LojistaDashboard = () => {
 
             <Link
               to="/mercado-facil/lojista/pedidos"
-              className="flex items-center gap-3 bg-white border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
+              className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
             >
               <div className="w-12 h-12 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
                 <ListOrdered size={22} className="text-[#FD46A1]" />

@@ -117,7 +117,7 @@ export function SleepDiaryAdvanced() {
   const todayTotal = last7[6]?.total || 0;
 
   return (
-    <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+    <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
       <CardHeader className="pl-5 pb-2 flex-row items-center justify-between space-y-0">
         <CardTitle className="text-base font-semibold">Diário de sono</CardTitle>
         <div className="flex items-center gap-2">
@@ -136,15 +136,15 @@ export function SleepDiaryAdvanced() {
         </div>
       </CardHeader>
       <CardContent className="pl-5 space-y-3">
-        <p className="text-sm text-gray-700">
-          Hoje: <span className="text-gray-900">{fmtDur(todayTotal)}</span>
+        <p className="text-sm text-foreground/85">
+          Hoje: <span className="text-foreground">{fmtDur(todayTotal)}</span>
         </p>
         <div className="flex items-end justify-between gap-1 h-24">
           {last7.map((d) => (
             <div key={d.key} className="flex-1 flex flex-col items-center gap-1">
               <div className="w-full bg-[#FD46A1]/70 rounded-t-md"
                 style={{ height: `${(d.total / max) * 100}%`, minHeight: d.total > 0 ? 4 : 0 }} />
-              <span className="text-[10px] text-gray-500">{d.label}</span>
+              <span className="text-[10px] text-muted-foreground">{d.label}</span>
             </div>
           ))}
         </div>
@@ -152,21 +152,21 @@ export function SleepDiaryAdvanced() {
         {logs.length > 0 && (
           <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
             {logs.map((l) => (
-              <div key={l.id} className="bg-white/60 rounded-xl px-3 py-2 flex items-center gap-2">
+              <div key={l.id} className="bg-white/[0.07] rounded-xl px-3 py-2 flex items-center gap-2">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">
+                  <p className="text-sm text-foreground">
                     {l.kind === 'noturno' ? 'Noturno' : 'Soneca'} · {fmtDur(minBetween(l.started_at, l.ended_at))}
                   </p>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-muted-foreground">
                     {new Date(l.started_at).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
                 {l.quality ? (
-                  <span className="flex items-center gap-0.5 text-xs text-gray-700">
+                  <span className="flex items-center gap-0.5 text-xs text-foreground/85">
                     <Star className="h-3 w-3 fill-[#FD46A1] text-[#FD46A1]" />{l.quality}
                   </span>
                 ) : null}
-                <button onClick={() => del(l.id)} className="text-gray-400 hover:text-[#FD46A1]">
+                <button onClick={() => del(l.id)} className="text-muted-foreground hover:text-[#FD46A1]">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
@@ -176,11 +176,11 @@ export function SleepDiaryAdvanced() {
       </CardContent>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader><DialogTitle className="text-base">Registrar sono</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Tipo</Label>
+              <Label className="text-sm text-foreground/85">Tipo</Label>
               <Select value={form.kind} onValueChange={(v) => setForm({ ...form, kind: v })}>
                 <SelectTrigger className="text-base h-12 rounded-xl"><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -190,15 +190,15 @@ export function SleepDiaryAdvanced() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Início</Label>
+              <Label className="text-sm text-foreground/85">Início</Label>
               <MatDateTimePicker value={form.started_at} onChange={(v) => setForm({ ...form, started_at: v })} />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Fim</Label>
+              <Label className="text-sm text-foreground/85">Fim</Label>
               <MatDateTimePicker value={form.ended_at} onChange={(v) => setForm({ ...form, ended_at: v })} />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Qualidade</Label>
+              <Label className="text-sm text-foreground/85">Qualidade</Label>
               <div className="flex gap-2">
                 {[1,2,3,4,5].map((n) => (
                   <button
@@ -207,13 +207,13 @@ export function SleepDiaryAdvanced() {
                     onClick={() => setForm({ ...form, quality: String(n) })}
                     className="p-1"
                   >
-                    <Star className={`h-7 w-7 ${Number(form.quality) >= n ? 'fill-[#FD46A1] text-[#FD46A1]' : 'text-gray-300'}`} />
+                    <Star className={`h-7 w-7 ${Number(form.quality) >= n ? 'fill-[#FD46A1] text-[#FD46A1]' : 'text-muted-foreground/60'}`} />
                   </button>
                 ))}
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Notas</Label>
+              <Label className="text-sm text-foreground/85">Notas</Label>
               <Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="text-base rounded-xl" rows={2} />
             </div>
           </div>

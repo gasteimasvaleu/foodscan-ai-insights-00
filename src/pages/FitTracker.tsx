@@ -78,8 +78,8 @@ export default function FitTracker() {
         <div className="container max-w-4xl mx-auto px-[13px] py-4 pt-[calc(env(safe-area-inset-top)+4rem)]">
           <div className="max-w-md mx-auto space-y-4">
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
-              <p className="text-gray-600 mb-8">Você precisa estar logado para acessar o FitTracker</p>
+              <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
+              <p className="text-muted-foreground mb-8">Você precisa estar logado para acessar o FitTracker</p>
             </div>
             <AuthCard mode="login" />
           </div>

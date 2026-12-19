@@ -38,7 +38,7 @@ export function CommunityHeaderCard({
   }, [userId]);
 
   return (
-    <div className="rounded-3xl overflow-hidden bg-white/70 backdrop-blur-md border border-white/40 shadow-xl animate-fade-in">
+    <div className="rounded-3xl overflow-hidden bg-white/[0.07] backdrop-blur-md border border-white/10 shadow-xl animate-fade-in">
       {/* Cover */}
       <div className="relative h-20 w-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4]">
         <div className="absolute top-3 right-3 flex items-center gap-2">
@@ -59,7 +59,7 @@ export function CommunityHeaderCard({
           >
             <Send size={18} />
             {unreadDM > 0 && (
-              <span className="absolute -top-1 -right-1 bg-[#FD46A1] text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 font-bold border-2 border-white">
+              <span className="absolute -top-1 -right-1 bg-[#FD46A1] text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 font-bold border-2 border-white/10">
                 {unreadDM > 9 ? "9+" : unreadDM}
               </span>
             )}
@@ -70,9 +70,9 @@ export function CommunityHeaderCard({
       {/* Body */}
       <div className="px-5 pb-5">
         <div className="-mt-12 mb-3">
-          <Avatar className="w-24 h-24 border-4 border-white shadow-lg">
+          <Avatar className="w-24 h-24 border-4 border-popover bg-secondary shadow-lg">
             <AvatarImage src={userAvatar || ""} />
-            <AvatarFallback className="bg-[#FFD1E7] text-[#FD46A1] text-2xl">
+            <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-2xl">
               {userName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -93,7 +93,7 @@ export function CommunityHeaderCard({
 
 function StatChip({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
-    <div className="bg-[#FFD1E7]/60 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
+    <div className="bg-primary/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
       <Icon className="w-4 h-4 text-[#FD46A1] mb-1" />
       <p className="text-base text-foreground leading-tight">{value}</p>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">{label}</p>

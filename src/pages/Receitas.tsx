@@ -276,7 +276,7 @@ const Receitas = () => {
       />
 
       <Drawer open={isDietDrawerOpen} onOpenChange={setIsDietDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
           <DrawerHeader className="px-0 pt-3 pb-2 text-center">
             <DrawerTitle className="text-base font-semibold">Selecionar Dieta</DrawerTitle>
           </DrawerHeader>
@@ -313,7 +313,7 @@ const Receitas = () => {
       </Drawer>
 
       <Drawer open={isCuisineDrawerOpen} onOpenChange={setIsCuisineDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-t-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl px-4 pb-4 max-h-[75vh]">
           <DrawerHeader className="px-0 pt-3 pb-2 text-center">
             <DrawerTitle className="text-base font-semibold">Selecionar Culinária</DrawerTitle>
           </DrawerHeader>

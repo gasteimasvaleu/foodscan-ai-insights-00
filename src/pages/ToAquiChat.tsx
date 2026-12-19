@@ -532,7 +532,7 @@ export default function ToAquiChat() {
     <>
       {/* Identity dialog */}
       <Dialog open={needIdentity} onOpenChange={(o) => !o && navigate(-1)}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
           <DialogHeader>
             <DialogTitle className="text-[#FD46A1]">Como você quer aparecer?</DialogTitle>
             <DialogDescription>Essa escolha vale só para este venue.</DialogDescription>
@@ -541,20 +541,20 @@ export default function ToAquiChat() {
             <button
               onClick={() => setIdentityMode("real")}
               className={`w-full text-left p-3 rounded-2xl border-2 transition ${
-                identityMode === "real" ? "border-[#FD46A1] bg-[#FFD1E7]" : "border-gray-200 bg-white"
+                identityMode === "real" ? "border-[#FD46A1] bg-primary/15" : "border-white/10 bg-card"
               }`}
             >
-              <p className="font-medium text-gray-900">Meu nome real</p>
-              <p className="text-xs text-gray-500">Outras pessoas verão seu nome do perfil.</p>
+              <p className="font-medium text-foreground">Meu nome real</p>
+              <p className="text-xs text-muted-foreground">Outras pessoas verão seu nome do perfil.</p>
             </button>
             <button
               onClick={() => setIdentityMode("anonymous")}
               className={`w-full text-left p-3 rounded-2xl border-2 transition ${
-                identityMode === "anonymous" ? "border-[#FD46A1] bg-[#FFD1E7]" : "border-gray-200 bg-white"
+                identityMode === "anonymous" ? "border-[#FD46A1] bg-primary/15" : "border-white/10 bg-card"
               }`}
             >
-              <p className="font-medium text-gray-900">Anônimo com apelido</p>
-              <p className="text-xs text-gray-500">Escolha um apelido só pra este venue.</p>
+              <p className="font-medium text-foreground">Anônimo com apelido</p>
+              <p className="text-xs text-muted-foreground">Escolha um apelido só pra este venue.</p>
             </button>
             {identityMode === "anonymous" && (
               <div className="space-y-1">
@@ -582,10 +582,10 @@ export default function ToAquiChat() {
 
       {/* Interactions drawer */}
       <Drawer open={!!interactionTarget} onOpenChange={(o) => !o && setInteractionTarget(null)}>
-        <DrawerContent className="bg-white/70 backdrop-blur-md border-2 border-primary max-w-md mx-auto rounded-t-2xl">
+        <DrawerContent className="bg-popover backdrop-blur-md border-2 border-primary max-w-md mx-auto rounded-t-2xl">
           <DrawerHeader>
             <div className="flex items-center gap-3 justify-center">
-              <div className="w-12 h-12 rounded-full bg-[#FFD1E7] flex items-center justify-center overflow-hidden">
+              <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center overflow-hidden">
                 {!targetIsAnon && targetInfo?.avatar_url ? (
                   <img src={targetInfo.avatar_url} alt={targetName} className="w-full h-full object-cover" />
                 ) : (
@@ -608,7 +608,7 @@ export default function ToAquiChat() {
                 key={it.type}
                 disabled={!!sendingInteraction}
                 onClick={() => sendInteraction(it.type)}
-                className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#FFD1E7] active:scale-95 transition disabled:opacity-50"
+                className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-primary/15 active:scale-95 transition disabled:opacity-50"
               >
                 <span className="text-3xl">
                   {sendingInteraction === it.type ? (
@@ -617,7 +617,7 @@ export default function ToAquiChat() {
                     it.emoji
                   )}
                 </span>
-                <span className="text-sm text-gray-800">{it.label}</span>
+                <span className="text-sm text-foreground">{it.label}</span>
               </button>
             ))}
             <button
@@ -630,8 +630,8 @@ export default function ToAquiChat() {
               className="col-span-2 flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#FD46A1]/10 border-2 border-[#FD46A1]/30 active:scale-95 transition disabled:opacity-50"
             >
               <Search className="w-7 h-7 text-[#FD46A1]" />
-              <span className="text-sm text-gray-800">Já sei quem é você</span>
-              <span className="text-[10px] text-gray-500">Acertou? Vira match revelado 🎉</span>
+              <span className="text-sm text-foreground">Já sei quem é você</span>
+              <span className="text-[10px] text-muted-foreground">Acertou? Vira match revelado 🎉</span>
             </button>
           </div>
         </DrawerContent>
@@ -660,7 +660,7 @@ export default function ToAquiChat() {
 
       {/* Mystery hint dialog */}
       <Dialog open={hintOpen} onOpenChange={(o) => { setHintOpen(o); if (!o) { setHintInput(""); setHintSuggestions([]); } }}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
           <DialogHeader>
             <DialogTitle className="text-[#FD46A1] flex items-center gap-2">
               <Sparkles className="w-5 h-5" /> Dica misteriosa via IA
@@ -691,14 +691,14 @@ export default function ToAquiChat() {
             </Button>
             {hintSuggestions.length > 0 && (
               <div className="space-y-2 pt-2">
-                <p className="text-xs text-gray-600">Toque numa pra enviar no chat:</p>
+                <p className="text-xs text-muted-foreground">Toque numa pra enviar no chat:</p>
                 {hintSuggestions.map((h, i) => (
                   <button
                     key={i}
                     onClick={() => pickHint(h)}
-                    className="w-full text-left p-3 rounded-2xl border-2 border-[#FFD1E7] hover:border-[#FD46A1] bg-white transition"
+                    className="w-full text-left p-3 rounded-2xl border-2 border-white/10 hover:border-[#FD46A1] bg-card transition"
                   >
-                    <span className="text-sm text-gray-800">🔮 {h}</span>
+                    <span className="text-sm text-foreground">🔮 {h}</span>
                   </button>
                 ))}
               </div>
@@ -708,7 +708,7 @@ export default function ToAquiChat() {
       </Dialog>
 
       <Dialog open={onlineModalOpen} onOpenChange={setOnlineModalOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-[#FD46A1]">Online agora</DialogTitle>
             <DialogDescription>
@@ -717,7 +717,7 @@ export default function ToAquiChat() {
           </DialogHeader>
           <div className="space-y-2 mt-2">
             {onlineUserIds.length === 0 ? (
-              <p className="text-sm text-gray-500 text-center py-6">Ninguém online no momento.</p>
+              <p className="text-sm text-muted-foreground text-center py-6">Ninguém online no momento.</p>
             ) : (
               onlineUserIds.map((uid) => {
                 const info = members[uid];
@@ -730,10 +730,10 @@ export default function ToAquiChat() {
                 return (
                   <div
                     key={uid}
-                    className="flex items-center gap-3 p-2 rounded-2xl bg-white/60"
+                    className="flex items-center gap-3 p-2 rounded-2xl bg-white/[0.07]"
                   >
                     {isAnon || !info?.avatar_url ? (
-                      <div className="w-10 h-10 rounded-full bg-[#FFD1E7] text-[#FD46A1] flex items-center justify-center font-bold">
+                      <div className="w-10 h-10 rounded-full bg-primary/15 text-[#FD46A1] flex items-center justify-center font-bold">
                         {initials}
                       </div>
                     ) : (
@@ -744,8 +744,8 @@ export default function ToAquiChat() {
                       />
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-800 truncate">{name}</p>
-                      {isAnon && <p className="text-[10px] text-gray-500">Anônimo</p>}
+                      <p className="text-sm font-medium text-foreground truncate">{name}</p>
+                      {isAnon && <p className="text-[10px] text-muted-foreground">Anônimo</p>}
                     </div>
                     {isMe && (
                       <span className="text-[10px] font-bold text-white bg-[#FD46A1] px-2 py-0.5 rounded-full">
@@ -760,9 +760,9 @@ export default function ToAquiChat() {
         </DialogContent>
       </Dialog>
 
-      <div className="fixed inset-0 flex flex-col bg-[#F7FAFB]">
+      <div className="fixed inset-0 flex flex-col bg-background/80 backdrop-blur-xl">
         <div
-          className="flex items-center gap-3 px-4 py-3 border-b bg-white shadow-sm shrink-0"
+          className="flex items-center gap-3 px-4 py-3 border-b bg-background/80 backdrop-blur-xl shadow-sm shrink-0"
           style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.75rem)" }}
         >
           <div className="bg-[#FD46A1] p-2 rounded-xl">
@@ -835,7 +835,7 @@ export default function ToAquiChat() {
               <Loader2 className="animate-spin text-[#FD46A1]" />
             </div>
           ) : messages.length === 0 ? (
-            <div className="text-center text-gray-500 py-12">
+            <div className="text-center text-muted-foreground py-12">
               <MessageCircle size={40} className="mx-auto mb-2 opacity-40" />
               <p className="text-sm">Nenhuma mensagem ainda. Mande um oi!</p>
             </div>
@@ -884,7 +884,7 @@ export default function ToAquiChat() {
                     <button
                       onClick={() => setInteractionTarget(m.user_id)}
                       aria-label={`Interagir com ${name}`}
-                      className="shrink-0 w-8 h-8 rounded-full bg-[#FFD1E7] flex items-center justify-center overflow-hidden active:scale-95 transition"
+                      className="shrink-0 w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center overflow-hidden active:scale-95 transition"
                     >
                       {!isAnon && info?.avatar_url ? (
                         <img src={info.avatar_url} alt={name} className="w-full h-full object-cover" />
@@ -897,7 +897,7 @@ export default function ToAquiChat() {
                     {!isMine && (
                       <button
                         onClick={() => setInteractionTarget(m.user_id)}
-                        className="text-[11px] text-gray-500 mb-0.5 px-1 hover:text-[#FD46A1] transition"
+                        className="text-[11px] text-muted-foreground mb-0.5 px-1 hover:text-[#FD46A1] transition"
                       >
                         {name}
                       </button>
@@ -907,7 +907,7 @@ export default function ToAquiChat() {
                       className={`rounded-2xl text-base break-words [overflow-wrap:anywhere] overflow-hidden ${
                         isMine
                           ? "bg-[#FD46A1] text-white rounded-br-md"
-                          : "bg-[#FFD1E7] text-gray-800 rounded-bl-md cursor-pointer"
+                          : "bg-primary/15 text-foreground rounded-bl-md cursor-pointer"
                       }`}
                     >
                       {m.image_url && (
@@ -923,7 +923,7 @@ export default function ToAquiChat() {
         </div>
 
         <div
-          className="border-t bg-white p-3 shrink-0"
+          className="border-t bg-background/80 backdrop-blur-xl p-3 shrink-0"
           style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
         >
           <ChatInputBar

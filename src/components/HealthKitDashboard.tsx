@@ -33,7 +33,7 @@ export const HealthKitDashboard: React.FC<HealthKitDashboardProps> = ({
               <Heart className="w-4 h-4 text-white" fill="white" />
             </div>
             <h3 className="font-bold text-foreground">Apple Health</h3>
-            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700 border-green-200">
+            <Badge variant="secondary" className="text-xs bg-volt/15 text-volt border-volt/30">
               Conectado
             </Badge>
           </div>
@@ -59,26 +59,26 @@ export const HealthKitDashboard: React.FC<HealthKitDashboardProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 text-center">
-            <Footprints className="w-5 h-5 text-blue-500 mx-auto mb-1" />
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+          <div className="bg-blue-500/15 dark:bg-blue-950/30 rounded-xl p-4 text-center">
+            <Footprints className="w-5 h-5 text-blue-400 mx-auto mb-1" />
+            <div className="text-2xl font-bold text-blue-300 dark:text-blue-400">
               {isLoading ? '...' : dailySteps.toLocaleString('pt-BR')}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5">Passos hoje</div>
           </div>
 
-          <div className="bg-orange-50 dark:bg-orange-950/30 rounded-xl p-4 text-center">
-            <Flame className="w-5 h-5 text-orange-500 mx-auto mb-1" />
-            <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+          <div className="bg-orange-500/15 dark:bg-orange-950/30 rounded-xl p-4 text-center">
+            <Flame className="w-5 h-5 text-orange-400 mx-auto mb-1" />
+            <div className="text-2xl font-bold text-orange-300 dark:text-orange-400">
               {isLoading ? '...' : dailyCalories.toLocaleString('pt-BR')}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5">kcal queimadas</div>
           </div>
 
           {weight !== null && (
-            <div className="col-span-2 bg-purple-50 dark:bg-purple-950/30 rounded-xl p-4 text-center">
-              <Scale className="w-5 h-5 text-purple-500 mx-auto mb-1" />
-              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+            <div className="col-span-2 bg-purple-500/15 dark:bg-purple-950/30 rounded-xl p-4 text-center">
+              <Scale className="w-5 h-5 text-purple-400 mx-auto mb-1" />
+              <div className="text-2xl font-bold text-purple-300 dark:text-purple-400">
                 {isLoading ? '...' : `${weight.toFixed(1)} kg`}
               </div>
               <div className="text-xs text-muted-foreground mt-0.5">Peso mais recente</div>

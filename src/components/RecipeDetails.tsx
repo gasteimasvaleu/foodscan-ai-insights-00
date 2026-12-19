@@ -102,7 +102,7 @@ export const RecipeDetails = ({ recipeId, open, onOpenChange }: RecipeDetailsPro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento max-h-[85vh] overflow-y-auto p-0" aria-describedby={undefined}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento max-h-[85vh] overflow-y-auto p-0" aria-describedby={undefined}>
         {loading ? (
           <div className="flex flex-col items-center justify-center p-12 min-h-[300px] space-y-4">
             <DialogHeader>
@@ -139,10 +139,10 @@ export const RecipeDetails = ({ recipeId, open, onOpenChange }: RecipeDetailsPro
               {/* Macros */}
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { icon: Flame, color: 'text-orange-500', bg: 'bg-orange-500/10', label: 'Calorias', value: calories, suffix: 'kcal' },
-                  { icon: Drumstick, color: 'text-red-500', bg: 'bg-red-500/10', label: 'Proteínas', value: protein, suffix: 'g' },
-                  { icon: Wheat, color: 'text-amber-500', bg: 'bg-amber-500/10', label: 'Carboidratos', value: carbs, suffix: 'g' },
-                  { icon: Droplets, color: 'text-yellow-500', bg: 'bg-yellow-500/10', label: 'Gorduras', value: fat, suffix: 'g' },
+                  { icon: Flame, color: 'text-orange-400', bg: 'bg-orange-500/10', label: 'Calorias', value: calories, suffix: 'kcal' },
+                  { icon: Drumstick, color: 'text-red-400', bg: 'bg-red-500/10', label: 'Proteínas', value: protein, suffix: 'g' },
+                  { icon: Wheat, color: 'text-amber-400', bg: 'bg-amber-500/10', label: 'Carboidratos', value: carbs, suffix: 'g' },
+                  { icon: Droplets, color: 'text-yellow-400', bg: 'bg-yellow-500/10', label: 'Gorduras', value: fat, suffix: 'g' },
                 ].filter(m => m.value).map((macro, i) => (
                   <div key={i} className={`${macro.bg} rounded-xl p-2.5 text-center`}>
                     <macro.icon className={`w-4 h-4 ${macro.color} mx-auto mb-1`} />
@@ -185,7 +185,7 @@ export const RecipeDetails = ({ recipeId, open, onOpenChange }: RecipeDetailsPro
                     onClick={() => setSelectListOpen(true)}
                     disabled={addingIngredients}
                     variant="outline"
-                    className="w-full mt-3 rounded-full border-primary text-primary bg-white h-10 text-sm font-semibold gap-2"
+                    className="w-full mt-3 rounded-full border-primary text-primary bg-card h-10 text-sm font-semibold gap-2"
                   >
                     {addingIngredients ? (
                       <>

@@ -82,13 +82,13 @@ export function BabyProfileCard({
 
   return (
     <>
-      <Card className="border-none bg-[#FFD1E7] rounded-3xl">
+      <Card className="border-none glass-panel rounded-3xl">
         <CardContent className="pt-5 pb-5">
           {profile ? (
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-base text-gray-800">{profile.name}</p>
-                <p className="text-sm text-gray-600">{ageLabel(profile.birth_date)}</p>
+                <p className="text-base text-foreground">{profile.name}</p>
+                <p className="text-sm text-muted-foreground">{ageLabel(profile.birth_date)}</p>
               </div>
               <Button
                 variant="ghost"
@@ -101,7 +101,7 @@ export function BabyProfileCard({
             </div>
           ) : (
             <div className="text-center space-y-3">
-              <p className="text-base text-gray-800">Configure o perfil do bebê</p>
+              <p className="text-base text-foreground">Configure o perfil do bebê</p>
               <Button onClick={() => setOpen(true)} className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white">
                 Adicionar bebê
               </Button>
@@ -111,13 +111,13 @@ export function BabyProfileCard({
       </Card>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base">Perfil do bebê</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Nome</Label>
+              <Label className="text-sm text-foreground/85">Nome</Label>
               <Input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -126,7 +126,7 @@ export function BabyProfileCard({
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Data de nascimento</Label>
+              <Label className="text-sm text-foreground/85">Data de nascimento</Label>
               <MatDatePicker
                 value={form.birth_date}
                 onChange={(v) => setForm({ ...form, birth_date: v })}
@@ -134,7 +134,7 @@ export function BabyProfileCard({
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm text-gray-700">Sexo (opcional)</Label>
+              <Label className="text-sm text-foreground/85">Sexo (opcional)</Label>
               <Select value={form.sex} onValueChange={(v) => setForm({ ...form, sex: v })}>
                 <SelectTrigger className="text-base h-12 rounded-xl">
                   <SelectValue placeholder="Selecione" />

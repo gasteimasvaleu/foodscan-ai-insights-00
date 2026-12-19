@@ -103,9 +103,9 @@ export function MFEntregadoresDisponiveis({
       <p className="text-sm font-medium text-foreground">Entregadores disponíveis em {cidade}</p>
       <ul className="space-y-2">
         {entregadores.map((e) => (
-          <li key={e.id} className="bg-[#FFD1E7] rounded-2xl p-3.5 space-y-2.5">
+          <li key={e.id} className="bg-primary/15 rounded-2xl p-3.5 space-y-2.5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-card overflow-hidden flex items-center justify-center shrink-0">
                 {e.foto_url ? (
                   <img src={e.foto_url} alt="" className="w-full h-full object-cover" />
                 ) : (
@@ -124,7 +124,7 @@ export function MFEntregadoresDisponiveis({
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/60">
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
               <span className="bg-[#FD46A1] text-white text-[11px] px-2.5 py-1 rounded-full">
                 {faixaPreco(e.taxa_min_centavos ?? 0, e.taxa_max_centavos ?? 0)}
               </span>

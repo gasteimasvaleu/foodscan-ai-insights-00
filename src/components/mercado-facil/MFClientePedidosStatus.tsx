@@ -67,7 +67,7 @@ export function MFClientePedidosStatus() {
   };
 
   return (
-    <div className="bg-white border border-[#FD46A1]/30 rounded-3xl overflow-hidden">
+    <div className="bg-card border border-[#FD46A1]/30 rounded-3xl overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -78,7 +78,7 @@ export function MFClientePedidosStatus() {
         <span className="flex items-center gap-2 text-base text-foreground">
           <Package size={16} className="text-[#FD46A1]" />
           Ver status do pedido
-          <span className="text-xs px-2 py-0.5 rounded-full bg-[#FFD1E7] text-[#FD46A1]">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-[#FD46A1]">
             {visiveis.length}
           </span>
         </span>
@@ -99,7 +99,7 @@ export function MFClientePedidosStatus() {
             const nota = ratings[e.id] ?? 0;
             const isEntregue = e.status === "entregue";
             return (
-              <div key={e.id} className="bg-[#FFD1E7]/40 rounded-2xl p-3 space-y-2">
+              <div key={e.id} className="bg-primary/10 rounded-2xl p-3 space-y-2">
                 <div className="flex items-start gap-2">
                   <MapPin size={14} className="text-[#FD46A1] mt-0.5 shrink-0" />
                   <p className="text-sm flex-1">{e.endereco_entrega}</p>
@@ -146,7 +146,7 @@ export function MFClientePedidosStatus() {
                       }
                       placeholder="Comentário (opcional)"
                       rows={2}
-                      className="w-full rounded-2xl bg-white border border-[#FD46A1]/30 px-3 py-2 text-base outline-none resize-none"
+                      className="w-full rounded-2xl bg-card border border-[#FD46A1]/30 px-3 py-2 text-base outline-none resize-none"
                     />
                     <button
                       type="button"

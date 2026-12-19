@@ -64,7 +64,7 @@ export const VideoModal = ({ isOpen, onClose, workout }: VideoModalProps) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl w-[calc(100%-2rem)] max-h-[90vh] flex flex-col rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+      <DialogContent className="max-w-4xl w-[calc(100%-2rem)] max-h-[90vh] flex flex-col rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
         <DialogHeader className="flex-shrink-0">
           <DialogTitle className="text-xl font-bold">{workout.title}</DialogTitle>
           <DialogDescription className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -96,7 +96,7 @@ export const VideoModal = ({ isOpen, onClose, workout }: VideoModalProps) => {
               <div className="w-full h-full flex items-center justify-center text-white">
                 <div className="text-center space-y-3">
                   <p className="text-lg">Não foi possível reproduzir o vídeo</p>
-                  <Button onClick={openInNewTab} variant="outline" className="gap-2 text-white border-white hover:bg-white/20">
+                  <Button onClick={openInNewTab} variant="outline" className="gap-2 text-white border-white/10 hover:bg-white/20">
                     <ExternalLink className="w-4 h-4" />
                     Abrir externamente
                   </Button>

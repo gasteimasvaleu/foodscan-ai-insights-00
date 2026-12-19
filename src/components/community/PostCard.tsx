@@ -139,7 +139,7 @@ export function PostCard({ post, userId, userLiked, onLikeToggle, onPostDeleted 
                     <Trash2 size={14} className="mr-2" /> Apagar publicação
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
-                <AlertDialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+                <AlertDialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
                   <AlertDialogHeader>
                     <AlertDialogTitle>Deletar publicação?</AlertDialogTitle>
                     <AlertDialogDescription>

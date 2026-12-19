@@ -132,7 +132,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
 
   if (loading) {
     return (
-      <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl">
+      <Card className="glass-panel rounded-[28px]">
         <CardContent className="p-6">
           <div className="text-center">Carregando...</div>
         </CardContent>
@@ -167,7 +167,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
 
     return (
       <>
-        <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl overflow-hidden">
+        <Card className="overflow-hidden rounded-[28px]">
           <div
             className="aspect-video w-full relative"
             onTouchStart={handleTouchStart}
@@ -195,7 +195,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
                     key={index}
                     onClick={() => setCurrentBanner(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentBanner ? 'bg-white w-4' : 'bg-white/50'
+                      index === currentBanner ? 'bg-card w-4' : 'bg-white/[0.07]'
                     }`}
                   />
                 ))}
@@ -211,7 +211,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   if (isNativeApp) {
     return (
       <div className="min-h-[calc(100vh-env(safe-area-inset-top)-2rem)] flex items-center justify-center overflow-y-auto py-6">
-      <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl w-full">
+      <Card className="glass-panel w-full rounded-[28px]">
         <CardHeader className="pb-2">
           <div className="flex justify-center mb-2">
             <img
@@ -221,7 +221,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
               loading="lazy"
             />
           </div>
-          <CardTitle className="text-center text-gray-800 text-lg">
+          <CardTitle className="text-center text-foreground text-lg">
             We Diet - Dieta Inteligente
           </CardTitle>
         </CardHeader>
@@ -237,11 +237,11 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium text-foreground/85 mb-1">Email</label>
               <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} required placeholder="seu@email.com" />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+              <label htmlFor="password" className="block text-sm font-medium text-foreground/85 mb-1">Senha</label>
               <Input id="password" name="password" type="password" value={formData.password} onChange={handleInputChange} required placeholder="Sua senha" minLength={6} />
             </div>
             <Button type="submit" className="w-full">Entrar</Button>
@@ -277,7 +277,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
   // ─── Web Flow ───
   return (
     <div className="min-h-[calc(100vh-env(safe-area-inset-top)-2rem)] flex items-center justify-center overflow-y-auto py-6">
-    <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl w-full">
+    <Card className="glass-panel w-full rounded-[28px]">
       <CardHeader>
         <div className="flex justify-center mb-2">
           <img
@@ -287,7 +287,7 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
             loading="lazy"
           />
         </div>
-        <CardTitle className="text-center text-gray-800">Fazer Login</CardTitle>
+        <CardTitle className="text-center text-foreground">Fazer Login</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <AppleSignInButton />
@@ -300,11 +300,11 @@ export const AuthCard = ({ mode = 'login' }: AuthCardProps) => {
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Login (Email)</label>
+            <label htmlFor="email" className="block text-sm font-medium text-foreground/85 mb-1">Login (Email)</label>
             <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} required placeholder="seu@email.com" />
           </div>
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+            <label htmlFor="password" className="block text-sm font-medium text-foreground/85 mb-1">Senha</label>
             <Input id="password" name="password" type="password" value={formData.password} onChange={handleInputChange} required placeholder="Sua senha" minLength={6} />
           </div>
           <Button type="submit" className="w-full">Entrar</Button>

@@ -52,12 +52,12 @@ const Musicas = () => {
       <div className="max-w-4xl mx-auto pt-[calc(env(safe-area-inset-top)+4rem)] px-[13px] pb-4 space-y-5">
         {/* Header */}
         <div className="animate-fade-in">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Music className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Music className="size-[18px]" />
             </div>
             <div className="flex-1">
-              <h1 className="text-lg font-bold text-primary">Músicas</h1>
+              <h1 className="text-lg font-semibold text-foreground">Músicas</h1>
               <p className="text-xs text-muted-foreground">
                 Playlists curadas pra cada momento do seu dia
               </p>
@@ -70,7 +70,7 @@ const Musicas = () => {
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
           </div>
         ) : playlists.length === 0 ? (
-          <div className="bg-white/60 rounded-2xl p-8 text-center">
+          <div className="bg-white/[0.07] rounded-2xl p-8 text-center">
             <Music className="w-10 h-10 mx-auto mb-2 text-muted-foreground opacity-50" />
             <p className="text-sm text-muted-foreground">
               Em breve playlists por aqui!
@@ -108,7 +108,7 @@ const Musicas = () => {
 
       {/* Player Modal */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
-        <DialogContent className="max-w-lg w-[calc(100%-1.5rem)] mx-auto rounded-3xl bg-white/80 backdrop-blur-md border-2 border-primary shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-lg w-[calc(100%-1.5rem)] mx-auto rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto">
           <div className="mb-3 pr-10">
             <DialogTitle className="text-base text-primary leading-tight">
               {active?.titulo}

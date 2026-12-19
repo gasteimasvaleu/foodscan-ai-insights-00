@@ -50,15 +50,15 @@ export function FertilityCalculator() {
 
   return (
     <div className="space-y-4">
-      <Card className="border-none bg-[#FFD1E7] rounded-3xl">
+      <Card className="border-none glass-panel rounded-3xl">
         <CardContent className="pt-6 space-y-4">
           <div className="space-y-2">
-            <Label className="text-sm text-gray-700">1º dia da última menstruação</Label>
+            <Label className="text-sm text-foreground/85">1º dia da última menstruação</Label>
             <MatDatePicker value={startDate} onChange={setStartDate} />
           </div>
           <div className="space-y-2">
-            <Label className="text-sm text-gray-700">Duração média do ciclo</Label>
-            <div className="flex items-center gap-2 bg-white rounded-xl h-12 pr-4">
+            <Label className="text-sm text-foreground/85">Duração média do ciclo</Label>
+            <div className="flex items-center gap-2 bg-card rounded-xl h-12 pr-4">
               <Input
                 type="number"
                 min={20}
@@ -67,13 +67,13 @@ export function FertilityCalculator() {
                 onChange={(e) => setCycleLength(Number(e.target.value) || 28)}
                 className="text-base h-12 rounded-xl bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
               />
-              <span className="text-sm text-gray-500">dias</span>
+              <span className="text-sm text-muted-foreground">dias</span>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5">
           <CardTitle className="text-base font-semibold">Sua janela estimada</CardTitle>
           <CardDescription>Baseado no início do último ciclo</CardDescription>
@@ -81,30 +81,30 @@ export function FertilityCalculator() {
         <CardContent className="pl-5 space-y-3">
           <Row
             icon={Droplet}
-            iconColor="text-red-600"
-            iconBg="bg-red-100"
+            iconColor="text-red-300"
+            iconBg="bg-red-500/15"
             label="Menstruação"
             value={fmt(result.start)}
           />
           <Row
             icon={Heart}
             iconColor="text-[#FD46A1]"
-            iconBg="bg-[#FFD1E7]/60"
+            iconBg="bg-primary/10"
             label="Janela fértil"
             value={`${fmt(result.fertileStart)} – ${fmt(result.fertileEnd)}`}
             highlight
           />
           <Row
             icon={Sparkles}
-            iconColor="text-purple-700"
-            iconBg="bg-purple-100"
+            iconColor="text-purple-300"
+            iconBg="bg-purple-500/15"
             label="Ovulação prevista"
             value={fmt(result.ovulation)}
           />
           <Row
             icon={CalendarDays}
-            iconColor="text-gray-700"
-            iconBg="bg-gray-100"
+            iconColor="text-foreground/85"
+            iconBg="bg-white/[0.06]"
             label="Próxima menstruação"
             value={fmt(result.next)}
           />
@@ -140,15 +140,15 @@ function Row({
     <div
       className={`flex items-center justify-between gap-3 rounded-xl p-3 border ${
         highlight
-          ? 'bg-[#FFD1E7]/40 border-[#FD46A1]/25'
-          : 'bg-[#FFD1E7]/20 border-[#FD46A1]/15'
+          ? 'bg-primary/10 border-[#FD46A1]/25'
+          : 'bg-primary/10 border-[#FD46A1]/15'
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         <div className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}>
           <Icon className={`h-4 w-4 ${iconColor}`} />
         </div>
-        <span className="text-sm font-medium text-gray-800 truncate">{label}</span>
+        <span className="text-sm font-medium text-foreground truncate">{label}</span>
       </div>
       <span className="text-sm font-semibold text-[#FD46A1] shrink-0">{value}</span>
     </div>

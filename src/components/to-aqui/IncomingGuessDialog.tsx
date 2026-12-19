@@ -64,7 +64,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
   return (
     <Dialog open={!!guess} onOpenChange={(o) => !o && !resolving && onClose()}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/80 backdrop-blur-md border-2 border-primary shadow-xl"
+        className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/[0.07] backdrop-blur-md border-2 border-primary shadow-xl"
         onPointerDownOutside={(e) => e.preventDefault()}
       >
         <DialogHeader>
@@ -74,10 +74,10 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
           </DialogDescription>
         </DialogHeader>
         <div className="py-2">
-          <div className="bg-[#FFD1E7] rounded-2xl p-4 text-center">
-            <p className="text-xl text-gray-900 break-words">"{guess?.guess_text}"</p>
+          <div className="bg-primary/15 rounded-2xl p-4 text-center">
+            <p className="text-xl text-foreground break-words">"{guess?.guess_text}"</p>
           </div>
-          <p className="text-xs text-gray-500 text-center mt-3">
+          <p className="text-xs text-muted-foreground text-center mt-3">
             Se acertar, abre uma DM e aparece no chat (sem revelar seu nome real). Se errar, nada acontece.
           </p>
         </div>
@@ -86,7 +86,7 @@ export default function IncomingGuessDialog({ guess, onClose }: Props) {
             variant="outline"
             onClick={() => resolve("wrong")}
             disabled={!!resolving}
-            className="flex-1 rounded-full border-gray-300"
+            className="flex-1 rounded-full border-white/10"
           >
             {resolving === "wrong" ? <Loader2 className="w-4 h-4 animate-spin" /> : "😅 Errou"}
           </Button>

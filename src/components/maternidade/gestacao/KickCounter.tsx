@@ -44,36 +44,36 @@ export const KickCounter = () => {
   }
 
   return (
-    <div className="bg-[#FFD1E7] rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-5 space-y-4">
       <div>
-        <h3 className="text-base text-gray-800">Contador de Movimentos</h3>
-        <p className="text-xs text-gray-600 mt-0.5">Acompanhe os movimentos do bebê</p>
+        <h3 className="text-base text-foreground">Contador de Movimentos</h3>
+        <p className="text-xs text-muted-foreground mt-0.5">Acompanhe os movimentos do bebê</p>
       </div>
 
       <div className="flex flex-col items-center gap-3">
         <button
           onClick={record}
           className={`w-32 h-32 rounded-full text-white flex flex-col items-center justify-center shadow-lg active:scale-95 transition ${
-            goalReached ? 'bg-emerald-500' : 'bg-[#FD46A1]'
+            goalReached ? 'bg-volt' : 'bg-[#FD46A1]'
           }`}
         >
           <Plus className="w-7 h-7 mb-1" />
           <span className="text-3xl font-bold">{todayCount}</span>
         </button>
-        <p className="text-xs text-gray-700">Meta: 10 movimentos em 2 horas</p>
+        <p className="text-xs text-foreground/85">Meta: 10 movimentos em 2 horas</p>
         {lastKick && (
-          <p className="text-xs text-gray-600">Último: {format(new Date(lastKick.ts), 'HH:mm')}</p>
+          <p className="text-xs text-muted-foreground">Último: {format(new Date(lastKick.ts), 'HH:mm')}</p>
         )}
       </div>
 
-      <div className="pt-3 border-t border-white/60">
-        <p className="text-xs font-medium text-gray-700 mb-2">Últimos 7 dias</p>
+      <div className="pt-3 border-t border-white/10">
+        <p className="text-xs font-medium text-foreground/85 mb-2">Últimos 7 dias</p>
         <div className="grid grid-cols-7 gap-1">
           {days.map((d, i) => (
             <div
               key={i}
               className={`text-center rounded-xl py-1.5 ${
-                d.count >= 10 ? 'bg-emerald-100 text-emerald-700' : 'bg-white/60 text-gray-700'
+                d.count >= 10 ? 'bg-volt/15 text-volt' : 'bg-white/[0.07] text-foreground/85'
               }`}
             >
               <p className="text-[10px] capitalize">{d.date}</p>

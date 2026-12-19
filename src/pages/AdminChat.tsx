@@ -166,8 +166,8 @@ export default function AdminChat() {
               <p className="text-center text-muted-foreground py-8">Nenhuma denúncia pendente</p>
             ) : (
               reports.map((r) => (
-                <div key={r.id} className="bg-[#FFD1E7] rounded-2xl p-4 space-y-2">
-                  <p className="text-base text-gray-800">
+                <div key={r.id} className="bg-primary/15 rounded-2xl p-4 space-y-2">
+                  <p className="text-base text-foreground">
                     {r.message?.is_deleted ? (
                       <em className="text-muted-foreground">[mensagem já removida]</em>
                     ) : (
@@ -209,7 +209,7 @@ export default function AdminChat() {
                 <Plus className="w-4 h-4" />
               </Button>
             </div>
-            <div className="bg-white rounded-2xl divide-y border">
+            <div className="bg-card rounded-2xl divide-y border">
               {words.map((w) => (
                 <div key={w.id} className="flex items-center justify-between px-4 py-2">
                   <span className="text-base">{w.word}</span>

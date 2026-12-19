@@ -6,7 +6,7 @@ import { formatBRL } from "@/lib/mercado-facil/formatters";
 const OfertaCard = ({ oferta }: { oferta: OfertaDestaque }) => (
   <Link
     to={`/mercado-facil/produto/${oferta.id}`}
-    className="relative shrink-0 w-[170px] h-[230px] rounded-3xl overflow-hidden snap-center bg-[#FFD1E7] shadow-sm hover:shadow-md transition-shadow"
+    className="relative shrink-0 w-[170px] h-[230px] rounded-3xl overflow-hidden snap-center bg-primary/15 shadow-sm hover:shadow-md transition-shadow"
   >
     {oferta.foto_url ? (
       <img
@@ -69,7 +69,7 @@ export const OfertasDestaqueCarousel = () => {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="shrink-0 w-[170px] h-[230px] rounded-3xl bg-[#FFD1E7]/60 animate-pulse"
+              className="shrink-0 w-[170px] h-[230px] rounded-3xl bg-primary/10 animate-pulse"
             />
           ))}
         </div>

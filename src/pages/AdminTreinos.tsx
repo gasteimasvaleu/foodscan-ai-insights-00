@@ -285,7 +285,7 @@ export default function AdminTreinos() {
                 Novo Treino
               </Button>
             </DialogTrigger>
-            <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+            <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
               <DialogHeader>
                 <DialogTitle>
                   {editingId ? 'Editar Treino' : 'Novo Treino'}
@@ -512,7 +512,7 @@ export default function AdminTreinos() {
                         </Badge>
                         <Badge variant="outline">{workout.activity_type}</Badge>
                         {workout.is_active ? (
-                          <Badge variant="default" className="bg-green-500">
+                          <Badge variant="default" className="bg-volt text-volt-foreground">
                             <Eye className="w-3 h-3 mr-1" />
                             Ativo
                           </Badge>
@@ -556,7 +556,7 @@ export default function AdminTreinos() {
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="w-[calc(100%-2rem)] rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+                        <AlertDialogContent className="w-[calc(100%-2rem)] rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
                           <AlertDialogHeader>
                             <AlertDialogTitle>Excluir treino</AlertDialogTitle>
                             <AlertDialogDescription>

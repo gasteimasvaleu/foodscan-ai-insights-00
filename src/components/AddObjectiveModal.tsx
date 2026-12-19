@@ -54,7 +54,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] flex flex-col">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] flex flex-col">
         <DialogHeader>
           <DialogTitle className="text-lg">Adicionar Objetivo 🎯</DialogTitle>
           <DialogDescription>Escolha um objetivo e configure sua meta semanal</DialogDescription>
@@ -77,7 +77,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
                       className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all ${
                         selected
                           ? 'bg-primary/20 border-2 border-primary'
-                          : 'bg-[#F9FAFB] border-2 border-transparent hover:border-primary/30'
+                          : 'bg-background border-2 border-transparent hover:border-primary/30'
                       }`}
                     >
                       <div
@@ -97,7 +97,7 @@ export const AddObjectiveModal: React.FC<AddObjectiveModalProps> = ({
               </div>
 
               {selectedKey && (
-                <div className="bg-[#F9FAFB] rounded-xl p-4 space-y-3">
+                <div className="bg-white/[0.06] rounded-xl p-4 space-y-3">
                   <Label className="text-sm font-semibold">
                     {isPositive ? 'Meta mínima por semana' : 'Limite máximo por semana'}
                   </Label>

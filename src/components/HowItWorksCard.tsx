@@ -4,13 +4,13 @@ import { Play } from 'lucide-react';
 
 export const HowItWorksCard = () => {
   return (
-    <Card className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl border border-white/20 shadow-xl animate-fade-in">
+    <Card className="glass-panel rounded-3xl animate-fade-in">
       <CardContent className="p-6">
         <div className="text-center mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
             Como Funciona o FoodScan
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl mx-auto">
             Descubra como nossa tecnologia revoluciona sua alimentação em apenas alguns passos simples
           </p>
         </div>
@@ -34,41 +34,41 @@ export const HowItWorksCard = () => {
         
         {/* Textos centralizados abaixo do vídeo */}
         <div className="text-center mb-8">
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Tecnologia Avançada
           </h3>
-          <p className="text-sm text-gray-600 mb-4">
+          <p className="text-sm text-muted-foreground mb-4">
             IA que reconhece alimentos e calcula valores nutricionais instantaneamente
           </p>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             Veja como é fácil analisar suas refeições e controlar sua dieta
           </p>
         </div>
         
         {/* Passos do processo */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
+          <div className="text-center p-4 bg-gradient-to-br from-blue-500/15 to-blue-500/15 rounded-lg">
             <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2 text-sm font-bold">
               1
             </div>
-            <h4 className="font-semibold text-gray-800 mb-1">Fotografe</h4>
-            <p className="text-xs text-gray-600">Tire uma foto da sua refeição</p>
+            <h4 className="font-semibold text-foreground mb-1">Fotografe</h4>
+            <p className="text-xs text-muted-foreground">Tire uma foto da sua refeição</p>
           </div>
           
-          <div className="text-center p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg">
+          <div className="text-center p-4 bg-gradient-to-br from-green-500/15 to-green-500/15 rounded-lg">
             <div className="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2 text-sm font-bold">
               2
             </div>
-            <h4 className="font-semibold text-gray-800 mb-1">Analise</h4>
-            <p className="text-xs text-gray-600">IA identifica e calcula nutrientes</p>
+            <h4 className="font-semibold text-foreground mb-1">Analise</h4>
+            <p className="text-xs text-muted-foreground">IA identifica e calcula nutrientes</p>
           </div>
           
-          <div className="text-center p-4 bg-gradient-to-br from-pink-50 to-pink-100 rounded-lg">
+          <div className="text-center p-4 bg-gradient-to-br from-pink-500/15 to-pink-500/15 rounded-lg">
             <div className="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2 text-sm font-bold">
               3
             </div>
-            <h4 className="font-semibold text-gray-800 mb-1">Acompanhe</h4>
-            <p className="text-xs text-gray-600">Monitore suas metas diárias</p>
+            <h4 className="font-semibold text-foreground mb-1">Acompanhe</h4>
+            <p className="text-xs text-muted-foreground">Monitore suas metas diárias</p>
           </div>
         </div>
       </CardContent>

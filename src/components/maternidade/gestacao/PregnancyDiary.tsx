@@ -48,31 +48,31 @@ export const PregnancyDiary = () => {
     setSelSymptoms((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
-    <div className="bg-[#FFD1E7] rounded-3xl p-5 space-y-4">
+    <div className="glass-panel rounded-3xl p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base text-gray-800">Diário da Gestação</h3>
-          <p className="text-xs text-gray-600 mt-0.5">Registre memórias e sintomas</p>
+          <h3 className="text-base text-foreground">Diário da Gestação</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Registre memórias e sintomas</p>
         </div>
         <Button
           size="sm"
           onClick={() => setOpen(true)}
-          className="bg-white/70 hover:bg-white text-[#FD46A1] border border-white/60 backdrop-blur-md h-8 px-3"
+          className="bg-white/[0.07] hover:bg-white/[0.12] text-[#FD46A1] border border-white/10 backdrop-blur-md h-8 px-3"
         >
           <Plus className="w-3.5 h-3.5 mr-1" /> Nova entrada
         </Button>
       </div>
 
       {entries.length === 0 ? (
-        <p className="text-center text-sm text-gray-600 py-4">Nenhuma entrada ainda. Comece seu diário!</p>
+        <p className="text-center text-sm text-muted-foreground py-4">Nenhuma entrada ainda. Comece seu diário!</p>
       ) : (
         <div className="space-y-2 max-h-72 overflow-y-auto">
           {entries.slice(0, 5).map((e) => {
             const Mood = moods.find((m) => m.value === e.mood)?.icon;
             return (
-              <div key={e.id} className="bg-white/60 backdrop-blur-md rounded-2xl p-3">
+              <div key={e.id} className="bg-white/[0.07] backdrop-blur-md rounded-2xl p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-medium text-gray-700">
+                  <span className="text-xs font-medium text-foreground/85">
                     {format(new Date(e.date), "dd 'de' MMM, HH:mm", { locale: ptBR })}
                   </span>
                   {Mood && <Mood className="w-4 h-4 text-[#FD46A1]" />}
@@ -84,7 +84,7 @@ export const PregnancyDiary = () => {
                     ))}
                   </div>
                 )}
-                {e.notes && <p className="text-sm text-gray-700">{e.notes}</p>}
+                {e.notes && <p className="text-sm text-foreground/85">{e.notes}</p>}
               </div>
             );
           })}
@@ -92,13 +92,13 @@ export const PregnancyDiary = () => {
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-[#FD46A1]">Nova Entrada</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm text-gray-700 mb-2 block">Como você está se sentindo?</label>
+              <label className="text-sm text-foreground/85 mb-2 block">Como você está se sentindo?</label>
               <div className="grid grid-cols-4 gap-2">
                 {moods.map((m) => {
                   const Icon = m.icon;
@@ -108,7 +108,7 @@ export const PregnancyDiary = () => {
                       key={m.value}
                       onClick={() => setMood(m.value)}
                       className={`h-12 rounded-2xl flex items-center justify-center transition ${
-                        active ? 'bg-[#FD46A1] text-white' : 'bg-white/80 text-[#FD46A1] border border-white/60'
+                        active ? 'bg-[#FD46A1] text-white' : 'bg-white/[0.07] text-[#FD46A1] border border-white/10'
                       }`}
                     >
                       <Icon className="w-6 h-6" />
@@ -118,7 +118,7 @@ export const PregnancyDiary = () => {
               </div>
             </div>
             <div>
-              <label className="text-sm text-gray-700 mb-2 block">Sintomas</label>
+              <label className="text-sm text-foreground/85 mb-2 block">Sintomas</label>
               <div className="flex flex-wrap gap-2">
                 {symptomList.map((s) => {
                   const active = selSymptoms.includes(s);
@@ -127,7 +127,7 @@ export const PregnancyDiary = () => {
                       key={s}
                       onClick={() => toggle(s)}
                       className={`text-xs rounded-full px-3 py-1.5 ${
-                        active ? 'bg-[#FD46A1] text-white' : 'bg-white/80 text-gray-700 border border-white/60'
+                        active ? 'bg-[#FD46A1] text-white' : 'bg-white/[0.07] text-foreground/85 border border-white/10'
                       }`}
                     >
                       {s}
@@ -137,13 +137,13 @@ export const PregnancyDiary = () => {
               </div>
             </div>
             <div>
-              <label className="text-sm text-gray-700 mb-2 block">Notas</label>
+              <label className="text-sm text-foreground/85 mb-2 block">Notas</label>
               <Textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Como você está se sentindo hoje?"
                 rows={3}
-                className="bg-white/80 border-white/60 text-base"
+                className="bg-white/[0.07] border-white/10 text-base"
               />
             </div>
             <Button onClick={save} className="w-full bg-[#FD46A1] hover:bg-[#E24989] text-white rounded-xl">

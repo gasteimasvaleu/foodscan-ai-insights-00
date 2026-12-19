@@ -73,11 +73,11 @@ export default function QuizResult() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7FAFB] pt-[calc(env(safe-area-inset-top)+4rem)]">
+      <div className="min-h-screen bg-background/80 backdrop-blur-xl pt-[calc(env(safe-area-inset-top)+4rem)]">
         <Navbar />
         <div className="max-w-4xl mx-auto px-[13px] space-y-4">
-          <div className="h-64 rounded-3xl bg-[#FFD1E7] animate-pulse" />
-          <div className="h-20 rounded-3xl bg-[#FFD1E7]/60 animate-pulse" />
+          <div className="h-64 rounded-3xl bg-primary/15 animate-pulse" />
+          <div className="h-20 rounded-3xl bg-primary/10 animate-pulse" />
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ export default function QuizResult() {
 
   if (!attempt) {
     return (
-      <div className="min-h-screen bg-[#F7FAFB] pt-[calc(env(safe-area-inset-top)+4rem)]">
+      <div className="min-h-screen bg-background/80 backdrop-blur-xl pt-[calc(env(safe-area-inset-top)+4rem)]">
         <Navbar />
         <div className="max-w-4xl mx-auto px-[13px] text-center text-muted-foreground">
           Sem tentativa registrada.
@@ -98,13 +98,13 @@ export default function QuizResult() {
   const proExtraIfNot = !isPro ? Math.round(attempt.score * 0.25) : 0;
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB] pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
+    <div className="min-h-screen bg-background/80 backdrop-blur-xl pb-28 pt-[calc(env(safe-area-inset-top)+4rem)]">
       <Navbar />
       <div className="max-w-4xl mx-auto px-[13px] space-y-4 animate-fade-in">
         {/* Hero card */}
-        <div className="relative overflow-hidden rounded-[32px] bg-white border border-[#FFD1E7] shadow-xl shadow-pink-100 p-6">
+        <div className="relative overflow-hidden rounded-[32px] bg-card border border-white/10 shadow-xl shadow-black/20 p-6">
           {/* Background glows */}
-          <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-[#FFD1E7] rounded-full blur-3xl opacity-50" />
+          <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 bg-primary/15 rounded-full blur-3xl opacity-50" />
           <div className="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 bg-[#FD46A1] rounded-full blur-3xl opacity-10" />
 
           <div className="relative z-10">
@@ -117,7 +117,7 @@ export default function QuizResult() {
                 </p>
               </div>
               {attempt.is_perfect && (
-                <div className="flex items-center bg-[#FFD1E7]/40 px-3 py-1.5 rounded-full border border-[#FFD1E7] shrink-0">
+                <div className="flex items-center bg-primary/10 px-3 py-1.5 rounded-full border border-white/10 shrink-0">
                   <Sparkles className="h-3.5 w-3.5 mr-1.5 text-[#FD46A1]" />
                   <span className="text-[#FD46A1] text-[10px] font-bold">QUIZ PERFEITO</span>
                 </div>
@@ -131,7 +131,7 @@ export default function QuizResult() {
                   <Trophy className="h-12 w-12 text-white" fill="white" />
                 </div>
                 {isPro && (
-                  <div className="absolute -bottom-2 -right-2 bg-white px-2 py-1 rounded-lg shadow-sm border border-gray-100 flex items-center gap-1">
+                  <div className="absolute -bottom-2 -right-2 bg-popover px-2 py-1 rounded-lg shadow-sm border border-white/10 flex items-center gap-1">
                     <Crown className="h-3 w-3 text-[#FD46A1]" />
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">
                       Pro ×1,25
@@ -157,7 +157,7 @@ export default function QuizResult() {
                   {Math.round(progress)}%
                 </p>
               </div>
-              <div className="h-3 w-full bg-gray-100 rounded-full overflow-hidden p-0.5 border border-gray-50">
+              <div className="h-3 w-full bg-white/[0.06] rounded-full overflow-hidden p-0.5 border border-white/10">
                 <div
                   className="h-full bg-gradient-to-r from-[#FD46A1] to-[#ff8cb8] rounded-full shadow-[0_0_8px_rgba(253,70,161,0.4)] transition-all duration-700"
                   style={{ width: `${progress}%` }}
@@ -166,7 +166,7 @@ export default function QuizResult() {
             </div>
 
             {/* Footer */}
-            <div className="pt-4 mt-4 border-t border-gray-100">
+            <div className="pt-4 mt-4 border-t border-white/10">
               <p className="text-[13px] leading-relaxed text-muted-foreground font-medium">
                 {attempt.is_perfect
                   ? <>Pontuação perfeita! Você dominou o tema 🏆</>
@@ -180,9 +180,9 @@ export default function QuizResult() {
 
         {/* Pro upsell */}
         {!isPro && proExtraIfNot > 0 && (
-          <Card className="bg-white rounded-3xl border-0 shadow-sm">
+          <Card className="bg-card rounded-3xl border-0 shadow-sm">
             <CardContent className="p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#FFD1E7] flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
                 <Crown className="h-5 w-5 text-[#FD46A1]" />
               </div>
               <div className="flex-1 text-sm">
@@ -212,7 +212,7 @@ export default function QuizResult() {
           </Button>
           <Button
             variant="ghost"
-            className="w-full text-[#FD46A1] hover:bg-[#FFD1E7]/40 rounded-full"
+            className="w-full text-[#FD46A1] hover:bg-primary/10 rounded-full"
             onClick={() => navigate("/quiz")}
           >
             Ver ranking completo

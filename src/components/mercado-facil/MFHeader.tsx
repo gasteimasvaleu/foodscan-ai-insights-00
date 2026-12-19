@@ -14,9 +14,9 @@ export const MFHeader = ({ title, showCart = true, backTo }: Props) => {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-30 bg-[#FD46A1] text-white shadow-sm pt-[calc(env(safe-area-inset-top)*0.6)]"
+      className="fixed top-0 left-0 right-0 z-30 border-b border-white/[0.07] bg-background/70 text-white backdrop-blur-xl backdrop-saturate-150 pt-[calc(env(safe-area-inset-top)*0.6)]"
     >
-      <div className="container mx-auto px-4">
+      <div className="mx-auto max-w-4xl px-[13px]">
         <div className="h-12 flex items-center justify-between">
           <button
             onClick={() => (backTo ? navigate(backTo) : navigate(-1))}
@@ -34,7 +34,7 @@ export const MFHeader = ({ title, showCart = true, backTo }: Props) => {
             >
               <ShoppingCart size={20} />
               {totalItens > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-white text-[#FD46A1] text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">
                   {totalItens > 99 ? "99+" : totalItens}
                 </span>
               )}

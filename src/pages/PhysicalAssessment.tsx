@@ -173,7 +173,7 @@ export default function PhysicalAssessment() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
+        <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
           <div className="max-w-4xl mx-auto">Carregando...</div>
         </div>
       </>
@@ -183,16 +183,16 @@ export default function PhysicalAssessment() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
+      <div className="min-h-screen bg-background p-6 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-40">
         <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex flex-col gap-4">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <ClipboardList className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <ClipboardList className="size-[18px]" />
             </div>
-            <h1 className="text-xl font-bold text-[#FD46A1]">Avaliação Física</h1>
+            <h1 className="text-lg font-semibold text-foreground">Avaliação Física</h1>
           </div>
-          <Button className="w-full" onClick={() => navigate("/profile")}>
+          <Button variant="outline" className="w-full" onClick={() => navigate("/profile")}>
             Voltar
           </Button>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -202,7 +202,7 @@ export default function PhysicalAssessment() {
                 Nova Avaliação
               </Button>
             </DialogTrigger>
-            <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+            <DialogContent className="w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
               <DialogHeader>
                 <DialogTitle>
                   {editingId ? "Editar Avaliação" : "Nova Avaliação"}
@@ -346,7 +346,7 @@ export default function PhysicalAssessment() {
 
         <div className="space-y-4">
           {assessments.length === 0 ? (
-            <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+            <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
               <CardContent className="py-12 text-center text-muted-foreground">
                 Nenhuma avaliação registrada ainda
               </CardContent>
@@ -362,11 +362,11 @@ export default function PhysicalAssessment() {
                 delta == null || Math.abs(delta) < 0.05
                   ? 'text-muted-foreground'
                   : delta < 0
-                    ? 'text-emerald-600'
-                    : 'text-rose-600';
+                    ? 'text-volt'
+                    : 'text-rose-300';
               const deltaArrow = delta == null || Math.abs(delta) < 0.05 ? '·' : delta < 0 ? '↓' : '↑';
               return (
-              <Card key={assessment.id} className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+              <Card key={assessment.id} className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
                 <CardHeader className="pb-3 pl-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
@@ -384,7 +384,7 @@ export default function PhysicalAssessment() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+                        className="text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-primary/10"
                         onClick={() => {
                           setFormData({
                             assessment_date: assessment.assessment_date,
@@ -408,7 +408,7 @@ export default function PhysicalAssessment() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-[#FFD1E7]/40"
+                        className="text-[#FD46A1]/70 hover:text-[#FD46A1] hover:bg-primary/10"
                         onClick={() => deleteAssessment(assessment.id)}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -416,7 +416,7 @@ export default function PhysicalAssessment() {
                     </div>
                   </div>
                   <div className="grid grid-cols-3 gap-2 mt-3">
-                    <div className="bg-[#FFD1E7]/40 rounded-xl px-2 py-2 text-center">
+                    <div className="bg-primary/10 rounded-xl px-2 py-2 text-center">
                       <p className="text-sm font-semibold text-foreground tabular-nums leading-tight">
                         {assessment.weight != null ? `${assessment.weight} kg` : '—'}
                       </p>
@@ -424,7 +424,7 @@ export default function PhysicalAssessment() {
                         Peso
                       </p>
                     </div>
-                    <div className="bg-[#FFD1E7]/40 rounded-xl px-2 py-2 text-center">
+                    <div className="bg-primary/10 rounded-xl px-2 py-2 text-center">
                       <p className="text-sm font-semibold text-foreground tabular-nums leading-tight">
                         {assessment.body_fat_percentage != null ? `${Math.round(assessment.body_fat_percentage)}%` : '—'}
                       </p>
@@ -432,7 +432,7 @@ export default function PhysicalAssessment() {
                         Gordura
                       </p>
                     </div>
-                    <div className="bg-[#FFD1E7]/40 rounded-xl px-2 py-2 text-center">
+                    <div className="bg-primary/10 rounded-xl px-2 py-2 text-center">
                       <p className="text-sm font-semibold text-foreground tabular-nums leading-tight">
                         {assessment.lean_mass != null ? `${assessment.lean_mass} kg` : '—'}
                       </p>

@@ -159,7 +159,7 @@ const Carrinho = () => {
           </p>
         ) : (
           <>
-            <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-2">
+            <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-2">
               <p className="text-sm font-medium text-foreground">Entrega</p>
               <div className="grid grid-cols-[1fr_88px] gap-2">
                 <input
@@ -167,7 +167,7 @@ const Carrinho = () => {
                   value={cidade}
                   onChange={(e) => setCidade(e.target.value)}
                   placeholder="Cidade (ex: Goiânia)"
-                  className="w-full h-11 rounded-2xl bg-[#F7FAFB] border border-[#FD46A1]/30 px-4 text-base outline-none"
+                  className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
                 />
                 <input
                   type="text"
@@ -175,7 +175,7 @@ const Carrinho = () => {
                   onChange={(e) => setEstado(e.target.value.toUpperCase().slice(0, 2))}
                   placeholder="UF"
                   maxLength={2}
-                  className="w-full h-11 rounded-2xl bg-[#F7FAFB] border border-[#FD46A1]/30 px-4 text-base outline-none uppercase text-center"
+                  className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none uppercase text-center"
                 />
               </div>
 
@@ -184,7 +184,7 @@ const Carrinho = () => {
                 value={endereco}
                 onChange={(e) => setEndereco(e.target.value)}
                 placeholder="Endereço completo (rua, número, bairro)"
-                className="w-full h-11 rounded-2xl bg-[#F7FAFB] border border-[#FD46A1]/30 px-4 text-base outline-none"
+                className="w-full h-11 rounded-2xl bg-white/[0.06] border border-[#FD46A1]/30 px-4 text-base outline-none"
               />
               <p className="text-[11px] text-foreground/60">
                 Usado para encontrar entregadores próximos e compor a mensagem enviada.
@@ -196,7 +196,7 @@ const Carrinho = () => {
             const itens = byLoja[lojaId];
             const total = itens.reduce((s, i) => s + i.preco_centavos * i.quantidade, 0);
             return (
-              <div key={lojaId} className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
+              <div key={lojaId} className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="text-base font-semibold">{loja?.nome ?? "Loja"}</h2>
                   <button
@@ -209,7 +209,7 @@ const Carrinho = () => {
                 <ul className="space-y-3">
                   {itens.map((i) => (
                     <li key={i.produto_id} className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-[#FFD1E7] overflow-hidden shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-primary/15 overflow-hidden shrink-0">
                         {i.foto_url && <img src={i.foto_url} alt="" className="w-full h-full object-cover" />}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -219,7 +219,7 @@ const Carrinho = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setQty(i.produto_id, i.quantidade - 1)}
-                          className="w-8 h-8 rounded-full bg-[#FFD1E7] flex items-center justify-center"
+                          className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center"
                           aria-label="Diminuir"
                         >
                           <Minus size={14} />

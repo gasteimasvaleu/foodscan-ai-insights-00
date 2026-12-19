@@ -170,9 +170,9 @@ export default function DMThread() {
   }
 
   return (
-    <div className="fixed inset-0 bg-[#F7FAFB] flex flex-col">
+    <div className="fixed inset-0 bg-background/80 backdrop-blur-xl flex flex-col">
       {/* Header */}
-      <div className="flex items-center gap-2 px-2 py-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] border-b bg-white">
+      <div className="flex items-center gap-2 px-2 py-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] border-b bg-background/80 backdrop-blur-xl">
         <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary overflow-hidden flex-shrink-0">
           {other?.avatar_url ? (
             <img src={other.avatar_url} alt="" className="w-full h-full object-cover" />
@@ -220,7 +220,7 @@ export default function DMThread() {
                   <p
                     className={cn(
                       "px-3 pb-1 text-[10px]",
-                      mine ? "text-white/70" : "text-muted-foreground"
+                      mine ? "text-white" : "text-muted-foreground"
                     )}
                   >
                     {format(new Date(m.created_at), "HH:mm")}

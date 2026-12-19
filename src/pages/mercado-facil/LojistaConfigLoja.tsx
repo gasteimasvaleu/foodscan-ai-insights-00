@@ -142,7 +142,7 @@ const LojistaConfigLoja = () => {
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title={loja ? "Editar loja" : "Cadastrar loja"} backTo="/mercado-facil/lojista" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-4">
-        <div className="bg-white/70 backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
+        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
           <div className="space-y-2">
             <Label>Nome da loja *</Label>
             <Input value={nome} onChange={(e) => setNome(e.target.value)} className="text-base" />
@@ -200,7 +200,7 @@ const LojistaConfigLoja = () => {
           <div className="space-y-2">
             <Label>Foto da loja (opcional)</Label>
             <label
-              className="relative block w-full h-40 rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/40 hover:bg-white/60 transition cursor-pointer overflow-hidden"
+              className="relative block w-full h-40 rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/[0.07] hover:bg-white/[0.12] transition cursor-pointer overflow-hidden"
               style={fotoUrl ? { backgroundImage: `url(${fotoUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
             >
               <input type="file" accept="image/*" hidden onChange={handleFotoChange} disabled={uploading} />
@@ -236,7 +236,7 @@ const LojistaConfigLoja = () => {
           </div>
         </div>
 
-        <div className="bg-white/70 backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
+        <div className="bg-white/[0.07] backdrop-blur-md rounded-3xl p-5 space-y-4 shadow-sm border-2 border-[#FD46A1]/60">
           <h2 className="text-base">Entrega</h2>
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
@@ -265,7 +265,7 @@ const LojistaConfigLoja = () => {
           {aceitaEntregador && (
             <div className="space-y-2">
               <Label className="text-base">Quem chama o entregador?</Label>
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FFD1E7]/40">
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-primary/10">
                 <button
                   type="button"
                   onClick={() => setQuemAciona("loja")}

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CountUp, MetricAurora, metricTileLight } from '@/components/metrics/MetricShell';
 import { BentoAction, BentoCard, BentoSkeleton } from '@/components/home/BentoCard';
+import { BentoGauge } from '@/components/home/BentoProgress';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Flame } from 'lucide-react';
@@ -95,7 +96,7 @@ export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSumma
   if (isBento && (!hasGoals || !data)) {
     return (
       <BentoCard
-        tone="dark"
+        tone="pink"
         size="wide"
         title="Calorias"
         onClick={() => navigate('/controle-diario')}
@@ -103,7 +104,7 @@ export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSumma
         aria-label="Abrir Controle Diário"
         footer={
           !hasGoals ? (
-            <BentoAction accent="inverse" onClick={(e) => { e.stopPropagation(); navigate('/controle-diario'); }}>
+            <BentoAction onClick={(e) => { e.stopPropagation(); navigate('/controle-diario'); }}>
               Configurar metas
             </BentoAction>
           ) : undefined
@@ -114,7 +115,7 @@ export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSumma
             Defina suas metas de calorias e macros para acompanhar o dia.
           </p>
         ) : (
-          <BentoSkeleton dark />
+          <BentoSkeleton />
         )}
       </BentoCard>
     );
@@ -161,13 +162,9 @@ export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSumma
   const dashOffset = circumference - (consumedPercent / 100) * circumference;
 
   if (isBento) {
-    const ringRadius = 28;
-    const ringCircumference = 2 * Math.PI * ringRadius;
-    const ringOffset = ringCircumference - (consumedPercent / 100) * ringCircumference;
-
     return (
       <BentoCard
-        tone="dark"
+        tone="pink"
         size="wide"
         title="Calorias"
         aside={`Meta ${data.goalCalories.toLocaleString('pt-BR')} kcal`}
@@ -175,45 +172,23 @@ export const DailyCalorieSummaryCard = ({ variant = 'slide' }: DailyCalorieSumma
         className="h-full"
         aria-label="Abrir Controle Diário"
       >
-        <div className="mt-3 flex items-center gap-3 max-[359px]:gap-2">
-          <div className="relative h-16 w-16 shrink-0 max-[359px]:h-12 max-[359px]:w-12">
-            <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
-              <circle cx="32" cy="32" r={ringRadius} fill="none" stroke="hsl(var(--bento-glass) / 0.14)" strokeWidth="6" />
-              <circle
-                cx="32"
-                cy="32"
-                r={ringRadius}
-                fill="none"
-                stroke="hsl(var(--primary))"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringOffset}
-                className="transition-all duration-700"
-              />
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-[13px] font-semibold tabular-nums text-bento-on max-[359px]:text-[11px]">
-              <CountUp value={Math.round(consumedPercent)} />%
-            </span>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <p className="text-[26px] font-semibold leading-none tracking-tight tabular-nums text-bento-on max-[359px]:text-[22px]">
+        <div className="mt-2 flex items-end gap-4 max-[359px]:gap-2.5">
+          <BentoGauge value={consumedPercent} label="Calorias consumidas no dia" className="w-[58%] max-w-[210px] shrink-0">
+            <p className="text-[34px] font-extralight leading-none tracking-[-0.05em] tabular-nums max-[359px]:text-[28px]">
               <CountUp value={remaining} grouped />
             </p>
-            <p className="mt-1 whitespace-nowrap text-xs leading-4 text-bento-on/60 max-[359px]:text-[11px]"><span className="max-[359px]:hidden">kcal </span>restantes</p>
-          </div>
-
-          <div className="shrink-0 space-y-1 whitespace-nowrap text-right text-xs leading-4 text-bento-on/60 max-[359px]:text-[11px]">
-            <p><span className="font-semibold tabular-nums text-bento-on"><CountUp value={data.consumedCalories} grouped /></span> consumidas</p>
-            <p><span className="font-semibold tabular-nums text-bento-on"><CountUp value={data.burnedCalories} grouped /></span> queimadas</p>
-          </div>
+            <p className="mt-0.5 text-[11px] leading-4 text-bento-on/75">kcal restantes</p>
+          </BentoGauge>
+          <dl className="min-w-0 flex-1 space-y-2.5 pb-1">
+            <CalorieStat label="Consumidas" value={data.consumedCalories} />
+            <CalorieStat label="Queimadas" value={data.burnedCalories} />
+          </dl>
         </div>
 
-        <div className="mt-auto grid grid-cols-3 gap-3 pt-3">
-          <MacroMini label="Carbo" current={data.consumedCarbs} goal={data.goalCarbs} percent={carbsPercent} color="bg-amber-400" />
-          <MacroMini label="Proteína" current={data.consumedProteins} goal={data.goalProteins} percent={proteinsPercent} color="bg-primary" />
-          <MacroMini label="Gordura" current={data.consumedFats} goal={data.goalFats} percent={fatsPercent} color="bg-blue-400" />
+        <div className="mt-auto grid grid-cols-3 gap-3 pt-3.5">
+          <MacroMini label="Carbo" current={data.consumedCarbs} goal={data.goalCarbs} percent={carbsPercent} />
+          <MacroMini label="Proteína" current={data.consumedProteins} goal={data.goalProteins} percent={proteinsPercent} />
+          <MacroMini label="Gordura" current={data.consumedFats} goal={data.goalFats} percent={fatsPercent} />
         </div>
       </BentoCard>
     );
@@ -297,16 +272,25 @@ const MacroBar = ({ label, current, goal, percent, color }: { label: string; cur
   </div>
 );
 
-const MacroMini = ({ label, current, goal, percent, color }: { label: string; current: number; goal: number; percent: number; color: string }) => (
+const CalorieStat = ({ label, value }: { label: string; value: number }) => (
+  <div>
+    <dt className="truncate text-[11px] leading-4 text-bento-on/75">{label}</dt>
+    <dd className="text-xl font-light leading-none tracking-[-0.03em] tabular-nums">
+      <CountUp value={value} grouped />
+    </dd>
+  </div>
+);
+
+const MacroMini = ({ label, current, goal, percent }: { label: string; current: number; goal: number; percent: number }) => (
   <div className="min-w-0">
     <div className="flex items-baseline justify-between gap-1 text-[11px] leading-4">
-      <span className="truncate text-bento-on/60">{label}</span>
-      <span className="shrink-0 tabular-nums text-bento-on/85">
-        {Math.round(current)}<span className="max-[359px]:hidden">/{goal}</span>g
+      <span className="truncate text-bento-on/80">{label}</span>
+      <span className="shrink-0 tabular-nums text-bento-on">
+        {Math.round(current)}<span className="text-bento-on/70 max-[374px]:hidden">/{goal}</span>g
       </span>
     </div>
-    <div className="mt-1 h-1 overflow-hidden rounded-full bg-bento-glass/15">
-      <div className={`h-full rounded-full transition-all duration-500 ${color}`} style={{ width: `${percent}%` }} />
+    <div className="mt-1 h-1 overflow-hidden rounded-full bg-bento-on/25">
+      <div className="h-full rounded-full bg-bento-on transition-all duration-500" style={{ width: `${percent}%` }} />
     </div>
   </div>
 );

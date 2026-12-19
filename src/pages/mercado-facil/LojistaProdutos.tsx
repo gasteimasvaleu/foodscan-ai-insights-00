@@ -142,8 +142,8 @@ const LojistaProdutos = () => {
             ) : (
               <ul className="space-y-2">
                 {produtos.map((p) => (
-                  <li key={p.id} className="flex items-center gap-3 bg-white border border-[#FD46A1]/30 rounded-3xl p-3">
-                    <div className="w-12 h-12 rounded-xl bg-[#FFD1E7] overflow-hidden shrink-0">
+                  <li key={p.id} className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-3">
+                    <div className="w-12 h-12 rounded-xl bg-primary/15 overflow-hidden shrink-0">
                       {p.foto_url && <img src={p.foto_url} alt="" className="w-full h-full object-cover" />}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -166,13 +166,13 @@ const LojistaProdutos = () => {
                           ativo: p.ativo,
                         })
                       }
-                      className="w-9 h-9 rounded-full bg-[#FFD1E7] flex items-center justify-center"
+                      className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center"
                     >
                       <Pencil size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(p.id)}
-                      className="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center"
+                      className="w-9 h-9 rounded-full bg-red-500/15 text-red-300 flex items-center justify-center"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -185,7 +185,7 @@ const LojistaProdutos = () => {
       </main>
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
-        <DialogContent className="bg-white/70 backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-md w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto">
+        <DialogContent className="bg-popover backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] max-w-md w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-[#FD46A1]">{editing?.id ? "Editar produto" : "Novo produto"}</DialogTitle>
           </DialogHeader>
@@ -259,7 +259,7 @@ const LojistaProdutos = () => {
               <div className="space-y-1.5">
                 <Label>Foto do produto</Label>
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-[#FFD1E7] overflow-hidden shrink-0 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-xl bg-primary/15 overflow-hidden shrink-0 flex items-center justify-center">
                     {editing.foto_url ? (
                       <img src={editing.foto_url} alt="" className="w-full h-full object-cover" />
                     ) : (
@@ -281,7 +281,7 @@ const LojistaProdutos = () => {
                     type="button"
                     onClick={() => fileRef.current?.click()}
                     disabled={uploading}
-                    className="flex-1 bg-white text-[#FD46A1] border-2 border-[#FD46A1] hover:bg-[#FFD1E7]/40 rounded-2xl h-10"
+                    className="flex-1 bg-card text-[#FD46A1] border-2 border-[#FD46A1] hover:bg-primary/10 rounded-2xl h-10"
                   >
                     {uploading ? <Loader2 size={16} className="animate-spin" /> : editing.foto_url ? "Trocar foto" : "Enviar foto"}
                   </Button>
@@ -289,7 +289,7 @@ const LojistaProdutos = () => {
                     <Button
                       type="button"
                       onClick={() => setEditing({ ...editing, foto_url: "" })}
-                      className="bg-red-100 text-red-600 hover:bg-red-200 rounded-2xl h-10 px-3"
+                      className="bg-red-500/15 text-red-300 hover:bg-red-500/15 rounded-2xl h-10 px-3"
                     >
                       <Trash2 size={16} />
                     </Button>

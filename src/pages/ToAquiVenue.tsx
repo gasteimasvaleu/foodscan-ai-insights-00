@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useVenue, VENUE_CATEGORIES } from "@/hooks/useVenues";
 import { supabase } from "@/integrations/supabase/client";
 
-const PAGE_BG = "min-h-screen bg-gradient-to-br from-background via-background to-primary/5";
+const PAGE_BG = "min-h-screen bg-background";
 
 const ToAquiVenue = () => {
   const { id } = useParams<{ id: string }>();
@@ -36,7 +36,7 @@ const ToAquiVenue = () => {
     return (
       <div className={PAGE_BG}>
         <Navbar />
-        <p className="text-center pt-32 text-gray-500">Carregando…</p>
+        <p className="text-center pt-32 text-muted-foreground">Carregando…</p>
       </div>
     );
   }
@@ -46,7 +46,7 @@ const ToAquiVenue = () => {
       <div className={PAGE_BG}>
         <Navbar />
         <div className="pt-[calc(env(safe-area-inset-top)+5rem)] text-center">
-          <p className="text-gray-600">Venue não encontrado.</p>
+          <p className="text-muted-foreground">Venue não encontrado.</p>
           <Button onClick={() => navigate("/to-aqui")} className="mt-3">
             Voltar
           </Button>
@@ -65,8 +65,8 @@ const ToAquiVenue = () => {
       <Navbar />
       <div className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28">
         <div className="px-[13px] max-w-4xl mx-auto space-y-4">
-          <div className="relative bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)]">
-            <div className="relative h-32 bg-gradient-to-br from-[#FD46A1] to-[#FFD1E7]">
+          <div className="relative bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)]">
+            <div className="relative h-32 bg-gradient-to-br from-[#FD46A1] to-primary/20">
               {venue.photo_url && (
                 <img
                   src={venue.photo_url}
@@ -91,7 +91,7 @@ const ToAquiVenue = () => {
 
             <div className="px-4 pb-4">
               <div className="flex items-end justify-between gap-3 -mt-16 relative z-10">
-                <div className="w-28 h-28 rounded-full bg-[#FFD1E7] border-4 border-white flex items-center justify-center text-5xl shadow-md overflow-hidden">
+                <div className="w-28 h-28 rounded-full bg-secondary border-4 border-popover flex items-center justify-center text-5xl shadow-md overflow-hidden">
                   {venue.photo_url ? (
                     <img src={venue.photo_url} alt={venue.name} className="w-full h-full object-cover" />
                   ) : (
@@ -107,45 +107,45 @@ const ToAquiVenue = () => {
                 </Button>
               </div>
 
-              <h1 className="text-2xl font-bold text-gray-900 mt-3">{venue.name}</h1>
-              <p className="text-sm text-gray-500 flex items-center gap-1 mt-1">
+              <h1 className="text-2xl font-bold text-foreground mt-3">{venue.name}</h1>
+              <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
                 <MapPin className="h-4 w-4" />
                 {venue.address ? `${venue.address} · ${venue.city}` : venue.city}
               </p>
 
               <div className="grid grid-cols-3 gap-2 mt-4">
-                <div className="bg-[#FFD1E7] rounded-2xl p-3 text-center">
+                <div className="bg-primary/15 rounded-2xl p-3 text-center">
                   <MessageCircle className="w-5 h-5 text-[#FD46A1] mx-auto mb-1" />
-                  <p className="text-xs font-semibold text-gray-800">{onlineCount}</p>
-                  <p className="text-[10px] text-gray-600 uppercase tracking-wide">Online</p>
+                  <p className="text-xs font-semibold text-foreground">{onlineCount}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Online</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl p-3 text-center">
+                <div className="bg-primary/15 rounded-2xl p-3 text-center">
                   <MapPin className="w-5 h-5 text-[#FD46A1] mx-auto mb-1" />
-                  <p className="text-xs font-semibold text-gray-800 truncate">{venue.city}</p>
-                  <p className="text-[10px] text-gray-600 uppercase tracking-wide">Local</p>
+                  <p className="text-xs font-semibold text-foreground truncate">{venue.city}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Local</p>
                 </div>
-                <div className="bg-[#FFD1E7] rounded-2xl p-3 text-center">
+                <div className="bg-primary/15 rounded-2xl p-3 text-center">
                   <div className="text-base leading-none mb-1">{cat?.emoji ?? "📍"}</div>
-                  <p className="text-xs font-semibold text-gray-800 truncate">{cat?.label ?? "—"}</p>
-                  <p className="text-[10px] text-gray-600 uppercase tracking-wide">Tipo</p>
+                  <p className="text-xs font-semibold text-foreground truncate">{cat?.label ?? "—"}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Tipo</p>
                 </div>
               </div>
             </div>
           </div>
 
           {venue.description && (
-            <div className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+            <div className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
               <div className="pl-5 pr-4 py-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="h-8 w-8 rounded-xl bg-[#FFD1E7] flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-xl bg-primary/15 flex items-center justify-center">
                     <Utensils className="w-4 h-4 text-[#FD46A1]" />
                   </div>
                   <p className="text-xs text-[#FD46A1] uppercase tracking-wide font-semibold">
                     Comida
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-4">
-                  <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+                <div className="rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-4">
+                  <p className="text-sm text-foreground/85 leading-relaxed whitespace-pre-wrap">
                     {venue.description}
                   </p>
                 </div>
@@ -154,10 +154,10 @@ const ToAquiVenue = () => {
           )}
 
           {ruleLines.length > 0 && (
-            <div className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+            <div className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
               <div className="pl-5 pr-4 py-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="h-8 w-8 rounded-xl bg-[#FFD1E7] flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-xl bg-primary/15 flex items-center justify-center">
                     <ShieldCheck className="w-4 h-4 text-[#FD46A1]" />
                   </div>
                   <p className="text-xs text-[#FD46A1] uppercase tracking-wide font-semibold">
@@ -168,10 +168,10 @@ const ToAquiVenue = () => {
                   {ruleLines.map((line, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2 rounded-xl bg-[#FFD1E7]/30 border border-[#FD46A1]/15 p-3"
+                      className="flex items-start gap-2 rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-3"
                     >
                       <Check className="w-4 h-4 text-[#FD46A1] mt-0.5 shrink-0" />
-                      <p className="text-sm text-gray-800 leading-relaxed">{line}</p>
+                      <p className="text-sm text-foreground leading-relaxed">{line}</p>
                     </div>
                   ))}
                 </div>

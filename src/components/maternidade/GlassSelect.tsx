@@ -13,7 +13,7 @@ export const GlassSelectTrigger = React.forwardRef<
   <SelectTrigger
     ref={ref}
     className={cn(
-      'h-12 rounded-xl bg-white/70 backdrop-blur-md border-0 text-base text-[#FD46A1] font-medium [&>svg]:text-[#FD46A1] [&>svg]:opacity-100',
+      'h-12 rounded-xl bg-white/[0.07] backdrop-blur-md border-0 text-base text-[#FD46A1] font-medium [&>svg]:text-[#FD46A1] [&>svg]:opacity-100',
       className,
     )}
     {...props}
@@ -28,7 +28,7 @@ export const GlassSelectContent = React.forwardRef<
   <SelectContent
     ref={ref}
     className={cn(
-      'bg-white/90 backdrop-blur-md border-2 border-primary rounded-2xl shadow-xl p-2',
+      'bg-white/[0.07] backdrop-blur-md border-2 border-primary rounded-2xl shadow-xl p-2',
       className,
     )}
     {...props}

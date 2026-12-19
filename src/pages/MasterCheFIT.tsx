@@ -342,7 +342,7 @@ const MasterCheFIT = () => {
       <>
         <Navbar />
         <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white/10"></div>
         </div>
       </>
     );
@@ -357,8 +357,8 @@ const MasterCheFIT = () => {
           <div className="container max-w-4xl mx-auto px-[13px] py-4">
             <div className="max-w-md mx-auto space-y-4">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-gray-800 mb-4">Acesso Restrito</h1>
-                <p className="text-gray-600 mb-3">Você precisa estar logado para acessar o MasterCheFIT</p>
+                <h1 className="text-3xl font-bold text-foreground mb-4">Acesso Restrito</h1>
+                <p className="text-muted-foreground mb-3">Você precisa estar logado para acessar o MasterCheFIT</p>
               </div>
               <AuthCard mode="login" />
             </div>
@@ -383,7 +383,7 @@ const MasterCheFIT = () => {
 
             {/* Preferences Card */}
             <Card className="mb-3 bg-card rounded-3xl shadow-bento border border-border/60 animate-fade-in">
-              <CardHeader className="flex flex-col gap-3 p-4 pb-0 sm:flex-row sm:items-center sm:justify-between">
+              <CardHeader className="flex flex-col gap-3 p-4 pb-3 sm:flex-row sm:items-center sm:justify-between">
                 <CardTitle className="text-[13px] font-normal text-primary">
                   Preferências Alimentares
                 </CardTitle>
@@ -421,10 +421,10 @@ const MasterCheFIT = () => {
                         Salvar
                       </Button>
                       <Button 
-                        variant="default" 
+                        variant="outline"
                         size="sm"
                         onClick={() => setIsEditing(false)}
-                        className="h-9 flex-1 rounded-full"
+                        className="h-9 rounded-full" aria-label="Cancelar edição"
                       >
                         <X className="w-4 h-4" />
                       </Button>
@@ -432,7 +432,7 @@ const MasterCheFIT = () => {
                   )}
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 pt-1">
                 {isEditing ? (
                   <>
                     <div className="group">
@@ -444,7 +444,7 @@ const MasterCheFIT = () => {
                         placeholder="Ex: frango, salmão, arroz integral, banana, aveia, brócolis..."
                         value={preferences.favoriteIngredients}
                         onChange={(e) => setPreferences(prev => ({ ...prev, favoriteIngredients: e.target.value }))}
-                         className="bg-white backdrop-blur border-white/20 hover:border-primary/50 focus:border-primary transition-all duration-300"
+                         className="bg-card backdrop-blur border-white/20 hover:border-primary/50 focus:border-primary transition-all duration-300"
                         rows={3}
                       />
                     </div>
@@ -458,7 +458,7 @@ const MasterCheFIT = () => {
                         placeholder="Ex: sem glúten, vegano, baixo sódio, rico em proteína..."
                         value={preferences.specificRequirements}
                         onChange={(e) => setPreferences(prev => ({ ...prev, specificRequirements: e.target.value }))}
-                        className="bg-white backdrop-blur border-white/20 hover:border-primary/50 focus:border-primary transition-all duration-300"
+                        className="bg-card backdrop-blur border-white/20 hover:border-primary/50 focus:border-primary transition-all duration-300"
                         rows={2}
                       />
                     </div>
@@ -472,7 +472,7 @@ const MasterCheFIT = () => {
                         type="number"
                         value={preferences.maxCalories}
                         readOnly
-                        className="bg-white backdrop-blur border-white/20 w-48 text-base"
+                        className="bg-card backdrop-blur border-white/20 w-48 text-base"
                       />
                       <p className="text-sm text-muted-foreground mt-2">
                         {hasDailyGoal ? 'Meta do Controle Diário' : (
@@ -489,7 +489,7 @@ const MasterCheFIT = () => {
                           <ChefHat className="w-4 h-4" />
                           INGREDIENTES FAVORITOS
                         </h4>
-                        <p className="leading-relaxed text-gray-800">{preferences.favoriteIngredients || 'Não definido'}</p>
+                        <p className="leading-relaxed text-foreground">{preferences.favoriteIngredients || 'Não definido'}</p>
                       </div>
                       
                       <div className="border-t border-border/60 py-3">
@@ -497,14 +497,14 @@ const MasterCheFIT = () => {
                           <Target className="w-4 h-4" />
                           LIMITE CALÓRICO
                         </h4>
-                        <p className="leading-relaxed text-gray-800">{preferences.maxCalories} calorias no total</p>
+                        <p className="leading-relaxed text-foreground">{preferences.maxCalories} calorias no total</p>
                       </div>
                     </div>
                     
                     {preferences.specificRequirements && (
                       <div className="border-t border-border/60 py-3">
                         <h4 className="mb-1 text-[13px] font-normal text-primary">ESPECIFICAÇÕES ESPECIAIS</h4>
-                        <p className="text-sm leading-relaxed text-gray-800">{preferences.specificRequirements}</p>
+                        <p className="text-sm leading-relaxed text-foreground">{preferences.specificRequirements}</p>
                       </div>
                     )}
                   </div>
@@ -536,7 +536,7 @@ const MasterCheFIT = () => {
                       return (
                         <div
                           key={savedMenu.id}
-                          className="relative rounded-2xl border border-border/60 bg-background p-3"
+                          className="relative rounded-2xl border border-border/60 bg-white/[0.06] p-3"
                           style={{ animationDelay: `${index * 100}ms` }}
                         >
                           <div className="flex flex-col gap-3">
@@ -545,7 +545,7 @@ const MasterCheFIT = () => {
                                 <p className="text-[11px] uppercase tracking-wide text-[#FD46A1] font-medium">
                                   Cardápio
                                 </p>
-                                <h3 className="text-base text-gray-900 truncate">{dateLabel}</h3>
+                                <h3 className="text-base text-foreground truncate">{dateLabel}</h3>
                               </div>
                               <div className="shrink-0 px-2 py-1 text-right">
                                 <p className="text-[10px] uppercase tracking-wide text-[#FD46A1]/80 leading-none">Total</p>
@@ -616,7 +616,7 @@ const MasterCheFIT = () => {
             {/* Menu Plan */}
             {menuPlan && (
               <div className="animate-fade-in">
-                <h2 className="text-center text-2xl font-bold text-gray-800 mb-3">
+                <h2 className="text-center text-2xl font-bold text-foreground mb-3">
                   Seu Cardápio Personalizado
                 </h2>
                 <div className="grid gap-3">

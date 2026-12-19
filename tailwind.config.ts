@@ -49,6 +49,10 @@ export default {
 					600: '#16A34A',
 					foreground: 'hsl(0 0% 100%)'
 				},
+				volt: {
+					DEFAULT: 'hsl(var(--volt))',
+					foreground: 'hsl(var(--volt-foreground))'
+				},
 				destructive: {
 					DEFAULT: 'hsl(var(--destructive))',
 					foreground: 'hsl(var(--destructive-foreground))'
@@ -91,8 +95,8 @@ export default {
 				}
 			},
 			backgroundImage: {
-				'gradient-primary': '#F7FAFB',
-				'gradient-card': 'linear-gradient(145deg, #FFFFFF 0%, #FFF5F8 100%)',
+				'gradient-primary': 'none',
+				'gradient-card': 'linear-gradient(180deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.05) 100%)',
 				'bento-dark-gradient': 'var(--gradient-bento-dark)',
 			},
 			boxShadow: {

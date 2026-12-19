@@ -51,8 +51,8 @@ export const TestimonialsSection = () => {
   const firstColumn = testimonials.slice(0, 3);
   const secondColumn = testimonials.slice(3, 6);
   const thirdColumn = testimonials.slice(6, 9);
-  return <section className="bg-background relative bg-white/30 backdrop-blur-sm rounded-3xl p-8 border border-gray-100 py-[2px] px-[2px] my-[30px]">
-      <div className="container z-10 mx-auto bg-white/30 backdrop-blur-sm rounded-3xl p-1 border border-gray-100">
+  return <section className="bg-white/[0.06] relative bg-white/30 backdrop-blur-sm rounded-3xl p-8 border border-white/10 py-[2px] px-[2px] my-[30px]">
+      <div className="container z-10 mx-auto bg-white/30 backdrop-blur-sm rounded-3xl p-1 border border-white/10">
         <motion.div initial={{
         opacity: 0,
         y: 20
@@ -76,12 +76,12 @@ export const TestimonialsSection = () => {
               estão dizendo
             </span>
           </h2>
-          <p className="text-center mt-5 opacity-75 text-gray-600">
+          <p className="text-center mt-5 opacity-75 text-muted-foreground">
             Veja o que nossos usuários têm a dizer sobre o We Diet.
           </p>
         </motion.div>
 
-        <div className="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden bg-white/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-100 px-[6px]">
+        <div className="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden bg-white/[0.07] backdrop-blur-sm rounded-3xl p-8 border border-white/10 px-[6px]">
           <TestimonialsColumn testimonials={firstColumn} duration={15} />
           <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={19} />
           <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={17} />

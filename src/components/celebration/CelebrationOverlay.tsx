@@ -84,7 +84,7 @@ export function CelebrationOverlay({ payload, onClose }: Props) {
 
       {/* Card */}
       <div
-        className="relative z-10 w-full max-w-sm rounded-3xl bg-white/90 backdrop-blur-md p-8 text-center shadow-2xl animate-scale-in"
+        className="relative z-10 w-full max-w-sm rounded-3xl bg-white/[0.07] backdrop-blur-md p-8 text-center shadow-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow ring */}

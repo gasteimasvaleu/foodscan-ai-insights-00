@@ -37,13 +37,13 @@ export const WelcomeMessage = () => {
   const displayName = profileName || user.email;
 
   return (
-    <div className="bg-[#FFD1E7] backdrop-blur-sm rounded-3xl p-4 shadow-xl border border-white/20 mb-6 px-[15px]">
+    <div className="glass-panel rounded-3xl p-4 mb-6 px-[15px]">
       <div className="flex items-center space-x-3">
-        <div className="bg-primary-100 rounded-full w-8 h-8 flex items-center justify-center">
-          <User className="w-4 h-4 text-primary-600" />
+        <div className="bg-primary/15 rounded-full w-8 h-8 flex items-center justify-center">
+          <User className="w-4 h-4 text-primary" />
         </div>
         <div>
-          <h3 className="font-semibold text-gray-800">
+          <h3 className="font-semibold text-foreground">
             Boas-vindas, {displayName}!
           </h3>
         </div>

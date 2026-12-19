@@ -190,7 +190,7 @@ const AdminAlimentosComunidade = () => {
               key={t}
               onClick={() => setTab(t)}
               className={`flex-1 rounded-full px-3 py-2 text-sm transition-colors ${
-                tab === t ? "bg-[#FD46A1] text-white" : "bg-[#FFD1E7] text-foreground"
+                tab === t ? "bg-[#FD46A1] text-white" : "bg-primary/15 text-foreground"
               }`}
             >
               {t === "pending" ? "Pendentes" : t === "approved" ? "Aprovados" : "Rejeitados"}
@@ -207,19 +207,19 @@ const AdminAlimentosComunidade = () => {
         ) : (
           <div className="space-y-3">
             {items.map(s => (
-              <Card key={s.id} className="bg-[#FFD1E7] border-0 rounded-2xl">
+              <Card key={s.id} className="glass-panel rounded-2xl">
                 <CardContent className="p-3 space-y-2">
                   {editing === s.id ? (
                     <div className="space-y-2">
                       <Input
                         value={editName}
                         onChange={e => setEditName(e.target.value)}
-                        className="text-base bg-white"
+                        className="text-base bg-card"
                       />
                       <select
                         value={editCategory}
                         onChange={e => setEditCategory(e.target.value)}
-                        className="w-full rounded-lg bg-white px-3 py-2 text-sm"
+                        className="w-full rounded-lg bg-card px-3 py-2 text-sm"
                       >
                         {FOOD_CATEGORIES.filter(c => c.value).map(c => (
                           <option key={c.value} value={c.value}>{c.label}</option>
@@ -239,26 +239,26 @@ const AdminAlimentosComunidade = () => {
                             normalizado: {s.name_normalized}
                           </p>
                         </div>
-                        <Badge variant="outline" className="bg-white/70">{s.category}</Badge>
+                        <Badge variant="outline" className="bg-white/[0.07]">{s.category}</Badge>
                       </div>
 
                       <div className="flex flex-wrap gap-2 text-xs">
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           {s.distinct_users_count} usuários
                         </span>
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           {s.submissions_count} registros
                         </span>
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           {Math.round(s.calories_per_100g)} kcal/100g
                         </span>
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           P {round(s.proteins_per_100g)}g
                         </span>
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           C {round(s.carbs_per_100g)}g
                         </span>
-                        <span className="bg-white/70 rounded-full px-2 py-0.5">
+                        <span className="bg-white/[0.07] rounded-full px-2 py-0.5">
                           G {round(s.fats_per_100g)}g
                         </span>
                       </div>

@@ -26,7 +26,7 @@ export const AnalysisProgress = ({ step }: Props) => {
           <div
             key={s.key}
             className={`flex items-center gap-3 p-3 rounded-2xl transition-colors ${
-              active ? "bg-white/70" : done ? "bg-white/40" : "bg-white/20"
+              active ? "bg-white/[0.07]" : done ? "bg-white/[0.07]" : "bg-white/20"
             }`}
           >
             <div

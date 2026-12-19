@@ -122,7 +122,7 @@ export const PostResultCard = ({
   };
 
   return (
-    <div className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0] pl-5 pr-4 py-4 space-y-4">
+    <div className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0] pl-5 pr-4 py-4 space-y-4">
       <h2 className="text-base text-foreground">Seu post</h2>
 
       {/* Imagem */}
@@ -143,10 +143,10 @@ export const PostResultCard = ({
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={handleDownload} disabled={!result.image_url || loadingImage}>
+        <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={handleDownload} disabled={!result.image_url || loadingImage}>
           <Download className="w-4 h-4 mr-1" /> Baixar
         </Button>
-        <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={onRegenerateImage} disabled={loadingImage}>
+        <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={onRegenerateImage} disabled={loadingImage}>
           <RefreshCw className="w-4 h-4 mr-1" /> Nova imagem
         </Button>
       </div>
@@ -169,10 +169,10 @@ export const PostResultCard = ({
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={handleCopy} disabled={loadingCaption || !result.caption}>
+        <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={handleCopy} disabled={loadingCaption || !result.caption}>
           <Copy className="w-4 h-4 mr-1" /> Copiar
         </Button>
-        <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={onRegenerateCaption} disabled={loadingCaption}>
+        <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={onRegenerateCaption} disabled={loadingCaption}>
           <RefreshCw className="w-4 h-4 mr-1" /> Nova legenda
         </Button>
       </div>
@@ -217,10 +217,10 @@ export const PostResultCard = ({
                 </p>
               )}
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={handleCopyRecipe}>
+                <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={handleCopyRecipe}>
                   <Copy className="w-4 h-4 mr-1" /> Copiar receita
                 </Button>
-                <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={handleAppendRecipe} disabled={!onAppendToCaption}>
+                <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={handleAppendRecipe} disabled={!onAppendToCaption}>
                   <Plus className="w-4 h-4 mr-1" /> Add à legenda
                 </Button>
               </div>
@@ -236,7 +236,7 @@ export const PostResultCard = ({
         <Button className="bg-[#FD46A1] hover:bg-[#FD46A1]/90 text-white rounded-2xl" onClick={handleShare} disabled={loadingCaption || loadingImage}>
           <Share2 className="w-4 h-4 mr-1" /> Compartilhar
         </Button>
-        <Button variant="outline" className="rounded-2xl bg-white border-[#FD46A1]/20" onClick={onSave} disabled={saving || saved || loadingCaption || loadingImage}>
+        <Button variant="outline" className="rounded-2xl bg-card border-[#FD46A1]/20" onClick={onSave} disabled={saving || saved || loadingCaption || loadingImage}>
           <Save className="w-4 h-4 mr-1" /> {saved ? "Salvo" : saving ? "Salvando…" : "Salvar"}
         </Button>
       </div>

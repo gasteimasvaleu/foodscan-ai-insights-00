@@ -27,7 +27,7 @@ export const FAQSection = () => {
     question: "Como defino minhas metas nutricionais?",
     answer: "No primeiro uso, o app fará algumas perguntas sobre seus objetivos (emagrecimento, ganho de massa, manutenção, etc.) e criará metas personalizadas. Você pode ajustar essas metas a qualquer momento nas configurações."
   }];
-  return <section className="bg-white/30 backdrop-blur-sm rounded-3xl p-8 border border-gray-100 my-8 px-[3px]">
+  return <section className="bg-white/30 backdrop-blur-sm rounded-3xl p-8 border border-white/10 my-8 px-[3px]">
       <motion.div initial={{
       opacity: 0,
       y: 20
@@ -50,11 +50,11 @@ export const FAQSection = () => {
         
         <div className="w-full max-w-3xl">
           <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => <AccordionItem key={index} value={`item-${index}`} className="bg-white/50 backdrop-blur-sm rounded-xl border border-gray-200 px-6 py-2">
-                <AccordionTrigger className="text-left text-lg font-semibold text-gray-800 hover:text-primary-600">
+            {faqs.map((faq, index) => <AccordionItem key={index} value={`item-${index}`} className="bg-white/[0.07] backdrop-blur-sm rounded-xl border border-white/10 px-6 py-2">
+                <AccordionTrigger className="text-left text-lg font-semibold text-foreground hover:text-primary">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700 leading-relaxed pt-2 pb-4">
+                <AccordionContent className="text-foreground/85 leading-relaxed pt-2 pb-4">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>)}

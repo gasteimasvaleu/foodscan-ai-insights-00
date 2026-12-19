@@ -42,7 +42,7 @@ export const SelectShoppingListModal = ({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-white/70 backdrop-blur-md border-2 border-[#FD46A1] shadow-xl max-h-[80vh] overflow-hidden [&>button]:hidden">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto p-0 gap-0 rounded-3xl bg-popover backdrop-blur-md border-2 border-[#FD46A1] shadow-xl max-h-[80vh] overflow-hidden [&>button]:hidden">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
@@ -58,7 +58,7 @@ export const SelectShoppingListModal = ({
             <Button
               onClick={() => setCreateOpen(true)}
               variant="outline"
-              className="w-full rounded-full border-[#FD46A1] text-[#FD46A1] bg-white h-10 text-sm font-semibold gap-2 justify-start"
+              className="w-full rounded-full border-[#FD46A1] text-[#FD46A1] bg-card h-10 text-sm font-semibold gap-2 justify-start"
             >
               <Plus size={16} />
               Criar nova lista
@@ -78,9 +78,9 @@ export const SelectShoppingListModal = ({
                     type="button"
                     onClick={() => handlePick(l.id, l.name)}
                     disabled={submitting !== null}
-                    className="w-full flex items-center gap-3 bg-[#FFD1E7] hover:bg-[#FFD1E7]/80 disabled:opacity-50 rounded-2xl px-4 py-3 text-left transition-colors"
+                    className="w-full flex items-center gap-3 bg-primary/15 hover:bg-primary/10 disabled:opacity-50 rounded-2xl px-4 py-3 text-left transition-colors"
                   >
-                    <div className="bg-white/70 p-2 rounded-xl">
+                    <div className="bg-white/[0.07] p-2 rounded-xl">
                       <ShoppingBag size={16} className="text-[#FD46A1]" />
                     </div>
                     <span className="text-sm font-semibold text-foreground truncate">

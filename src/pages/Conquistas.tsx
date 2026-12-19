@@ -118,7 +118,7 @@ export default function Conquistas() {
                     <h3 className="mt-3 line-clamp-1 text-[13px] font-medium text-foreground">{b.name}</h3>
                     <p className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-4 text-muted-foreground">{b.description}</p>
                     <div className="mt-3 border-t border-border/60 pt-2.5">
-                      {isUnlocked ? <span className="text-[11px] text-primary">Desbloqueada</span> : <>
+                      {isUnlocked ? <span className="text-[11px] text-volt">Desbloqueada</span> : <>
                         <div className="flex justify-between text-[10px] text-muted-foreground"><span>Progresso</span><span>{cur}/{b.condition_value}</span></div>
                         <BentoProgress value={pct} label={`Progresso de ${b.name}`} />
                       </>}

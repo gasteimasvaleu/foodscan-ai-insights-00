@@ -166,7 +166,7 @@ export const MyRecipesTab = () => {
               <Button
                 size="icon"
                 variant="ghost"
-                className="text-[#FD46A1] hover:bg-white/40 flex-shrink-0"
+                className="text-[#FD46A1] hover:bg-white/[0.12] flex-shrink-0"
                 onClick={() => deleteRecipe.mutate(r.id)}
                 aria-label="Remover"
               >
@@ -188,7 +188,7 @@ export const MyRecipesTab = () => {
 
       {/* Modal de criação */}
       <Dialog open={createOpen} onOpenChange={(o) => { setCreateOpen(o); if (!o) resetForm(); }}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-bento max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-3xl bg-popover backdrop-blur-md border-2 border-primary shadow-bento max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold pr-8">Nova receita</DialogTitle>
             <DialogClose className="absolute right-3 top-3 rounded-full bg-[#FD46A1] text-white p-1.5 hover:bg-[#FD46A1]/90">

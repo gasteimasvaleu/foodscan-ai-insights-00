@@ -22,7 +22,7 @@ const AdminMercadoFacil = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB]">
+    <div className="min-h-screen bg-background">
       <MFHeader title="Admin · Mercado Fácil" backTo="/admin" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <h2 className="text-base font-semibold">Lojas</h2>
@@ -31,7 +31,7 @@ const AdminMercadoFacil = () => {
         ) : (
           <ul className="space-y-2">
             {lojas.map((l) => (
-              <li key={l.id} className="bg-white rounded-3xl p-4 flex items-center gap-3">
+              <li key={l.id} className="bg-card rounded-3xl p-4 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold">{l.nome}</p>
                   <p className="text-xs text-foreground/60">{l.telefone_whatsapp}</p>

@@ -135,14 +135,13 @@ export const DailyHydrationSummaryCard = ({ variant = 'slide' }: DailyHydrationS
     return (
       <BentoCard
         title="Hidratação"
-        accent="water"
+        tone="blue"
         aside={loading ? undefined : `${percentage}%`}
         onClick={() => navigate('/hidratacao')}
         aria-label="Abrir Hidratação"
         footer={QUICK_ADDS.map((ml) => (
           <BentoAction
             key={ml}
-            accent="water"
             onClick={(e) => quickAdd(e, ml)}
             disabled={loading || adding !== null}
             aria-label={`Adicionar ${ml}ml`}
@@ -157,7 +156,7 @@ export const DailyHydrationSummaryCard = ({ variant = 'slide' }: DailyHydrationS
           <>
             <BentoValue unit="ml"><CountUp value={consumedMl} grouped /></BentoValue>
             <BentoSupport>de {goalMl.toLocaleString('pt-BR')} ml</BentoSupport>
-            <BentoProgress value={percentage} accent="water" label="Hidratação do dia" />
+            <BentoProgress value={percentage} label="Hidratação do dia" />
           </>
         )}
       </BentoCard>

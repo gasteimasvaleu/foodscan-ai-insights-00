@@ -277,8 +277,8 @@ export default function ChartsProgress() {
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="container max-w-4xl mx-auto px-[13px]">
             <div className="max-w-md mx-auto text-center space-y-4">
-              <h1 className="text-3xl font-bold text-gray-800">Acesso Restrito</h1>
-              <p className="text-gray-600">Você precisa estar logado para acessar esta página.</p>
+              <h1 className="text-3xl font-bold text-foreground">Acesso Restrito</h1>
+              <p className="text-muted-foreground">Você precisa estar logado para acessar esta página.</p>
               <Button onClick={() => navigate("/")} className="mt-4">Retornar à Página Inicial</Button>
             </div>
           </div>
@@ -344,7 +344,7 @@ export default function ChartsProgress() {
                       }}
                     />
                     <Bar dataKey="consumed" fill="hsl(var(--primary))" radius={[8, 8, 0, 0]} name="consumed" />
-                    <Bar dataKey="burned" fill="hsl(var(--metric-water))" radius={[8, 8, 0, 0]} name="burned" />
+                    <Bar dataKey="burned" fill="hsl(var(--volt))" radius={[8, 8, 0, 0]} name="burned" />
                   </BarChart>
                 </ResponsiveContainer>
 
@@ -373,7 +373,7 @@ export default function ChartsProgress() {
                               <Calculator className="w-3 h-3" />
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+                          <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
                             <DialogHeader>
                               <DialogTitle>Calculadora de TMB</DialogTitle>
                             </DialogHeader>
@@ -423,7 +423,7 @@ export default function ChartsProgress() {
                   </div>
                   <div className="rounded-2xl border border-border/60 p-3 text-center">
                     <p className="text-sm text-muted-foreground mb-1">Saldo</p>
-                    <p className={`text-lg font-semibold ${calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? 'text-primary' : 'text-red-600'}`}>
+                    <p className={`text-lg font-semibold ${calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? 'text-primary' : 'text-red-300'}`}>
                       {calorieBalanceData.reduce((sum, day) => sum + day.balance, 0) > 0 ? '+' : ''}
                       {calorieBalanceData.reduce((sum, day) => sum + day.balance, 0).toLocaleString()} kcal
                     </p>

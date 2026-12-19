@@ -124,7 +124,7 @@ const EntregadorCadastro = () => {
       <MFHeader title={isEdit ? "Editar entregador" : "Cadastro de Entregador"} backTo="/mercado-facil" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)] px-[13px] max-w-4xl mx-auto space-y-4">
         {!isEdit && (
-          <div className="bg-[#FFD1E7] rounded-3xl p-4">
+          <div className="glass-panel rounded-3xl p-4">
             <p className="text-sm">
               Cadastre-se como entregador do Mercado Fácil. Após análise da equipe, você poderá receber entregas
               próximas a você.
@@ -132,7 +132,7 @@ const EntregadorCadastro = () => {
           </div>
         )}
 
-        <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
+        <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-4 space-y-3">
           <div>
             <Label>Nome completo</Label>
             <Input value={nome} onChange={(e) => setNome(e.target.value)} className="text-base" />
@@ -219,7 +219,7 @@ const EntregadorCadastro = () => {
           <div className="space-y-2">
             <Label>Foto (opcional)</Label>
             <label
-              className="relative block w-full h-40 rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/40 hover:bg-white/60 transition cursor-pointer overflow-hidden"
+              className="relative block w-full h-40 rounded-2xl border-2 border-dashed border-[#FD46A1]/40 bg-white/[0.07] hover:bg-white/[0.12] transition cursor-pointer overflow-hidden"
               style={fotoUrl ? { backgroundImage: `url(${fotoUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
             >
               <input

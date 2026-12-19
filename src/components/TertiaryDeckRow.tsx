@@ -6,11 +6,11 @@ export const TertiaryDeckRow: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="grid grid-cols-[1.6fr_1fr] gap-3 items-stretch">
+    <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-2.5 items-stretch">
       {/* Card esquerdo: Desafio 14 Dias (16:9) */}
       <button
         onClick={() => navigate('/desafio-14-dias')}
-        className="relative rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all text-left"
+        className="relative rounded-[28px] overflow-hidden shadow-bento active:scale-[0.98] transition-all text-left"
         aria-label="Desafio 14 Dias"
       >
         <img
@@ -20,12 +20,12 @@ export const TertiaryDeckRow: React.FC = () => {
           loading="lazy"
         />
         <div className="invisible aspect-[5/4]" />
-        <div className="absolute bottom-0 inset-x-0 bg-black/55 backdrop-blur-sm px-3 py-2.5 flex items-center justify-between gap-2">
+        <div className="liquid-glass absolute inset-x-2 bottom-2 flex rounded-[20px] px-3 py-2 items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-wide text-white/70">
               Novidade
             </p>
-            <p className="text-base text-white truncate">
+            <p className="truncate text-sm font-medium text-white">
               Desafio 14 Dias
             </p>
           </div>
@@ -36,7 +36,7 @@ export const TertiaryDeckRow: React.FC = () => {
       {/* Card direito: Conquistas */}
       <button
         onClick={() => navigate('/conquistas')}
-        className="relative rounded-3xl overflow-hidden shadow-lg hover:shadow-xl active:scale-[0.98] transition-all aspect-[4/5]"
+        className="relative rounded-[28px] overflow-hidden shadow-bento active:scale-[0.98] transition-all"
         aria-label="Conquistas"
       >
         <img
@@ -45,7 +45,7 @@ export const TertiaryDeckRow: React.FC = () => {
           className="absolute inset-0 w-full h-full object-cover object-top"
           loading="lazy"
         />
-        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#FD46A1] text-white text-xs font-medium px-4 py-1.5 rounded-full shadow-md">
+        <span className="liquid-glass absolute inset-x-2 bottom-2 truncate rounded-[20px] py-2 text-center text-xs font-medium text-white">
           Conquistas
         </span>
       </button>

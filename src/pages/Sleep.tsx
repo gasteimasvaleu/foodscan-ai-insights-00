@@ -245,11 +245,11 @@ const Sleep = () => {
       <Navbar />
       <div className="container max-w-4xl mx-auto px-[13px] py-4 space-y-4">
         {/* Header */}
-        <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-          <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-            <Moon className="w-6 h-6 text-white" />
+        <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+          <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+            <Moon className="size-[18px]" />
           </div>
-          <h1 className="text-lg font-bold text-primary">Sono</h1>
+          <h1 className="text-lg font-semibold text-foreground">Sono</h1>
         </div>
 
         {user && <WhatsAppNotice userId={user.id} />}
@@ -263,15 +263,15 @@ const Sleep = () => {
             {todayRecord ? (
               <div className="space-y-2">
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="bg-background rounded-2xl p-3 text-center">
+                  <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                     <span className="text-lg font-bold text-foreground">{formatDuration(todayRecord.duration_minutes)}</span>
                     <p className="text-[9px] text-muted-foreground">Duração</p>
                   </div>
-                  <div className="bg-background rounded-2xl p-3 text-center">
+                  <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                     <span className="text-lg font-bold text-foreground">{format(new Date(todayRecord.bedtime), 'HH:mm')}</span>
                     <p className="text-[9px] text-muted-foreground">Dormiu</p>
                   </div>
-                  <div className="bg-background rounded-2xl p-3 text-center">
+                  <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                     <span className="text-lg font-bold text-foreground">{format(new Date(todayRecord.wake_time), 'HH:mm')}</span>
                     <p className="text-[9px] text-muted-foreground">Acordou</p>
                   </div>
@@ -320,7 +320,7 @@ const Sleep = () => {
                         className={`w-6 rounded-t-lg transition-all ${
                           day.hasRecord
                             ? day.hours >= 7
-                              ? 'bg-green-400'
+                              ? 'bg-volt'
                               : day.hours >= 5
                                 ? 'bg-yellow-400'
                                 : 'bg-red-400'
@@ -347,22 +347,22 @@ const Sleep = () => {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-background rounded-2xl p-3 text-center">
+              <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Moon className="w-5 h-5 text-primary mx-auto mb-1" />
                 <span className="text-lg font-bold text-foreground">{formatDuration(stats.avgMinutes)}</span>
                 <p className="text-[9px] text-muted-foreground">Média de sono</p>
               </div>
-              <div className="bg-background rounded-2xl p-3 text-center">
+              <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Flame className="w-5 h-5 text-primary mx-auto mb-1" />
                 <span className="text-lg font-bold text-foreground">{stats.streak}</span>
                 <p className="text-[9px] text-muted-foreground">Dias seguidos</p>
               </div>
-              <div className="bg-background rounded-2xl p-3 text-center">
+              <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <TrendingUp className="w-5 h-5 text-primary mx-auto mb-1" />
                 <span className="text-lg font-bold text-foreground">{formatDuration(stats.bestMinutes)}</span>
                 <p className="text-[9px] text-muted-foreground">Melhor noite</p>
               </div>
-              <div className="bg-background rounded-2xl p-3 text-center">
+              <div className="bg-white/[0.06] rounded-2xl p-3 text-center">
                 <Clock className="w-5 h-5 text-primary mx-auto mb-1" />
                 <span className="text-lg font-bold text-foreground">{stats.consistency}%</span>
                 <p className="text-[9px] text-muted-foreground">Consistência</p>
@@ -379,7 +379,7 @@ const Sleep = () => {
             </CardHeader>
             <CardContent className="space-y-2">
               {records.slice(0, 7).map((record: any) => (
-                <div key={record.id} className="flex items-center justify-between bg-background rounded-xl p-3">
+                <div key={record.id} className="flex items-center justify-between bg-white/[0.06] rounded-xl p-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-foreground">
@@ -427,7 +427,7 @@ const Sleep = () => {
               {/* 1 — Dicas para Dormir Melhor */}
               <AccordionItem value="dicas" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><Lightbulb className="h-4 w-4 text-yellow-500" /> Dicas para Dormir Melhor</span>
+                  <span className="flex items-center gap-2"><Lightbulb className="h-4 w-4 text-yellow-400" /> Dicas para Dormir Melhor</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">🌙 Rotina consistente:</strong> Durma e acorde nos mesmos horários, inclusive nos finais de semana. Isso regula seu relógio biológico.</p>
@@ -442,7 +442,7 @@ const Sleep = () => {
               {/* 2 — Fases do Sono */}
               <AccordionItem value="fases" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><Moon className="h-4 w-4 text-indigo-500" /> Fases do Sono</span>
+                  <span className="flex items-center gap-2"><Moon className="h-4 w-4 text-indigo-400" /> Fases do Sono</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">💤 N1 — Sono Leve:</strong> Transição entre vigília e sono. Dura 5-10 min. Fácil de acordar.</p>
@@ -456,7 +456,7 @@ const Sleep = () => {
               {/* 3 — Sono e Dieta */}
               <AccordionItem value="dieta" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><Apple className="h-4 w-4 text-green-500" /> Sono e Dieta</span>
+                  <span className="flex items-center gap-2"><Apple className="h-4 w-4 text-volt" /> Sono e Dieta</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">🍌 Alimentos que ajudam:</strong> Banana, kiwi, cereja, leite morno, aveia e castanhas contêm triptofano e magnésio, precursores da melatonina.</p>
@@ -471,7 +471,7 @@ const Sleep = () => {
               {/* 4 — Sono e Exercício */}
               <AccordionItem value="exercicio" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><Dumbbell className="h-4 w-4 text-orange-500" /> Sono e Exercício Físico</span>
+                  <span className="flex items-center gap-2"><Dumbbell className="h-4 w-4 text-orange-400" /> Sono e Exercício Físico</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">💪 Exercício melhora o sono:</strong> Atividade física regular aumenta o tempo de sono profundo (N3) e reduz o tempo para pegar no sono.</p>
@@ -485,7 +485,7 @@ const Sleep = () => {
               {/* 5 — Sinais de Alerta */}
               <AccordionItem value="alerta" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-red-500" /> Sinais de Alerta</span>
+                  <span className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-red-400" /> Sinais de Alerta</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">😤 Apneia do sono:</strong> Roncos altos, pausas na respiração e sonolência diurna excessiva. Afeta ~30% dos adultos e aumenta risco cardiovascular.</p>
@@ -499,7 +499,7 @@ const Sleep = () => {
               {/* 6 — Quanto Tempo Devo Dormir */}
               <AccordionItem value="tempo" className="bg-background/60 backdrop-blur-sm rounded-xl border border-primary/10 px-4 py-1">
                 <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline gap-2">
-                  <span className="flex items-center gap-2"><Info className="h-4 w-4 text-blue-500" /> Quanto Tempo Devo Dormir?</span>
+                  <span className="flex items-center gap-2"><Info className="h-4 w-4 text-blue-400" /> Quanto Tempo Devo Dormir?</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground leading-relaxed space-y-2 pt-1 pb-3">
                   <p><strong className="text-foreground">👶 Bebês (0-1 ano):</strong> 12-17 horas</p>
@@ -519,7 +519,7 @@ const Sleep = () => {
 
       {/* Registration Drawer */}
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-2xl bg-white/70 backdrop-blur-md border-2 border-primary shadow-xl">
+        <DrawerContent className="w-[calc(100%-2rem)] max-w-md mx-auto rounded-2xl bg-popover backdrop-blur-md border-2 border-primary shadow-xl">
           <DrawerHeader>
             <DrawerTitle className="text-center text-foreground">Registrar Sono</DrawerTitle>
           </DrawerHeader>

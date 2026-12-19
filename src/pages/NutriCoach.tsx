@@ -206,15 +206,15 @@ const NutriCoach = () => {
       <Navbar />
       <div className="flex-1 flex flex-col min-h-0 px-4 pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 max-w-3xl mx-auto w-full">
         {/* Card título */}
-        <div className="shrink-0 bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-          <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-            <MessageCircle className="w-6 h-6 text-white" />
+        <div className="shrink-0 glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+          <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+            <MessageCircle className="size-[18px]" />
           </div>
-          <h1 className="text-xl font-bold text-primary">NutriCoach</h1>
+          <h1 className="text-lg font-semibold text-foreground">NutriCoach</h1>
         </div>
 
         {/* Chat inline */}
-        <div className="mt-4 mb-4 flex-1 flex flex-col min-h-0 rounded-2xl bg-white border border-primary/20 shadow-sm overflow-hidden">
+        <div className="mt-4 mb-4 flex-1 flex flex-col min-h-0 rounded-2xl bg-card border border-primary/20 shadow-sm overflow-hidden">
           {/* Messages */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-4 min-w-0">
             {messages.map((msg, i) => (
@@ -259,7 +259,7 @@ const NutriCoach = () => {
           </div>
 
           {/* Input */}
-          <div className="border-t bg-white p-3 shrink-0 min-w-0">
+          <div className="border-t bg-background/80 backdrop-blur-xl p-3 shrink-0 min-w-0">
             <ChatInputBar
               onSend={(text) => send(text)}
               placeholder="Pergunte sobre nutrição ou treinos..."

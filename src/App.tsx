@@ -1,4 +1,5 @@
-
+import { useEffect } from "react";
+import { SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { useAuth } from "@/hooks/useAuth";
 import { useNativePlatform } from "@/hooks/useNativePlatform";
 import { useWidgetSyncOnLaunch } from "@/hooks/useWidgetSyncOnLaunch";
@@ -9,8 +10,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
-import { TubelightNavbar } from "@/components/ui/tubelight-navbar";
-import { Home, Scan, Calendar, Activity, ChefHat, MessageCircle, Plus, Apple } from "lucide-react";
+import { BottomNav } from "@/components/BottomNav";
 import Index from "./pages/Index";
 import FoodScan from "./pages/FoodScan";
 import DailyControl from "./pages/DailyControl";
@@ -99,21 +99,16 @@ import { ProRoute } from "@/components/ProRoute";
 import { FREEMIUM_ENABLED } from "@/config/freemium";
 // QueryClient instance
 const queryClient = new QueryClient();
-const navItems = [
-  { name: 'Home', url: '/', icon: Home },
-  { name: 'FoodScan', url: '/foodscan', icon: Scan },
-  { name: 'Controle', url: '/controle-diario', icon: Calendar },
-  { name: 'FitTracker', url: '/fit-tracker', icon: Activity },
-  { name: 'MasterChef', url: '/masterchef', icon: ChefHat },
-  { name: 'Alimentos', url: '/alimentos', icon: Apple },
-  { name: 'Mais', url: '#more', icon: Plus }
-];
-
 const AuthAwareNavbar = () => {
   const { user, authReady, subscriptionReady, subscriptionStatus } = useAuth();
   const { isNative } = useNativePlatform();
   const isNativeApp = isNative;
   const location = useLocation();
+
+  // Fundo escuro: relógio e bateria do sistema em branco (iOS e Android)
+  useEffect(() => {
+    if (isNative) SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => {});
+  }, [isNative]);
 
   // Global widget sync on launch (iOS only)
   useWidgetSyncOnLaunch(user?.id);
@@ -129,7 +124,7 @@ const AuthAwareNavbar = () => {
   // No app nativo no modo legado (sem freemium): esconde navbar enquanto não assinante
   if (!FREEMIUM_ENABLED && isNativeApp && (!subscriptionReady || !subscriptionStatus.subscribed)) return null;
 
-  return <TubelightNavbar items={navItems} />;
+  return <BottomNav />;
 };
 
 const App = () => (

@@ -206,11 +206,11 @@ export default function Profile() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 flex items-center justify-center">
+        <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="container max-w-4xl mx-auto px-[13px]">
             <div className="max-w-md mx-auto text-center space-y-6">
-              <h1 className="text-3xl font-bold text-gray-800">Acesso Restrito</h1>
-              <p className="text-gray-600">
+              <h1 className="text-3xl font-bold text-foreground">Acesso Restrito</h1>
+              <p className="text-muted-foreground">
                 Você precisa estar logado para acessar o seu perfil, retorne a página Inicial e faça seu login.
               </p>
               <Button onClick={() => navigate("/")} className="mt-4">
@@ -236,7 +236,7 @@ export default function Profile() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 pb-28 pt-[calc(env(safe-area-inset-top)+3.5rem)]">
+      <div className="min-h-screen bg-background pb-28 pt-[calc(env(safe-area-inset-top)+3.5rem)]">
       <div className="container mx-auto px-[13px] py-8 max-w-4xl">
         {/* Header do Perfil */}
         {profile && (
@@ -250,9 +250,9 @@ export default function Profile() {
 
           {/* Card de Assinatura Pro */}
           {subscriptionStatus.subscribed ? (
-            <Card className="mb-8 bg-white/70 backdrop-blur-md rounded-3xl shadow-xl border border-white/40">
+            <Card className="mb-8 bg-white/[0.07] backdrop-blur-md rounded-3xl shadow-xl border border-white/10">
               <CardContent className="flex items-center gap-4 py-5 px-5">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFD1E7] flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-primary/15 flex items-center justify-center flex-shrink-0">
                   <Crown className="w-6 h-6 text-[#FD46A1]" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -284,7 +284,7 @@ export default function Profile() {
           )}
 
           {/* Ações Rápidas */}
-          <Card className="mb-8 bg-[#FFD1E7] rounded-3xl shadow-xl border border-white/20">
+          <Card className="mb-8 glass-panel rounded-3xl">
             <CardHeader>
               <CardTitle className="text-center text-2xl font-semibold">Ações Rápidas</CardTitle>
               <CardDescription className="text-center">Acesse suas ferramentas de acompanhamento</CardDescription>
@@ -292,30 +292,30 @@ export default function Profile() {
             <CardContent>
               <div className="grid grid-cols-1 gap-4">
                 <div
-                  className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
+                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
                   onClick={() => navigate("/profile/workout")}
                 >
-                  <Dumbbell className="h-8 w-8 text-pink-500 shrink-0" />
+                  <Dumbbell className="h-8 w-8 text-pink-400 shrink-0" />
                   <div>
                     <p className="font-semibold">Ficha de Treino</p>
                     <p className="text-xs text-muted-foreground">Monte seu treino semanal</p>
                   </div>
                 </div>
                 <div
-                  className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
+                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
                   onClick={() => navigate("/profile/assessment")}
                 >
-                  <ClipboardList className="h-8 w-8 text-pink-500 shrink-0" />
+                  <ClipboardList className="h-8 w-8 text-pink-400 shrink-0" />
                   <div>
                     <p className="font-semibold">Avaliação Física</p>
                     <p className="text-xs text-muted-foreground">Registre suas medidas</p>
                   </div>
                 </div>
                 <div
-                  className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
+                  className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
                   onClick={() => navigate("/profile/diets")}
                 >
-                  <Salad className="h-8 w-8 text-pink-500 shrink-0" />
+                  <Salad className="h-8 w-8 text-pink-400 shrink-0" />
                   <div>
                     <p className="font-semibold">Minhas Dietas</p>
                     <p className="text-xs text-muted-foreground">Monte sua dieta</p>
@@ -323,10 +323,10 @@ export default function Profile() {
                 </div>
                 {isNative && isIOS && (
                   <div
-                    className="bg-[#F9FAFB] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
+                    className="bg-white/[0.06] rounded-2xl flex flex-row items-center gap-4 py-4 px-5 cursor-pointer hover:shadow-md transition-all"
                     onClick={() => navigate("/widget-guide")}
                   >
-                    <Smartphone className="h-8 w-8 text-pink-500 shrink-0" />
+                    <Smartphone className="h-8 w-8 text-pink-400 shrink-0" />
                     <div>
                       <p className="font-semibold">Widget iOS</p>
                       <p className="text-xs text-muted-foreground">Adicione o widget na tela inicial</p>
@@ -343,7 +343,7 @@ export default function Profile() {
 
           {/* Notificações WhatsApp */}
           {whatsappPrefs && (
-            <Card className="mb-8 bg-[#FFD1E7] rounded-3xl shadow-xl border border-white/20">
+            <Card className="mb-8 glass-panel rounded-3xl">
               <CardHeader>
                 <CardTitle className="text-center text-2xl font-semibold flex items-center justify-center gap-2">
                   <MessageSquare className="w-6 h-6" />
@@ -356,8 +356,8 @@ export default function Profile() {
                   { key: "reminders", icon: Bell, title: "Lembretes agendados", desc: "Refeições, sono, exercício, etc." },
                   { key: "fasting_notification", icon: Timer, title: "Alerta de jejum completo", desc: "Aviso quando a meta de jejum é atingida" },
                 ].map(({ key, icon: Icon, title, desc }) => (
-                  <div key={key} className="bg-[#F9FAFB] rounded-2xl flex items-center gap-4 py-4 px-5">
-                    <Icon className="h-7 w-7 text-pink-500 shrink-0" />
+                  <div key={key} className="bg-white/[0.06] rounded-2xl flex items-center gap-4 py-4 px-5">
+                    <Icon className="h-7 w-7 text-pink-400 shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm">{title}</p>
                       <p className="text-xs text-muted-foreground">{desc}</p>
@@ -423,7 +423,7 @@ export default function Profile() {
 
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="outline" className="w-full text-red-600 border-red-300 hover:bg-red-50 hover:text-red-700">
+                  <Button variant="outline" className="w-full text-red-300 border-red-400/25 hover:bg-red-500/15 hover:text-red-300">
                     <Trash2 className="w-4 h-4 mr-2" />
                     Excluir Minha Conta
                   </Button>

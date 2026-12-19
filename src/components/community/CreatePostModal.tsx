@@ -156,13 +156,13 @@ export function CreatePostModal({ open, onOpenChange, userId, onCreated }: Props
         onOpenChange(v);
       }}
     >
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white/70 backdrop-blur-md border-2 border-primary max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-3xl bg-popover backdrop-blur-md border-2 border-primary max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Nova publicação</DialogTitle>
         </DialogHeader>
 
         {/* Mode toggle */}
-        <div className="flex gap-2 p-1 rounded-xl bg-white/50 border border-primary/20">
+        <div className="flex gap-2 p-1 rounded-xl bg-white/[0.07] border border-primary/20">
           <button
             type="button"
             onClick={() => switchMode("image")}

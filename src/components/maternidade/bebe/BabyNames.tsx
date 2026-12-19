@@ -88,11 +88,11 @@ export function BabyNames() {
 
   return (
     <div className="space-y-4">
-      <Card className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
+      <Card className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]">
         <CardHeader className="pl-5 pb-2"><CardTitle className="text-base font-semibold">Nomes de bebê</CardTitle></CardHeader>
         <CardContent className="pl-5">
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="grid grid-cols-2 w-full bg-white/50 rounded-xl">
+            <TabsList className="grid grid-cols-2 w-full bg-white/[0.07] rounded-xl">
               <TabsTrigger value="generate" className="rounded-xl data-[state=active]:bg-[#FD46A1] data-[state=active]:text-white">Sugerir</TabsTrigger>
               <TabsTrigger value="search" className="rounded-xl data-[state=active]:bg-[#FD46A1] data-[state=active]:text-white">Buscar</TabsTrigger>
             </TabsList>
@@ -124,7 +124,7 @@ export function BabyNames() {
 
             <TabsContent value="search" className="space-y-3 mt-4">
               <div className="space-y-2">
-                <Label className="text-sm text-gray-700">Nome</Label>
+                <Label className="text-sm text-foreground/85">Nome</Label>
                 <div className="flex gap-2">
                   <Input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && search()}
@@ -139,20 +139,20 @@ export function BabyNames() {
                   <div className="space-y-2">
                     <NameCard item={searchResult} onFav={() => favorite(searchResult)} />
                     {searchResult.variations && searchResult.variations.length > 0 && (
-                      <div className="bg-white/60 rounded-xl p-3">
-                        <p className="text-sm text-gray-800 mb-1">Variações</p>
-                        <p className="text-sm text-gray-600">{searchResult.variations.join(', ')}</p>
+                      <div className="bg-white/[0.07] rounded-xl p-3">
+                        <p className="text-sm text-foreground mb-1">Variações</p>
+                        <p className="text-sm text-muted-foreground">{searchResult.variations.join(', ')}</p>
                       </div>
                     )}
                     {searchResult.funFacts && (
-                      <div className="bg-white/60 rounded-xl p-3">
-                        <p className="text-sm text-gray-800 mb-1">Curiosidades</p>
-                        <p className="text-sm text-gray-600">{searchResult.funFacts}</p>
+                      <div className="bg-white/[0.07] rounded-xl p-3">
+                        <p className="text-sm text-foreground mb-1">Curiosidades</p>
+                        <p className="text-sm text-muted-foreground">{searchResult.funFacts}</p>
                       </div>
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-gray-600">Nome não encontrado.</p>
+                  <p className="text-sm text-muted-foreground">Nome não encontrado.</p>
                 )
               )}
             </TabsContent>
@@ -161,16 +161,16 @@ export function BabyNames() {
       </Card>
 
       {favorites.length > 0 && (
-        <Card className="border-none bg-[#FFD1E7] rounded-3xl">
-          <CardHeader className="pb-2"><CardTitle className="text-base text-gray-800 font-semibold">Favoritos</CardTitle></CardHeader>
+        <Card className="border-none glass-panel rounded-3xl">
+          <CardHeader className="pb-2"><CardTitle className="text-base text-foreground font-semibold">Favoritos</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {favorites.map((f) => (
-              <div key={f.id} className="bg-white/60 rounded-xl px-3 py-2 flex items-start gap-2">
+              <div key={f.id} className="bg-white/[0.07] rounded-xl px-3 py-2 flex items-start gap-2">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">{f.name}</p>
-                  {f.meaning && <p className="text-xs text-gray-600">{f.meaning}</p>}
+                  <p className="text-sm text-foreground">{f.name}</p>
+                  {f.meaning && <p className="text-xs text-muted-foreground">{f.meaning}</p>}
                 </div>
-                <button onClick={() => removeFavorite(f.id)} className="text-gray-400 hover:text-[#FD46A1]">
+                <button onClick={() => removeFavorite(f.id)} className="text-muted-foreground hover:text-[#FD46A1]">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
@@ -179,7 +179,7 @@ export function BabyNames() {
         </Card>
       )}
 
-      <p className="text-xs text-gray-500 text-center px-4">
+      <p className="text-xs text-muted-foreground text-center px-4">
         Conteúdo gerado por IA, apenas como referência inspiracional.
       </p>
     </div>
@@ -189,7 +189,7 @@ export function BabyNames() {
 function Field({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
   return (
     <div className="space-y-2">
-      <Label className="text-sm text-gray-700">{label}</Label>
+      <Label className="text-sm text-foreground/85">{label}</Label>
       <SectionPicker
         title={label}
         value={value}
@@ -203,14 +203,14 @@ function Field({ label, value, onChange, options }: { label: string; value: stri
 
 function NameCard({ item, onFav }: { item: Suggestion | SearchResult; onFav: () => void }) {
   return (
-    <div className="bg-white/60 rounded-xl p-3 flex items-start gap-2">
+    <div className="bg-white/[0.07] rounded-xl p-3 flex items-start gap-2">
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 flex-wrap">
-          <p className="text-base text-gray-900">{item.name}</p>
+          <p className="text-base text-foreground">{item.name}</p>
           <span className="text-xs text-[#FD46A1]">{item.gender === 'male' ? 'masc.' : item.gender === 'female' ? 'fem.' : 'unissex'}</span>
         </div>
-        {item.origin && <p className="text-xs text-gray-600">Origem: {item.origin}</p>}
-        {item.meaning && <p className="text-sm text-gray-700 mt-1">{item.meaning}</p>}
+        {item.origin && <p className="text-xs text-muted-foreground">Origem: {item.origin}</p>}
+        {item.meaning && <p className="text-sm text-foreground/85 mt-1">{item.meaning}</p>}
       </div>
       <button onClick={onFav} className="text-[#FD46A1] p-1">
         <Heart className="h-5 w-5" />

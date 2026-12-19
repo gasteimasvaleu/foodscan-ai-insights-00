@@ -11,16 +11,16 @@ interface Props {
 export function EducationalContent({ content }: Props) {
   return (
     <div className="space-y-4">
-      <Card className="border-none bg-[#FFD1E7]">
+      <Card className="border-none glass-panel">
         <CardContent className="pt-6">
-          <p className="text-base text-gray-700 leading-relaxed">{content.intro}</p>
+          <p className="text-base text-foreground/85 leading-relaxed">{content.intro}</p>
         </CardContent>
       </Card>
 
       {content.cards.map((card, i) => (
         <Card
           key={i}
-          className="relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]"
+          className="relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]"
         >
           <CardHeader className="pl-5">
             <CardTitle className="text-base font-semibold">{card.title}</CardTitle>
@@ -30,12 +30,12 @@ export function EducationalContent({ content }: Props) {
               {card.items.map((it, j) => (
                 <li
                   key={j}
-                  className="flex items-start gap-3 rounded-xl bg-[#FFD1E7]/20 border border-[#FD46A1]/15 p-3"
+                  className="flex items-start gap-3 rounded-xl bg-primary/10 border border-[#FD46A1]/15 p-3"
                 >
-                  <div className="h-6 w-6 rounded-lg bg-[#FFD1E7]/60 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-6 w-6 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="h-3.5 w-3.5 text-[#FD46A1]" />
                   </div>
-                  <span className="text-sm text-gray-800 leading-relaxed flex-1 min-w-0">{it}</span>
+                  <span className="text-sm text-foreground leading-relaxed flex-1 min-w-0">{it}</span>
                 </li>
               ))}
             </ul>

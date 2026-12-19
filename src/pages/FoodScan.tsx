@@ -71,7 +71,7 @@ const FoodScan = () => {
         <div className="min-h-screen bg-gradient-primary font-inter pt-[calc(env(safe-area-inset-top)+2.5rem)] pb-28 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Carregando...</p>
+            <p className="mt-4 text-muted-foreground">Carregando...</p>
           </div>
         </div>
       </>
@@ -87,10 +87,10 @@ const FoodScan = () => {
           <div className="container max-w-4xl mx-auto px-[13px] py-8">
             <div className="max-w-md mx-auto space-y-8">
               <div className="text-center">
-                <h1 className="text-3xl font-bold text-gray-800 mb-4">
+                <h1 className="text-3xl font-bold text-foreground mb-4">
                   Acesso Restrito
                 </h1>
-                <p className="text-gray-600 mb-8">
+                <p className="text-muted-foreground mb-8">
                   Você precisa estar logado para acessar o FoodScan
                 </p>
               </div>

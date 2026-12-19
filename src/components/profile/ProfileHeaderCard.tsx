@@ -75,7 +75,7 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
 
   return (
     <>
-      <div className="mb-8 rounded-3xl overflow-hidden bg-white/70 backdrop-blur-md border border-white/40 shadow-xl">
+      <div className="mb-8 rounded-3xl overflow-hidden bg-white/[0.07] backdrop-blur-md border border-white/10 shadow-xl">
         {/* Cover */}
         <div className="relative aspect-[3/1] w-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4]">
           {profile.cover_url && (
@@ -94,26 +94,26 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
           {/* Avatar overlay */}
           <div className="flex items-end justify-between -mt-14 mb-3">
             <div className="relative">
-              <Avatar className="w-28 h-28 border-4 border-white shadow-lg">
+              <Avatar className="w-28 h-28 border-4 border-popover bg-secondary shadow-lg">
                 <AvatarImage src={profile.avatar_url || ""} />
-                <AvatarFallback className="bg-[#FFD1E7] text-[#FD46A1] text-3xl">
+                <AvatarFallback className="bg-primary/15 text-[#FD46A1] text-3xl">
                   {profile.name.charAt(0).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              <label className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#FD46A1] flex items-center justify-center cursor-pointer border-2 border-white shadow-md">
+              <label className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#FD46A1] flex items-center justify-center cursor-pointer border-2 border-white/10 shadow-md">
                 <Camera className="w-3.5 h-3.5 text-white" />
                 <input type="file" accept="image/*" className="hidden"
                   disabled={uploading === "avatar"}
                   onChange={(e) => handleUpload(e, "avatar")} />
               </label>
               {isPro && (
-                <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4] flex items-center justify-center border-2 border-white shadow-md">
+                <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-gradient-to-br from-[#FD46A1] to-[#FF8FC4] flex items-center justify-center border-2 border-white/10 shadow-md">
                   <Crown className="w-3.5 h-3.5 text-white" />
                 </div>
               )}
             </div>
             <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}
-              className="rounded-full border-[#FD46A1]/30 text-[#FD46A1] hover:bg-[#FFD1E7]/40 hover:text-[#FD46A1]">
+              className="rounded-full border-[#FD46A1]/30 text-[#FD46A1] hover:bg-primary/10 hover:text-[#FD46A1]">
               <Edit2 className="w-4 h-4 mr-1.5" />
               Editar
             </Button>
@@ -166,7 +166,7 @@ export function ProfileHeaderCard({ profile, email, isPro, onProfileUpdate }: Pr
 
 function StatChip({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
-    <div className="bg-[#FFD1E7]/60 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
+    <div className="bg-primary/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center text-center">
       <Icon className="w-4 h-4 text-[#FD46A1] mb-1" />
       <p className="text-base text-foreground leading-tight">{value}</p>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">{label}</p>

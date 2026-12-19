@@ -97,16 +97,16 @@ const MercadoFacilIndex = () => {
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Mercado Fácil" backTo="/" />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-40 px-4 max-w-2xl mx-auto space-y-6">
-        <div className="bg-white border border-[#FD46A1]/30 rounded-3xl pr-4 py-0 pl-0 shadow-sm flex items-stretch gap-3 overflow-hidden">
+        <div className="bg-card border border-[#FD46A1]/30 rounded-3xl pr-4 py-0 pl-0 shadow-sm flex items-stretch gap-3 overflow-hidden">
           <img
             src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/galegacomsacola.png"
             alt=""
             className="w-32 h-32 object-contain object-bottom self-end shrink-0"
           />
-          <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-[#FD46A1]/40 bg-gradient-to-br from-[#FFD1E7] via-white to-[#FFE9F3] p-3 my-3 shadow-sm">
+          <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-[#FD46A1]/40 bg-gradient-to-br from-primary/20 via-white/[0.06] to-primary/20 p-3 my-3 shadow-sm">
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent animate-shine"
+              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-shine"
             />
             <h2 className="relative text-base font-semibold text-[#FD46A1] leading-tight">
               Compare Preços e Economize
@@ -129,7 +129,7 @@ const MercadoFacilIndex = () => {
           </Link>
           <Link
             to="/mercado-facil/entregador"
-            className="bg-white border border-[#FD46A1] text-[#FD46A1] rounded-2xl px-3 py-2 flex items-center gap-2 hover:bg-[#FFD1E7]/40 transition-colors"
+            className="bg-card border border-[#FD46A1] text-[#FD46A1] rounded-2xl px-3 py-2 flex items-center gap-2 hover:bg-primary/10 transition-colors"
           >
             <Truck size={16} />
             <span className="text-sm">Sou Entregador</span>
@@ -138,7 +138,7 @@ const MercadoFacilIndex = () => {
 
 
 
-        <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-3 space-y-2 shadow-sm">
+        <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-3 space-y-2 shadow-sm">
           <div className="relative">
             <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
             <input
@@ -146,7 +146,7 @@ const MercadoFacilIndex = () => {
               placeholder="Buscar produtos, marcas ou lojas..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-[#F4F6F8] text-base outline-none placeholder:text-foreground/40"
+              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
             />
           </div>
           <div className="relative">
@@ -156,7 +156,7 @@ const MercadoFacilIndex = () => {
               placeholder="Sua localização..."
               value={localizacao}
               onChange={(e) => handleSaveLocalizacao(e.target.value)}
-              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-[#F4F6F8] text-base outline-none placeholder:text-foreground/40"
+              className="w-full h-11 pl-10 pr-3 rounded-2xl bg-white/[0.06] text-base outline-none placeholder:text-foreground/40"
             />
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
@@ -208,7 +208,7 @@ const MercadoFacilIndex = () => {
                   <Link
                     key={c.id}
                     to={`/mercado-facil/categoria/${c.slug}`}
-                    className="bg-white border border-[#FD46A1]/30 rounded-2xl px-4 py-3 flex items-center gap-3 hover:shadow-md transition-shadow"
+                    className="bg-card border border-[#FD46A1]/30 rounded-2xl px-4 py-3 flex items-center gap-3 hover:shadow-md transition-shadow"
                   >
                     <span className="text-xl shrink-0">{c.icon_emoji ?? "🛒"}</span>
                     <span className="text-base text-foreground truncate">{c.name}</span>
@@ -239,11 +239,11 @@ const MercadoFacilIndex = () => {
                     <Link
                       key={l.id}
                       to={`/mercado-facil/loja/${l.id}`}
-                      className="relative block h-24 rounded-3xl overflow-hidden bg-white border border-[#FD46A1]/30 hover:shadow-md transition-shadow"
+                      className="relative block h-24 rounded-3xl overflow-hidden bg-card border border-[#FD46A1]/30 hover:shadow-md transition-shadow"
                     >
                       {/* Imagem com corte diagonal (metade esquerda) */}
                       <div
-                        className="absolute inset-0 bg-[#FFD1E7]"
+                        className="absolute inset-0 bg-primary/15"
                         style={{ clipPath: "polygon(0 0, 60% 0, 40% 100%, 0 100%)" }}
                       >
                         {l.foto_url ? (

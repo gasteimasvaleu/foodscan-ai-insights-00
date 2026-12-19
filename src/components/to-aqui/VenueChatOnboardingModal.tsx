@@ -33,12 +33,12 @@ const STEPS = [
 export default function VenueChatOnboardingModal({ open, onClose }: Props) {
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-sm mx-auto bg-white/70 backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] shadow-xl max-h-[80vh] flex flex-col p-4 sm:p-5">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-sm mx-auto bg-popover backdrop-blur-md rounded-3xl border-2 border-[#FD46A1] shadow-xl max-h-[80vh] flex flex-col p-4 sm:p-5">
         <DialogHeader className="shrink-0">
           <DialogTitle className="text-[#FD46A1] text-xl text-center">
             Como funciona o chat do local
           </DialogTitle>
-          <DialogDescription className="text-center text-gray-600">
+          <DialogDescription className="text-center text-muted-foreground">
             Aqui rola um papo aberto + interações sutis com quem está no mesmo lugar.
           </DialogDescription>
         </DialogHeader>
@@ -47,17 +47,17 @@ export default function VenueChatOnboardingModal({ open, onClose }: Props) {
           {STEPS.map((s, i) => (
             <div
               key={i}
-              className="flex gap-3 items-start bg-[#FFD1E7]/60 rounded-2xl p-3"
+              className="flex gap-3 items-start bg-primary/10 rounded-2xl p-3"
             >
               <div className="text-2xl shrink-0">{s.emoji}</div>
               <div className="min-w-0">
-                <p className="text-base text-gray-900">{s.title}</p>
-                <p className="text-sm text-gray-600 leading-snug">{s.desc}</p>
+                <p className="text-base text-foreground">{s.title}</p>
+                <p className="text-sm text-muted-foreground leading-snug">{s.desc}</p>
               </div>
             </div>
           ))}
 
-          <p className="text-xs text-gray-500 text-center px-2 pb-1">
+          <p className="text-xs text-muted-foreground text-center px-2 pb-1">
             Respeite quem disser não. Comportamentos abusivos resultam em banimento.
           </p>
         </div>

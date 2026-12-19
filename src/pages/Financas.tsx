@@ -44,11 +44,11 @@ export default function Financas() {
       <div className="container max-w-4xl mx-auto px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] space-y-4">
         {/* Header */}
         <div className="mb-2">
-          <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-            <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-              <Wallet className="w-6 h-6 text-white" />
+          <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+              <Wallet className="size-[18px]" />
             </div>
-            <h1 className="text-lg font-bold text-primary">Finanças</h1>
+            <h1 className="text-lg font-semibold text-foreground">Finanças</h1>
           </div>
         </div>
 
@@ -116,14 +116,14 @@ function SummaryCard({
   tone: "green" | "pink" | "purple" | "red";
 }) {
   const toneClass = {
-    green: "text-emerald-600",
+    green: "text-volt",
     pink: "text-[#FD46A1]",
-    purple: "text-violet-600",
-    red: "text-red-600",
+    purple: "text-violet-300",
+    red: "text-red-300",
   }[tone];
 
   return (
-    <div className="rounded-2xl bg-white border border-[#FFD1E7] shadow-sm p-3">
+    <div className="rounded-2xl bg-card border border-white/10 shadow-sm p-3">
       <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
         {icon}
         <span>{label}</span>

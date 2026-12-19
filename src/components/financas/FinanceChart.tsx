@@ -43,7 +43,7 @@ export function FinanceChart({ month, transactions }: Props) {
   }, [month, transactions]);
 
   return (
-    <div className="rounded-3xl bg-white border border-[#FFD1E7] shadow-sm shadow-pink-100 p-4">
+    <div className="rounded-3xl bg-card border border-white/10 shadow-sm shadow-black/20 p-4">
       <div className="mb-3">
         <h3 className="text-base text-foreground">Receita × Despesa</h3>
         <p className="text-xs text-muted-foreground">Mês atual, por dia</p>
@@ -57,8 +57,8 @@ export function FinanceChart({ month, transactions }: Props) {
             <Tooltip
               contentStyle={{
                 borderRadius: 12,
-                border: "1px solid #FFD1E7",
-                background: "rgba(255,255,255,0.95)",
+                border: "1px solid rgb(255 255 255 / 0.12)",
+                background: "hsl(var(--popover))",
                 backdropFilter: "blur(8px)",
                 fontSize: 12,
               }}
@@ -66,13 +66,13 @@ export function FinanceChart({ month, transactions }: Props) {
               labelFormatter={(d) => `Dia ${d}`}
             />
             <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
-            <Bar dataKey="receita" name="Receita" fill="#10b981" radius={[6, 6, 0, 0]} barSize={10} />
+            <Bar dataKey="receita" name="Receita" fill="hsl(var(--volt))" radius={[6, 6, 0, 0]} barSize={10} />
             <Bar dataKey="despesa" name="Despesa" fill="#FD46A1" radius={[6, 6, 0, 0]} barSize={10} />
             <Line
               type="monotone"
               dataKey="saldo"
               name="Saldo"
-              stroke="#7c3aed"
+              stroke="hsl(var(--metric-fasting))"
               strokeWidth={2.5}
               dot={false}
               activeDot={{ r: 4 }}

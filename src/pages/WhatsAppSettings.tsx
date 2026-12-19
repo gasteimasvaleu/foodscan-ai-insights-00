@@ -38,11 +38,11 @@ const WhatsAppSettings = () => {
         <div className="container max-w-4xl mx-auto px-[13px] py-8">
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="mb-6 animate-fade-in">
-              <div className="bg-gradient-to-r from-primary/20 via-primary/25 to-primary/30 backdrop-blur-xl border border-white/30 shadow-lg rounded-2xl px-5 py-3 flex items-center gap-3">
-                <div className="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl shadow-lg">
-                  <MessageCircle className="w-6 h-6 text-white" />
+              <div className="glass-panel rounded-3xl px-3.5 py-2.5 flex items-center gap-3">
+                <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 text-[#FF7DBE]">
+                  <MessageCircle className="size-[18px]" />
                 </div>
-                <h1 className="text-xl font-bold text-[#FD46A1]">Configurações WhatsApp</h1>
+                <h1 className="text-lg font-semibold text-foreground">Configurações WhatsApp</h1>
               </div>
             </div>
 

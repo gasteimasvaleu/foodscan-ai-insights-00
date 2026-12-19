@@ -48,7 +48,7 @@ export function VaccinesMilestones({ profile }: { profile: BabyProfile | null })
         checked={checked}
         onToggle={toggle}
         ageMonths={ageMonths}
-        bg="bg-[#FFD1E7]"
+        bg="bg-primary/15"
       />
       <ChecklistCard
         title="Marcos do desenvolvimento"
@@ -56,7 +56,7 @@ export function VaccinesMilestones({ profile }: { profile: BabyProfile | null })
         checked={checked}
         onToggle={toggle}
         ageMonths={ageMonths}
-        bg="bg-white/70 backdrop-blur-md"
+        bg="bg-white/[0.07] backdrop-blur-md"
       />
     </div>
   );
@@ -77,12 +77,12 @@ function ChecklistCard({
   return (
     <Card className={`${bg} border-none rounded-3xl`}>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base text-gray-800 font-semibold">{title}</CardTitle>
+        <CardTitle className="text-base text-foreground font-semibold">{title}</CardTitle>
         <div className="flex items-center gap-2 mt-2">
-          <div className="flex-1 h-2 bg-white/70 rounded-full overflow-hidden">
+          <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
             <div className="h-full bg-[#FD46A1]" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-xs text-gray-700">{done}/{items.length}</span>
+          <span className="text-xs text-foreground/85">{done}/{items.length}</span>
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
@@ -91,14 +91,14 @@ function ChecklistCard({
           return (
             <label
               key={item.key}
-              className="flex items-start gap-3 bg-white/70 rounded-xl px-3 py-3 cursor-pointer"
+              className="flex items-start gap-3 bg-white/[0.07] rounded-xl px-3 py-3 cursor-pointer"
             >
               <Checkbox
                 checked={checked.has(item.key)}
                 onCheckedChange={() => onToggle(item.key)}
                 className="mt-0.5"
               />
-              <span className="flex-1 text-sm text-gray-800">{item.label}</span>
+              <span className="flex-1 text-sm text-foreground">{item.label}</span>
               {due && <span className="text-xs text-[#FD46A1]">pendente</span>}
             </label>
           );

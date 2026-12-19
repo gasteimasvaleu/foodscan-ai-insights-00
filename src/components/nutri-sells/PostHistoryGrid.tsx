@@ -26,7 +26,7 @@ interface Props {
 }
 
 const CARD_WRAPPER =
-  "relative overflow-hidden bg-white/90 backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]";
+  "relative overflow-hidden bg-white/[0.07] backdrop-blur-sm border border-[#FD46A1]/30 rounded-2xl shadow-[0_4px_20px_-4px_rgba(253,70,161,0.25)] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-gradient-to-b before:from-[#FD46A1] before:to-[#FF7AC0]";
 
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
 
@@ -161,7 +161,7 @@ export const PostHistoryGrid = ({ posts, loading, onDelete }: Props) => {
               key={p.id}
               type="button"
               onClick={() => setOpenPost(p)}
-              className={`${CARD_WRAPPER} pl-5 pr-3 py-3 flex gap-3 text-left w-full hover:bg-white transition-colors`}
+              className={`${CARD_WRAPPER} pl-5 pr-3 py-3 flex gap-3 text-left w-full hover:bg-white/[0.12] transition-colors`}
             >
               <div className="w-20 h-20 rounded-2xl overflow-hidden bg-card/30 border border-[#FD46A1]/15 flex-shrink-0">
                 {p.image_url ? (

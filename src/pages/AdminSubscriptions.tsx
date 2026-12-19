@@ -194,7 +194,7 @@ const AdminSubscriptions = () => {
                   onCheckedChange={(checked) => setSendWhatsApp(checked === true)}
                 />
                 <Label htmlFor="sendWhatsApp" className="flex items-center gap-1.5 cursor-pointer">
-                  <MessageCircle className="h-4 w-4 text-green-500" />
+                  <MessageCircle className="h-4 w-4 text-volt" />
                   Enviar também por WhatsApp
                 </Label>
               </div>

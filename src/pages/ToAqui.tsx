@@ -65,7 +65,7 @@ const ToAqui = () => {
         </AppSection>
 
         <Drawer open={isCategoryDrawerOpen} onOpenChange={setIsCategoryDrawerOpen}>
-          <DrawerContent className="mx-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-md rounded-t-2xl border-2 border-primary bg-white/70 px-4 pb-4 shadow-xl backdrop-blur-md">
+          <DrawerContent className="mx-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-md rounded-t-2xl border-2 border-primary bg-popover px-4 pb-4 shadow-xl backdrop-blur-md">
             <DrawerHeader className="px-0 pb-2 pt-3 text-center"><DrawerTitle className="text-base font-semibold">Selecionar categoria</DrawerTitle></DrawerHeader>
             <WheelPicker value={pendingCategory} onChange={setPendingCategory} options={[{ value: ALL_VALUE, label: 'Todas as categorias' }, ...VENUE_CATEGORIES.map(c => ({ value: c.value, label: `${c.emoji} ${c.label}` }))]} visibleItems={5} itemHeight={44} />
             <DrawerFooter className="flex-row gap-2 px-0 pt-4 sm:flex-row">

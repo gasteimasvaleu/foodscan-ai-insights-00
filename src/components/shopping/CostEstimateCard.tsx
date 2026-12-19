@@ -105,7 +105,7 @@ export const CostEstimateCard = ({ listId, items }: CostEstimateCardProps) => {
         disabled={loading}
         size="sm"
         variant="outline"
-        className="rounded-full border-[#FD46A1] text-[#FD46A1] bg-white text-xs h-8 px-3 gap-1"
+        className="rounded-full border-[#FD46A1] text-[#FD46A1] bg-card text-xs h-8 px-3 gap-1"
       >
         {loading ? (
           <Loader2 size={14} className="animate-spin" />

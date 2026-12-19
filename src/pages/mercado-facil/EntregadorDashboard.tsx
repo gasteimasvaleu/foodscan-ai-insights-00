@@ -40,10 +40,10 @@ const EntregadorDashboard = () => {
 
   const statusBadge =
     entregador.status === "aprovado"
-      ? "bg-green-100 text-green-700"
+      ? "bg-volt/15 text-volt"
       : entregador.status === "pendente"
-      ? "bg-yellow-100 text-yellow-800"
-      : "bg-red-100 text-red-700";
+      ? "bg-yellow-500/15 text-yellow-300"
+      : "bg-red-500/15 text-red-300";
 
   const statusLabel =
     entregador.status === "aprovado"
@@ -58,7 +58,7 @@ const EntregadorDashboard = () => {
     <div className="min-h-screen bg-gradient-primary">
       <MFHeader title="Painel do Entregador" backTo="/mercado-facil" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-4">
-        <div className="bg-white border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-sm">
+        <div className="bg-card border border-[#FD46A1]/30 rounded-3xl overflow-hidden shadow-sm">
           <div className="relative h-28 bg-gradient-to-r from-[#FD46A1] to-[#FF8FC4] overflow-hidden">
             {entregador.foto_url && (
               <img src={entregador.foto_url} alt="" className="absolute inset-0 w-full h-full object-cover" />
@@ -75,7 +75,7 @@ const EntregadorDashboard = () => {
             </button>
           </div>
           <div className="px-4 pb-4 -mt-12 relative z-10">
-            <div className="w-24 h-24 rounded-full border-4 border-white bg-[#FFD1E7] overflow-hidden shadow-md">
+            <div className="w-24 h-24 rounded-full border-4 border-popover bg-secondary overflow-hidden shadow-md">
               {entregador.foto_url ? (
                 <img src={entregador.foto_url} alt={entregador.nome_completo} className="w-full h-full object-cover" />
               ) : (
@@ -91,17 +91,17 @@ const EntregadorDashboard = () => {
             </p>
 
             <div className="grid grid-cols-3 gap-3 mt-4">
-              <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+              <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                 <span className="text-lg font-bold text-foreground">{entregador.total_entregas}</span>
                 <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">ENTREGAS</span>
               </div>
-              <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+              <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                 <span className="text-lg font-bold text-foreground">
                   {entregador.avaliacao_media > 0 ? entregador.avaliacao_media.toFixed(1) : "—"}
                 </span>
                 <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">AVALIAÇÃO</span>
               </div>
-              <div className="bg-[#FFD1E7] rounded-2xl py-3 flex flex-col items-center">
+              <div className="bg-primary/15 rounded-2xl py-3 flex flex-col items-center">
                 <span className="text-lg font-bold text-foreground">{entregador.raio_atendimento_km}km</span>
                 <span className="text-[10px] tracking-wider text-foreground/60 mt-0.5">RAIO</span>
               </div>
@@ -122,7 +122,7 @@ const EntregadorDashboard = () => {
         </div>
 
         {entregador.status === "pendente" && (
-          <div className="bg-[#FFD1E7] rounded-3xl p-4 text-sm">
+          <div className="glass-panel rounded-3xl p-4 text-sm">
             Seu cadastro está em análise. Assim que aprovado, você poderá ativar a disponibilidade e receber entregas.
           </div>
         )}
@@ -130,7 +130,7 @@ const EntregadorDashboard = () => {
 
         <Link
           to="/mercado-facil/entregador/entregas"
-          className="flex items-center gap-3 bg-white border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
+          className="flex items-center gap-3 bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
         >
           <div className="w-12 h-12 rounded-full bg-[#FD46A1]/15 flex items-center justify-center">
             <ListChecks size={22} className="text-[#FD46A1]" />
@@ -145,7 +145,7 @@ const EntregadorDashboard = () => {
           <section>
             <h3 className="text-base mb-2">Entregas disponíveis</h3>
             {disponiveis.length === 0 ? (
-              <div className="bg-white border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
+              <div className="bg-card border border-[#FD46A1]/30 rounded-3xl p-6 text-center text-sm text-foreground/60">
                 Nenhuma entrega disponível na sua cidade no momento.
               </div>
             ) : (
@@ -154,7 +154,7 @@ const EntregadorDashboard = () => {
                   <Link
                     key={e.id}
                     to="/mercado-facil/entregador/entregas"
-                    className="block bg-white border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
+                    className="block bg-card border border-[#FD46A1]/30 rounded-3xl p-4 hover:shadow-md"
                   >
                     <div className="flex items-center justify-between">
                       <div>

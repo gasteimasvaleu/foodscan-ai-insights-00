@@ -155,8 +155,8 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
         aria-pressed={active}
         className={`relative w-full text-left rounded-2xl p-3.5 transition-all disabled:opacity-60 ${
           active
-            ? 'bg-white border-2 border-[#FD46A1] shadow-lg shadow-[#FD46A1]/20'
-            : 'bg-white/60 border border-white/80'
+            ? 'bg-card border-2 border-[#FD46A1] shadow-lg shadow-[#FD46A1]/20'
+            : 'bg-white/[0.07] border border-white/10'
         }`}
       >
         {isAnnual && (
@@ -165,22 +165,22 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
           </span>
         )}
         <div className="flex items-start gap-3">
-          <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${active ? 'bg-[#FD46A1]' : 'border-2 border-gray-300'}`}>
+          <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${active ? 'bg-[#FD46A1]' : 'border-2 border-white/10'}`}>
             {active && <Check className="w-3 h-3 text-white" />}
           </div>
           <div className="flex-1 min-w-0 space-y-1">
-            <span className="block text-sm text-gray-800">{isAnnual ? 'Anual' : 'Mensal'}</span>
-            <p className="text-xl font-bold text-gray-900 leading-tight">
+            <span className="block text-sm text-foreground">{isAnnual ? 'Anual' : 'Mensal'}</span>
+            <p className="text-xl font-bold text-foreground leading-tight">
               {pkg.product.priceString}/{isAnnual ? 'ano' : 'mês'}
             </p>
             {isAnnual && (
-              <p className="text-xs text-gray-600">equivale a {formatBRL(pkg.product.price / 12, currency)}/mês</p>
+              <p className="text-xs text-muted-foreground">equivale a {formatBRL(pkg.product.price / 12, currency)}/mês</p>
             )}
             {(hasFreeTrial(pkg) || (isAnnual && savings > 0)) && (
               <div className="flex items-center gap-2 flex-wrap pt-0.5">
                 {hasFreeTrial(pkg) && <TrialBadge />}
                 {isAnnual && savings > 0 && (
-                  <span className="text-[10px] font-semibold text-emerald-700">Economize {savings}%</span>
+                  <span className="text-[10px] font-semibold text-volt">Economize {savings}%</span>
                 )}
               </div>
             )}
@@ -200,7 +200,7 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#FD46A1]/30 blur-3xl rounded-full" />
         {contextBadge}
 
-        <Card className="bg-gradient-to-br from-white via-[#FFE9F3] to-[#FFD1E7] rounded-3xl border border-white/60 shadow-2xl overflow-hidden">
+        <Card className="bg-gradient-to-br from-white/[0.10] via-primary/20 to-primary/20 rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
           <CardContent className="p-5 space-y-4">
             <div className="text-center space-y-2">
               <img
@@ -220,26 +220,26 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
                   <div className="w-7 h-7 rounded-lg bg-[#FD46A1]/10 flex items-center justify-center flex-shrink-0">
                     <b.icon className="w-3.5 h-3.5 text-[#FD46A1]" />
                   </div>
-                  <span className="text-sm text-gray-700 leading-tight">{b.text}</span>
+                  <span className="text-sm text-foreground/85 leading-tight">{b.text}</span>
                 </li>
               ))}
             </ul>
 
             {!isNative ? (
               <div className="text-center space-y-3 pt-1">
-                <p className="text-base text-gray-800">Assine pelo app</p>
+                <p className="text-base text-foreground">Assine pelo app</p>
                 <Button asChild className="w-full bg-[#FD46A1] hover:opacity-95 text-white rounded-2xl">
                   <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Store</a>
                 </Button>
               </div>
             ) : loadingPlans ? (
               <div className="grid gap-3 md:grid-cols-2 pt-2">
-                <Skeleton className="h-24 rounded-2xl bg-white/70" />
-                <Skeleton className="h-20 rounded-2xl bg-white/70" />
+                <Skeleton className="h-24 rounded-2xl bg-white/[0.07]" />
+                <Skeleton className="h-20 rounded-2xl bg-white/[0.07]" />
               </div>
             ) : loadError ? (
               <div className="text-center space-y-3 py-2">
-                <p className="text-sm text-gray-700">Não foi possível carregar os planos agora</p>
+                <p className="text-sm text-foreground/85">Não foi possível carregar os planos agora</p>
                 <Button onClick={loadPlans} variant="outline" className="rounded-2xl border-[#FD46A1] text-[#FD46A1]">
                   Tentar de novo
                 </Button>
@@ -260,7 +260,7 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
                     {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Continuar'}
                   </Button>
                   {selectedPkg && (
-                    <p className="text-xs text-gray-700 text-center">
+                    <p className="text-xs text-foreground/85 text-center">
                       {(() => {
                         const per = selected === 'annual' ? 'ano' : 'mês';
                         const base = `${selectedPkg.product.priceString} por ${per}. Renova automaticamente. Cancele quando quiser.`;
@@ -271,8 +271,8 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
                 </div>
 
                 {purchaseError && (
-                  <div role="alert" className="bg-white/80 rounded-2xl p-3 text-center space-y-2 border border-[#FD46A1]/30">
-                    <p className="text-xs text-gray-800">Não foi possível concluir a assinatura. Nenhuma cobrança foi feita.</p>
+                  <div role="alert" className="bg-white/[0.07] rounded-2xl p-3 text-center space-y-2 border border-[#FD46A1]/30">
+                    <p className="text-xs text-foreground">Não foi possível concluir a assinatura. Nenhuma cobrança foi feita.</p>
                     <button type="button" onClick={handlePurchase} disabled={busy} className="text-xs text-[#FD46A1] underline">
                       Tentar de novo
                     </button>

@@ -30,7 +30,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
 
   return (
     <Dialog open={!!post} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white/70 backdrop-blur-md border border-[#FD46A1]/30 shadow-bento max-h-[85vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl bg-popover backdrop-blur-md border border-[#FD46A1]/30 shadow-bento max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-base font-normal pr-6 line-clamp-2">
             {post.theme}
@@ -70,7 +70,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
         <div className="grid grid-cols-2 gap-2">
           <Button
             variant="outline"
-            className="rounded-2xl bg-white border-[#FD46A1]/20"
+            className="rounded-2xl bg-card border-[#FD46A1]/20"
             onClick={handleCopy}
             disabled={!post.caption}
           >
@@ -78,7 +78,7 @@ export const PostDetailModal = ({ post, onOpenChange, onDelete }: Props) => {
           </Button>
           <Button
             variant="outline"
-            className="rounded-2xl bg-white border-[#FD46A1]/20"
+            className="rounded-2xl bg-card border-[#FD46A1]/20"
             onClick={() => post.image_url && downloadImage(post.image_url, `post-${post.id}.png`)}
             disabled={!post.image_url}
           >

@@ -91,7 +91,7 @@ const AdminEntregadores = () => {
 
   if (loading || checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7FAFB]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FD46A1]" />
       </div>
     );
@@ -99,8 +99,8 @@ const AdminEntregadores = () => {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7FAFB] p-4">
-        <div className="bg-white rounded-3xl p-6 text-center max-w-md">
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <div className="bg-card rounded-3xl p-6 text-center max-w-md">
           <Shield className="mx-auto h-12 w-12 text-destructive mb-2" />
           <h2 className="text-lg font-semibold">Acesso negado</h2>
           <Button onClick={() => navigate("/")} variant="outline" className="mt-4 rounded-2xl">
@@ -112,7 +112,7 @@ const AdminEntregadores = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7FAFB]">
+    <div className="min-h-screen bg-background">
       <MFHeader title="Admin · Entregadores" backTo="/admin" showCart={false} />
       <main className="pt-[calc(env(safe-area-inset-top)+4rem)] pb-28 px-[13px] max-w-4xl mx-auto space-y-3">
         <div className="flex gap-2 overflow-x-auto pb-1">
@@ -123,7 +123,7 @@ const AdminEntregadores = () => {
               className={`px-4 py-2 rounded-full text-sm whitespace-nowrap ${
                 filter === t.key
                   ? "bg-[#FD46A1] text-white"
-                  : "bg-white text-foreground/70"
+                  : "bg-card text-foreground/70"
               }`}
             >
               {t.label}
@@ -140,7 +140,7 @@ const AdminEntregadores = () => {
             {items.map((e) => {
               const urls = signedUrls[e.id] ?? {};
               return (
-                <li key={e.id} className="bg-white rounded-3xl p-4 space-y-3">
+                <li key={e.id} className="bg-card rounded-3xl p-4 space-y-3">
                   <div className="flex items-start gap-3">
                     {urls.foto ? (
                       <img
@@ -149,7 +149,7 @@ const AdminEntregadores = () => {
                         className="w-16 h-16 rounded-2xl object-cover"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-[#FFD1E7]" />
+                      <div className="w-16 h-16 rounded-2xl bg-primary/15" />
                     )}
                     <div className="flex-1 min-w-0">
                       <p className="text-base font-semibold">{e.nome_completo}</p>
