@@ -50,7 +50,7 @@ const Index = () => {
       <div className="min-h-screen bg-gradient-primary flex items-center justify-center">
         <div className="animate-pulse">
           <img
-            src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/logoapp.png"
+            src="/brand/icone-wediet.webp"
             alt="We Diet"
             className="h-16 object-contain opacity-60"
           />
@@ -81,7 +81,7 @@ const Index = () => {
       <div className="min-h-screen bg-gradient-primary flex items-center justify-center">
         <div className="animate-pulse">
           <img
-            src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/logoapp.png"
+            src="/brand/icone-wediet.webp"
             alt="We Diet"
             className="h-16 object-contain opacity-60"
           />

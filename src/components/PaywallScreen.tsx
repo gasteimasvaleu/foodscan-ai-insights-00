@@ -204,7 +204,7 @@ const PaywallScreen = ({ user, onSubscribed, contextBadge }: PaywallScreenProps)
           <CardContent className="p-4 space-y-4">
             <div className="text-center space-y-2">
               <img
-                src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/logoapp.png"
+                src="/brand/icone-wediet.webp"
                 alt="We Diet Logo"
                 className="h-12 object-contain mx-auto"
               />

@@ -38,7 +38,7 @@ export const Navbar = () => {
     <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-background/70 pt-[calc(env(safe-area-inset-top)*0.6)] backdrop-blur-xl backdrop-saturate-150" style={{ WebkitTransform: 'translateZ(0)', willChange: 'transform' }}>
       <div className="mx-auto flex h-12 max-w-4xl items-center justify-between px-[13px]">
         <Link to="/" aria-label="Início">
-          <img src="https://zyhmwcsfifdepqnnrguo.supabase.co/storage/v1/object/public/criativos/wedietlogonavbar4.png" alt="We Diet" className="h-9 w-auto" />
+          <img src="/brand/logo-wediet.webp" alt="We Diet" className="h-9 w-auto" />
         </Link>
 
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
