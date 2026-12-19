@@ -63,6 +63,52 @@ export type Database = {
         }
         Relationships: []
       }
+      app_errors: {
+        Row: {
+          app_build: string | null
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          last_user_id: string | null
+          message: string
+          occurrences: number
+          platform: string | null
+          resolved_at: string | null
+          route: string | null
+          stack: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          app_build?: string | null
+          fingerprint: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          last_user_id?: string | null
+          message: string
+          occurrences?: number
+          platform?: string | null
+          resolved_at?: string | null
+          route?: string | null
+          stack?: string | null
+        }
+        Update: {
+          app_build?: string | null
+          fingerprint?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          last_user_id?: string | null
+          message?: string
+          occurrences?: number
+          platform?: string | null
+          resolved_at?: string | null
+          route?: string | null
+          stack?: string | null
+        }
+        Relationships: []
+      }
       baby_checklist: {
         Row: {
           checked_at: string
@@ -3844,6 +3890,32 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      get_my_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          address: string | null
+          avatar_url: string | null
+          basal_metabolic_rate: number | null
+          bio: string | null
+          city: string | null
+          cover_url: string | null
+          created_at: string
+          email_public: string | null
+          hydration_goal_ml: number
+          id: string
+          motivational_category: string | null
+          name: string
+          phone: string | null
+          state: string | null
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       get_or_create_dm_conversation: {
         Args: { _other_user: string }
         Returns: string
@@ -3916,6 +3988,16 @@ export type Database = {
         }
       }
       normalize_food_name: { Args: { _name: string }; Returns: string }
+      report_app_error: {
+        Args: {
+          _app_build?: string
+          _message: string
+          _platform?: string
+          _route?: string
+          _stack?: string
+        }
+        Returns: undefined
+      }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       unaccent: { Args: { "": string }; Returns: string }
