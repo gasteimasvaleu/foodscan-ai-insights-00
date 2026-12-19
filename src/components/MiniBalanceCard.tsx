@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { BarChart3 } from 'lucide-react';
 import { BarChart, Bar, XAxis, ResponsiveContainer } from 'recharts';
@@ -51,6 +52,9 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
         const today = new Date();
         const sevenDaysAgo = new Date(today);
         sevenDaysAgo.setDate(today.getDate() - 6);
+        sevenDaysAgo.setHours(0, 0, 0, 0);
+        // Dia no fuso da pessoa: em UTC, o que é registrado depois das 21h cairia no dia seguinte.
+        const dayKey = (d: Date | string) => format(new Date(d), 'yyyy-MM-dd');
 
         const [{ data: profileData }, { data: mealsData }, { data: hydrationData }, { data: exercisesData }] =
           await Promise.all([
@@ -69,10 +73,10 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
               .lte('consumed_at', today.toISOString()),
             supabase
               .from('exercise_records')
-              .select('calories_burned, date')
+              .select('calories_burned, created_at')
               .eq('user_id', user.id)
-              .gte('date', sevenDaysAgo.toISOString().split('T')[0])
-              .lte('date', today.toISOString().split('T')[0]),
+              .gte('created_at', sevenDaysAgo.toISOString())
+              .lte('created_at', today.toISOString()),
           ]);
 
         const bmr = profileData?.basal_metabolic_rate || 0;
@@ -80,18 +84,19 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
         for (let i = 6; i >= 0; i--) {
           const d = new Date(today);
           d.setDate(today.getDate() - i);
-          map.set(d.toISOString().split('T')[0], { consumed: 0, burned: 0 });
+          map.set(dayKey(d), { consumed: 0, burned: 0 });
         }
         mealsData?.forEach((m: any) => {
-          const k = new Date(m.created_at).toISOString().split('T')[0];
+          const k = dayKey(m.created_at);
           if (map.has(k)) map.get(k)!.consumed += Number(m.calories || 0);
         });
         hydrationData?.forEach((h: any) => {
-          const k = new Date(h.consumed_at).toISOString().split('T')[0];
+          const k = dayKey(h.consumed_at);
           if (map.has(k)) map.get(k)!.consumed += Number(h.calories || 0);
         });
         exercisesData?.forEach((e: any) => {
-          if (map.has(e.date)) map.get(e.date)!.burned += Number(e.calories_burned || 0);
+          const k = dayKey(e.created_at);
+          if (map.has(k)) map.get(k)!.burned += Number(e.calories_burned || 0);
         });
         if (hkConnected) {
           try {
@@ -108,7 +113,7 @@ export const MiniBalanceCard: React.FC<MiniBalanceCardProps> = ({ variant = 'sli
         const result: BalanceDay[] = Array.from(map.entries())
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([date, v]) => {
-            const dt = new Date(date);
+            const dt = new Date(`${date}T00:00:00`);
             const dayName = dt.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
             return {
               day: dayName.charAt(0).toUpperCase() + dayName.slice(1, 3),

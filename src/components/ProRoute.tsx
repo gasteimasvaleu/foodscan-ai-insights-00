@@ -11,12 +11,12 @@ interface ProRouteProps {
 }
 
 /**
- * Wrapper que redireciona usuários free (iOS nativo) para `/assinar`.
- * Salvaguarda: se subscribed=true, web/android, ou flag desligada, libera.
+ * Wrapper que redireciona usuários free dos apps (iOS e Android) para `/assinar`.
+ * Salvaguarda: se subscribed=true, web, ou flag desligada, libera.
  */
 export const ProRoute: React.FC<ProRouteProps> = ({ children, feature }) => {
   const { user, authReady, subscriptionReady, subscriptionStatus } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
+  const { isNative } = useNativePlatform();
   const location = useLocation();
 
   // Aguarda auth/subscription antes de decidir
@@ -26,8 +26,8 @@ export const ProRoute: React.FC<ProRouteProps> = ({ children, feature }) => {
   // Flag desligada → tudo liberado
   if (!FREEMIUM_ENABLED) return <>{children}</>;
 
-  // Apenas gateia em iOS nativo
-  if (!isNative || !isIOS) return <>{children}</>;
+  // Só bloqueia nos apps (iOS e Android); a web fica liberada
+  if (!isNative) return <>{children}</>;
 
   // Espera o check de subscription
   if (!subscriptionReady) return <>{children}</>;

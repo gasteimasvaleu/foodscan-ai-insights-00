@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { X } from 'lucide-react';
 import PaywallScreen from '@/components/PaywallScreen';
 import { useAuth } from '@/hooks/useAuth';
+import { healthProviderName } from '@/lib/healthProvider';
 
 const REASON_MESSAGES: Record<string, string> = {
   feature_locked: 'Este recurso é exclusivo do We Diet Pro.',
@@ -18,7 +19,7 @@ const FEATURE_LABELS: Record<string, string> = {
   provador: 'Provador Inteligente',
   jejum: 'Jejum intermitente',
   sono: 'Sono',
-  'apple-health': 'Apple Health',
+  'apple-health': healthProviderName(),
   'profile-diets': 'Minhas dietas',
   'whatsapp-settings': 'WhatsApp',
   'graficos-progresso': 'Gráficos de progresso',

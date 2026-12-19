@@ -16,8 +16,7 @@ import { FREEMIUM_ENABLED } from '@/config/freemium';
 
 const Index = () => {
   const { user, authReady, subscriptionReady, subscriptionStatus, checkSubscription } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
-  const isNativeIOS = isNative && isIOS;
+  const { isNative } = useNativePlatform();
 
   const [showSplash, setShowSplash] = useState(() => {
     const shouldSkipSplash = sessionStorage.getItem('skipSplash');
@@ -75,8 +74,8 @@ const Index = () => {
     );
   }
 
-  // User is logged in on native iOS — wait for subscription check before deciding
-  if (isNativeIOS && !subscriptionReady) {
+  // User is logged in on the native apps — wait for subscription check before deciding
+  if (isNative && !subscriptionReady) {
     return (
       <div className="min-h-screen bg-gradient-primary flex items-center justify-center">
         <div className="animate-pulse">
@@ -90,8 +89,8 @@ const Index = () => {
     );
   }
 
-  // Modo legado (sem freemium): paywall full-screen para iOS não-assinante
-  if (!FREEMIUM_ENABLED && isNativeIOS && !subscriptionStatus.subscribed) {
+  // Modo legado (sem freemium): paywall full-screen para não-assinante nos apps
+  if (!FREEMIUM_ENABLED && isNative && !subscriptionStatus.subscribed) {
     return (
       <PaywallScreen
         user={{ id: user.id, email: user.email }}
@@ -102,7 +101,7 @@ const Index = () => {
     );
   }
 
-  // Logged in and subscribed (or not native iOS) → full app
+  // Logged in and subscribed (or web) → full app
   return (
     <>
       <Navbar />

@@ -1,6 +1,7 @@
 import { AppSection } from '@/components/AppSection';
 import { AppPageHeader } from '@/components/AppPageHeader';
 import { useState, useEffect } from "react";
+import { format } from "date-fns";
 import { normalizeHeightCm } from "@/lib/height";
 import { useAuth } from "@/hooks/useAuth";
 import { useHealthKit } from "@/hooks/useHealthKit";
@@ -148,6 +149,9 @@ export default function ChartsProgress() {
       const today = new Date();
       const sevenDaysAgo = new Date(today);
       sevenDaysAgo.setDate(today.getDate() - 6);
+      sevenDaysAgo.setHours(0, 0, 0, 0);
+      // Dia no fuso da pessoa: em UTC, o que é registrado depois das 21h cairia no dia seguinte.
+      const dayKey = (d: Date | string) => format(new Date(d), "yyyy-MM-dd");
       const [{ data: mealsData, error: mealsError }, { data: hydrationData, error: hydrationError }] = await Promise.all([
         supabase
           .from("meal_records")
@@ -166,32 +170,32 @@ export default function ChartsProgress() {
       if (hydrationError) throw hydrationError;
       const { data: exercisesData, error: exercisesError } = await supabase
         .from("exercise_records")
-        .select("calories_burned, date")
+        .select("calories_burned, created_at")
         .eq("user_id", user?.id)
-        .gte("date", sevenDaysAgo.toISOString().split('T')[0])
-        .lte("date", today.toISOString().split('T')[0]);
+        .gte("created_at", sevenDaysAgo.toISOString())
+        .lte("created_at", today.toISOString());
       if (exercisesError) throw exercisesError;
       const balanceMap = new Map<string, { consumed: number; burned: number }>();
       for (let i = 6; i >= 0; i--) {
         const date = new Date(today);
         date.setDate(today.getDate() - i);
-        const dateKey = date.toISOString().split('T')[0];
+        const dateKey = dayKey(date);
         balanceMap.set(dateKey, { consumed: 0, burned: 0 });
       }
       mealsData?.forEach((meal) => {
-        const dateKey = new Date(meal.created_at).toISOString().split('T')[0];
+        const dateKey = dayKey(meal.created_at);
         if (balanceMap.has(dateKey)) {
           balanceMap.get(dateKey)!.consumed += Number(meal.calories);
         }
       });
       hydrationData?.forEach((record) => {
-        const dateKey = new Date(record.consumed_at).toISOString().split('T')[0];
+        const dateKey = dayKey(record.consumed_at);
         if (balanceMap.has(dateKey)) {
           balanceMap.get(dateKey)!.consumed += Number(record.calories);
         }
       });
       exercisesData?.forEach((exercise) => {
-        const dateKey = exercise.date;
+        const dateKey = dayKey(exercise.created_at);
         if (balanceMap.has(dateKey)) {
           balanceMap.get(dateKey)!.burned += Number(exercise.calories_burned);
         }
@@ -214,7 +218,7 @@ export default function ChartsProgress() {
       const chartData: CalorieBalanceData[] = Array.from(balanceMap.entries())
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([date, data]) => {
-          const dayDate = new Date(date);
+          const dayDate = new Date(`${date}T00:00:00`);
           const dayName = dayDate.toLocaleDateString("pt-BR", { weekday: "short" });
           return {
             day: dayName.charAt(0).toUpperCase() + dayName.slice(1),

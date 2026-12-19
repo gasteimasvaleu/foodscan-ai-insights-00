@@ -51,6 +51,8 @@ Deno.serve(async (req) => {
     const originalTransactionId: string | null =
       event.original_transaction_id || event.transaction_id || null;
 
+    const provider = event.store === "PLAY_STORE" ? "google" : "apple";
+
     log(`Event: ${eventType}`, { user: appUserId, exp: expirationDate, txn: originalTransactionId });
 
     if (!appUserId) {
@@ -76,7 +78,7 @@ Deno.serve(async (req) => {
         await supabaseClient.from("subscribers").update({
           subscribed: false, subscription_status: "transferred", transaction_id: null,
           updated_at: new Date().toISOString(),
-        }).eq("user_id", uid).eq("payment_provider", "apple");
+        }).eq("user_id", uid).in("payment_provider", ["apple", "google"]);
       }
       log("Transfer processed", { from, to: event.transferred_to });
       return new Response(JSON.stringify({ success: true }), {
@@ -124,7 +126,7 @@ Deno.serve(async (req) => {
       subscribed,
       subscription_status: subscriptionStatus,
       subscription_tier: "Premium",
-      payment_provider: "apple",
+      payment_provider: provider,
       product_source: "revenuecat",
       transaction_id: originalTransactionId,
       updated_at: new Date().toISOString(),
@@ -139,12 +141,18 @@ Deno.serve(async (req) => {
 
       const { data: existing } = await supabaseClient
         .from("subscribers")
-        .select("id, payment_provider, product_source")
+        .select("id, payment_provider, product_source, subscribed, subscription_end")
         .eq("user_id", appUserId)
         .maybeSingle();
 
       if (existing && (existing.payment_provider === "manual" || existing.product_source === "lifetime")) {
         log("Skipping manual/lifetime record", { appUserId });
+      } else if (
+        existing && !subscribed && existing.subscribed && existing.payment_provider !== provider &&
+        existing.subscription_end && new Date(existing.subscription_end) > new Date()
+      ) {
+        // O fim da assinatura de uma loja não derruba a que está ativa na outra.
+        log("Keeping active subscription from another store", { appUserId, store: provider });
       } else if (existing) {
         const { error } = await supabaseClient
           .from("subscribers")

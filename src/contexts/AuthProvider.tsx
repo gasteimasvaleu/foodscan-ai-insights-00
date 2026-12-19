@@ -147,7 +147,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 const email = newSession.user.email || '';
                 console.log('[AuthProvider] Identifying with RevenueCat:', userId);
                 await identifyUser(userId);
-                await syncSubscriptionAfterLogin(userId, email);
+                const synced = await syncSubscriptionAfterLogin(userId, email);
+                // A consulta inicial roda antes desta confirmação: sem reler, quem renovou veria cadeados.
+                if (synced.success && !purchaseInProgressRef.current) await checkSubscription();
               } catch (err) {
                 console.error('[AuthProvider] RevenueCat sync error:', err);
               }

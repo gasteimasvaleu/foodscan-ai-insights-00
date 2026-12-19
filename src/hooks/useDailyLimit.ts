@@ -20,21 +20,20 @@ const todayISO = () => new Date().toISOString().slice(0, 10);
 /**
  * Controla quota diária de uma feature por usuário.
  *
- * Salvaguarda: usuários assinantes (subscribed === true), web e Android
- * sempre retornam canUse=true e increment() é no-op. Apenas iOS nativo +
- * free fica realmente gated.
+ * Salvaguarda: usuários assinantes (subscribed === true) e a web sempre
+ * retornam canUse=true e increment() é no-op. Apenas os apps (iOS e Android)
+ * no plano grátis ficam realmente gated.
  */
 export const useDailyLimit = (
   feature: string,
   dailyLimit: number,
 ): UseDailyLimitResult => {
   const { user, subscriptionStatus } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
+  const { isNative } = useNativePlatform();
 
   const isGated =
     FREEMIUM_ENABLED &&
     isNative &&
-    isIOS &&
     !!user &&
     !subscriptionStatus.subscribed;
 

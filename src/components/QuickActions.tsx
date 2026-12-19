@@ -6,13 +6,13 @@ import { FREEMIUM_ENABLED } from '@/config/freemium';
 
 export const QuickActions = () => {
   const { user, subscriptionStatus } = useAuth();
-  const { isNative, isIOS } = useNativePlatform();
+  const { isNative } = useNativePlatform();
   const navigate = useNavigate();
 
   if (!user) return null;
 
   const isGatedUser =
-    FREEMIUM_ENABLED && isNative && isIOS && !subscriptionStatus.subscribed;
+    FREEMIUM_ENABLED && isNative && !subscriptionStatus.subscribed;
 
   const actions = [
     {

@@ -1,5 +1,5 @@
 /**
- * Feature flag global do plano Freemium iOS.
+ * Feature flag global do plano Freemium dos apps (iOS e Android).
  *
  * Princípio de segurança:
  * - Se algo der errado em produção, troque `FREEMIUM_ENABLED` para `false`
@@ -12,5 +12,5 @@
  */
 export const FREEMIUM_ENABLED = true;
 
-/** Quota diária de análises gratuitas no FoodScan (free + iOS nativo). */
+/** Quota diária de análises gratuitas no FoodScan (free + app iOS ou Android). */
 export const FOODSCAN_DAILY_LIMIT = 3;
