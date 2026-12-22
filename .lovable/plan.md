@@ -10,7 +10,7 @@ Entregar duas imagens da tela de assinatura do We Diet Pro mostrando os dois pla
 - Botão "Continuar", texto de renovação e "Restaurar compras".
 - Texto legal de cada loja: Google Play no print Android, Conta Apple no print iPhone.
 
-Os valores R$ 179,90/ano e R$ 49,90/mês e o teste de 7 dias vêm da nossa conversa de novembro sobre esta tela. Se algum deles mudou nas lojas, me avise antes de aprovar.
+Os valores R$ 49,90/mês e R$ 179,90/ano foram confirmados por você. O teste grátis aparece como "7 dias grátis", que é o texto que o app usa hoje; se a duração for outra, me avise antes de aprovar.
 
 ## Passos
 1. Abrir a tela de assinatura do app em tamanho de celular, fazendo a página se comportar como o app Android e alimentando os planos com os valores acima.
